@@ -6,12 +6,14 @@ import {
   PUBLICATION,
   findRepoRoot,
   lastChanged,
+  authorsById,
   formatSource,
   loadValidCurriculum,
   prepareBody,
   releaseVersion,
   renderMarkdown,
   revision,
+  sourcesById,
   routes,
   type Rendered,
   type Unit,
@@ -37,8 +39,8 @@ const unitHref = (id: string): string | undefined => {
   return u ? routes.unit(u.meta.slug) : undefined;
 };
 
-export const sourceById = new Map(curriculum.sources.map((s) => [s.id, s]));
-export const authorById = new Map(curriculum.authors.map((a) => [a.id, a]));
+export const sourceById = sourcesById(curriculum);
+export const authorById = authorsById(curriculum);
 
 const rendered = new Map<string, Rendered>();
 /** A body as HTML, with its citations and stories resolved. Citation notes are headed "Notes"; a legacy unit's own footnotes, "References". */

@@ -81,7 +81,8 @@ Editorial review is not ecclesiastical approval. Only people change a review sta
 | `author`, `date`, `document_type`, `publisher` | Bibliographic details. |
 | `container`, `volume`, `issue`, `pages`, `doi` | For articles and chapters. |
 | `url` | The rights holder's own copy, given only where its terms allow linking. |
-| `usage` | `quote` (public domain or openly licensed), `with-notice` (quotation with the `notice` the rights holder requires) or `paraphrase-only`. |
+| `usage` | `quote` (public domain or openly licensed), `with-notice` (quotation within the rights holder's limits) or `paraphrase-only`. Validation rejects a `paraphrase-only` source cited inside a quotation. |
+| `notice` | The notice a `with-notice` source requires wherever it is quoted. It is recorded with the source; printing it beside a quotation is planned work. |
 | `read` | What the person who checked it read: `full-text`, `abstract` or `secondary`. Claims stay within it. |
 
 ## Authors
@@ -98,7 +99,10 @@ References are written against source records:
 | `(@al 221; @ccc 1735)` | (AL 221; CCC 1735) |
 | `(@gal 6:2-5)` | (Galatians 6:2–5), linked to the passage at bible.usccb.org; listed under the `bible-web` source |
 | `[@shen2022]` | a numbered note, for supporting references |
-| `[cf. @fc 34]` | a note marked "cf." |
+| `[cf. @fc 34]` or `(cf. @fc 34)` | a reference marked "cf." |
+| `[@al 92 ?]` | a reference still to be checked: allowed in drafts, rejected by validation |
+
+Scripture keys are the book abbreviations listed in `BOOKS` in `packages/curriculum/src/citations.ts`, such as `gen`, `1cor`, `gal` and `acts`. Footnote labels beginning `cite-` are reserved for citation notes.
 
 A story is set apart from the argument:
 
@@ -110,7 +114,7 @@ Clara is thirty-six, engaged, and has been offered a nursing post in another cit
 
 On the website it is a story box; in Markdown it is a quotation that opens with **Story**.
 
-Validation fails on a reference to an unknown source, on a reference marked unverified (`[@al 92 ?]`), on a `paraphrase-only` source cited inside a quotation, on a short form used before the text introduces it, and on any mark of pending approval, such as `:::suggestion` or a `status` on a block. Drafts may carry those marks; `main` never does.
+Validation fails on a reference to an unknown source or book, on a reference marked unverified, on a `paraphrase-only` source cited inside a quotation (a story is not a quotation), on an abbreviation used before the text introduces it, on citation syntax left unresolved, and on any mark of pending approval, such as `:::suggestion` or a `status` on a block. Drafts may carry those marks; `main` never does. Accuracy is beyond any check: whether a paraphrase keeps its source's claim is judged by the people who read the source.
 
 ## Markdown
 

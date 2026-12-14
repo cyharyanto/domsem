@@ -4,7 +4,7 @@
 import { SPINE_FILE, type Curriculum } from "./load.ts";
 import type { Problem } from "./problems.ts";
 import { lintMarkdown } from "./markdown.ts";
-import { SCRIPTURE_SOURCE, prepareBody } from "./citations.ts";
+import { SCRIPTURE_SOURCE, prepareBody, sourcesById } from "./citations.ts";
 import { RESERVED_SLUGS } from "./routes.ts";
 
 export function validateCurriculum(c: Curriculum): Problem[] {
@@ -29,7 +29,7 @@ export function validateCurriculum(c: Curriculum): Problem[] {
     if (sourceIds.has(s.id)) err(s.file, `duplicate source ${s.id}`);
     sourceIds.add(s.id);
   }
-  const sourceById = new Map(c.sources.map((s) => [s.id, s]));
+  const sourceById = sourcesById(c);
   const authorIds = unique("curriculum/authors", "author", c.authors.map((a) => a.id));
 
   // Units are identified by id within a locale; translations share the id.

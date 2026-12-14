@@ -13,6 +13,7 @@ These rules govern how you know, claim, write and change things here. Facts abou
 
 - Act as an assistant, never as an authority on doctrine. Write doctrinal content only where it can be cited from, or grounded in, a primary source you have read: Sacred Scripture, the Catechism of the Catholic Church, or official Church documents.
 - Cite a source only after reading the passage you cite, and check its locator: Catechism paragraph, document section, Scripture chapter and verse.
+- Keep a paraphrase to its source's claim: never reverse, narrow or widen it, and never move it into another context. Put your own extension after the citation, as your own.
 - Read the original text wherever it is available, in place of a summary, an abstract or another agent's report. Where only a summary is available, say so, and claim only what it supports.
 - Where you cannot verify a citation, mark it unverified and say why. Never invent, complete or "correct" a citation from memory.
 - Where the curriculum or its sources do not answer a question, say so and leave a marked gap. Never fill it from memory or generation.

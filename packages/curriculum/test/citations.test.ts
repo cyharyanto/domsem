@@ -29,7 +29,7 @@ describe("citations", () => {
   });
 
   it("asks for a short form to be introduced before it is used", () => {
-    expect(prep("Francis writes this (@al 221).\n").problems.join()).toMatch(/introduce \*Amoris Laetitia\* \(AL\)/);
+    expect(prep("Francis writes this (@al 221).\n").problems.join()).toMatch(/introduce Amoris Laetitia \(AL\)/);
   });
 
   it("turns notes into numbered footnotes, keeping cf.", () => {
@@ -47,9 +47,22 @@ describe("citations", () => {
 
   it("rejects unknown sources, unverified references and quoting a paraphrase-only source", () => {
     const problems = prep("Text (@nope 1).[@ltf 13 ?]\n\n> Quoted words (@ltf 13).\n").problems.join("\n");
-    expect(problems).toMatch(/unknown source nope/);
+    expect(problems).toMatch(/unknown source or Bible book nope/);
     expect(problems).toMatch(/ltf 13 is marked unverified/);
     expect(problems).toMatch(/ltf may only be paraphrased/);
+  });
+
+  it("catches a bare unverified mark, unresolved syntax and reserved footnote labels", () => {
+    expect(prep("Text (@ltf ?).\n").problems.join()).toMatch(/ltf is marked unverified/);
+    expect(prep("Text (See @ltf 3).\n").problems.join()).toMatch(/left unresolved: "@ltf"/);
+    expect(prep("Text.[^cite-1]\n\n[^cite-1]: Mine.\n").problems.join()).toMatch(/reserved/);
+    expect(prep("  :::story\nText.\n").problems.join()).toMatch(/indented :::/);
+    expect(prep("Text (@acts2 1).\n").problems.join()).toMatch(/unknown source or Bible book acts2/);
+  });
+
+  it("allows a reference inside a story, and ends every note with one full stop", () => {
+    expect(prep(":::story\nShe read it (@ltf 13).\n:::\n").problems).toEqual([]);
+    expect(prep("A finding.[@ltf 13.]\n").markdown).toContain("[^cite-1]: *Letter to Families* 13.\n");
   });
 
   it("lets Scripture be quoted", () => {

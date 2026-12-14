@@ -12,6 +12,8 @@ import {
   UNIT_LINK,
   AUTHORITY_LABEL,
   ILLUSTRATIONS_NOTE,
+  authorsById,
+  sourcesById,
   absoluteUrl,
   citation,
   formatSource,
@@ -38,7 +40,10 @@ const permalink = (u: Unit) => absoluteUrl(routes.permalink(u.meta.id));
 const year = (date: string | undefined) => (date ?? new Date().toISOString()).slice(0, 4);
 
 /** A unit body with its citations and stories resolved to standard Markdown. */
-const prepared = (c: Curriculum, u: Unit) => prepareBody(u.body, new Map(c.sources.map((s) => [s.id, s]))).markdown;
+const prepared = (c: Curriculum, u: Unit) => prepareBody(u.body, sourcesById(c)).markdown;
+
+/** A unit's byline, or nothing for a unit without authors. */
+const byline = (c: Curriculum, u: Unit) => u.meta.authors.map((id) => authorsById(c).get(id)?.name ?? id).join(" and ");
 
 export function compileEdition(c: Curriculum, edition: Edition, release: Release): string {
   const index = new CurriculumIndex(c, edition.locale);
@@ -68,6 +73,7 @@ export function compileEdition(c: Curriculum, edition: Edition, release: Release
       const u = index.unit(id);
       if (!u) throw new Error(`edition ${edition.id}: no ${edition.locale} unit ${id}`);
       out.push(`## ${u.meta.title}`, "");
+      if (u.meta.authors.length) out.push(`By ${byline(c, u)}`, "");
       out.push(`*${REVIEW_LABEL[u.meta.review.status]}. Permanent link: ${permalink(u)}*`, "");
       out.push(adaptBody(prepared(c, u), { headingShift: 1, footnotePrefix: u.meta.id, unitUrl }).trim(), "");
     }
@@ -87,9 +93,9 @@ export function unitMarkdown(c: Curriculum, unit: Unit, release: Release & { las
     return u && permalink(u);
   };
   const m = unit.meta;
-  const authors = m.authors.map((id) => c.authors.find((a) => a.id === id)!);
+  const authors = m.authors.flatMap((id) => authorsById(c).get(id) ?? []);
   const cite = citation(m, { version: release.version, year: year(release.lastChanged), authors: authors.map((a) => a.citation_name) });
-  const sources = m.sources.map((id) => c.sources.find((s) => s.id === id)!);
+  const sources = m.sources.flatMap((id) => sourcesById(c).get(id) ?? []);
   return [
     "---",
     `title: ${JSON.stringify(m.title)}`,
@@ -106,7 +112,7 @@ export function unitMarkdown(c: Curriculum, unit: Unit, release: Release & { las
     "",
     `# ${m.title}`,
     "",
-    ...(authors.length ? [`By ${authors.map((a) => a.name).join(" and ")}`, ""] : []),
+    ...(authors.length ? [`By ${byline(c, unit)}`, ""] : []),
     `> **${REVIEW_LABEL[m.review.status]}.** ${reviewNote(m)}`,
     `>`,
     `> Cite as: ${cite}`,

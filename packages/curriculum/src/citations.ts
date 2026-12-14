@@ -15,7 +15,8 @@
 //
 // Every output (website, Markdown copies, editions) reads the result of
 // prepareBody, so a reference reads the same everywhere.
-import type { SourceRecord } from "./schema.ts";
+import type { AuthorRecord, SourceRecord } from "./schema.ts";
+import type { Curriculum } from "./load.ts";
 
 /** Books of the Bible the citation syntax knows, by citation key: display name and bible.usccb.org path. */
 export const BOOKS: Record<string, { name: string; path: string }> = {
@@ -42,6 +43,29 @@ export const BOOKS: Record<string, { name: string; path: string }> = {
   heb: { name: "Hebrews", path: "hebrews" },
   jas: { name: "James", path: "james" },
   "1john": { name: "1 John", path: "1john" },
+  lev: { name: "Leviticus", path: "leviticus" },
+  num: { name: "Numbers", path: "numbers" },
+  josh: { name: "Joshua", path: "joshua" },
+  judg: { name: "Judges", path: "judges" },
+  ruth: { name: "Ruth", path: "ruth" },
+  "1sam": { name: "1 Samuel", path: "1samuel" },
+  "2sam": { name: "2 Samuel", path: "2samuel" },
+  "1kgs": { name: "1 Kings", path: "1kings" },
+  "2kgs": { name: "2 Kings", path: "2kings" },
+  tob: { name: "Tobit", path: "tobit" },
+  job: { name: "Job", path: "job" },
+  eccl: { name: "Ecclesiastes", path: "ecclesiastes" },
+  wis: { name: "Wisdom", path: "wisdom" },
+  lam: { name: "Lamentations", path: "lamentations" },
+  ezek: { name: "Ezekiel", path: "ezekiel" },
+  hos: { name: "Hosea", path: "hosea" },
+  mic: { name: "Micah", path: "micah" },
+  acts: { name: "Acts", path: "acts" },
+  "1thess": { name: "1 Thessalonians", path: "1thessalonians" },
+  "2thess": { name: "2 Thessalonians", path: "2thessalonians" },
+  "2tim": { name: "2 Timothy", path: "2timothy" },
+  "1pet": { name: "1 Peter", path: "1peter" },
+  rev: { name: "Revelation", path: "revelation" },
 };
 
 /** The source record that Scripture quotations come from. */
@@ -49,8 +73,11 @@ export const SCRIPTURE_SOURCE = "bible-web";
 
 const NOTE = /\[((?:cf\. )?@[\w-][^\]\n]*)\]/g;
 const IN_TEXT = /\(((?:cf\. )?@[\w-][^)\n]*)\)/g;
-const PART = /^(cf\. )?@([\w-]+)(?: (.+?))?(\s+\?)?$/;
+const PART = /^(cf\. )?@([\w-]+)(?: (.+))?$/;
+const UNVERIFIED = /\s*\?$/;
 const FENCE = /^:::([a-z]*)(.*)$/;
+/** Citation syntax that survived preparation, such as "(See @x 3)", would reach readers. */
+const LEFTOVER = /(?:^|[\s(\[;])@[a-z0-9][\w-]*/gm;
 
 export interface Prepared {
   /** Standard Markdown: notes as footnotes, references as text, stories as labelled quotations. */
@@ -69,10 +96,14 @@ export function prepareBody(body: string, sources: ReadonlyMap<string, SourceRec
     if (!cited.includes(id)) cited.push(id);
   };
   const lines = body.split("\n");
+  if (body.includes("[^cite-")) problems.push("footnote labels beginning cite- are reserved for citation notes");
+  for (const [i, line] of lines.entries()) if (/^\s+:::/.test(line)) problems.push(`indented ::: on line ${i + 1}; fences start at the line's beginning`);
 
   // Stories. A story is a quotation that opens with "**Story**"; the website
   // renders it as a box, and Markdown readers see a labelled quotation.
   const out: string[] = [];
+  /** Output lines that belong to a story, which are quotations in form only. */
+  const storyLine: boolean[] = [];
   let inStory: number | null = null;
   for (const [i, line] of lines.entries()) {
     const fence = FENCE.exec(line);
@@ -83,13 +114,16 @@ export function prepareBody(body: string, sources: ReadonlyMap<string, SourceRec
         if (name === "story" && rest.trim() === "") {
           inStory = i;
           out.push("> **Story**", ">");
+          storyLine.push(true, true);
         } else if (name === "suggestion" || /\bstatus=/.test(rest)) {
           problems.push(`pending-approval mark on line ${i + 1}; resolve it with the author before merging`);
           inStory = i;
           out.push("> **Story**", ">");
+          storyLine.push(true, true);
         } else {
           problems.push(`unknown block ":::${name}${rest}" on line ${i + 1}; the only block is :::story`);
           out.push(line);
+          storyLine.push(false);
         }
       } else if (name === "") {
         inStory = null;
@@ -99,6 +133,7 @@ export function prepareBody(body: string, sources: ReadonlyMap<string, SourceRec
       continue;
     }
     out.push(inStory === null ? line : line === "" ? ">" : `> ${line}`);
+    storyLine.push(inStory !== null);
   }
   if (inStory !== null) problems.push(`block opened on line ${inStory + 1} is never closed with :::`);
 
@@ -113,7 +148,8 @@ export function prepareBody(body: string, sources: ReadonlyMap<string, SourceRec
     inner
       .split(";")
       .map((raw) => {
-        const m = PART.exec(raw.trim());
+        const unverified = UNVERIFIED.test(raw);
+        const m = PART.exec(raw.replace(UNVERIFIED, "").trim());
         if (!m) {
           problems.push(`cannot read the reference "${raw.trim()}"`);
           return raw.trim();
@@ -121,7 +157,6 @@ export function prepareBody(body: string, sources: ReadonlyMap<string, SourceRec
         const cf = m[1] ?? "";
         const key = m[2]!;
         const locator = m[3] ?? "";
-        const unverified = m[4];
         if (unverified) problems.push(`reference to ${key}${locator ? ` ${locator}` : ""} is marked unverified; verify it or cut it`);
         const book = BOOKS[key];
         if (book) {
@@ -134,7 +169,7 @@ export function prepareBody(body: string, sources: ReadonlyMap<string, SourceRec
         }
         const source = sources.get(key);
         if (!source) {
-          problems.push(`reference to unknown source ${key}`);
+          problems.push(`reference to unknown source or Bible book ${key}`);
           return `${cf}${key} ${locator}`.trim();
         }
         cite(key);
@@ -142,15 +177,17 @@ export function prepareBody(body: string, sources: ReadonlyMap<string, SourceRec
           problems.push(`${key} may only be paraphrased, but it is cited inside a quotation`);
         }
         if (!introduced(source, at)) {
-          problems.push(`introduce ${source.short} (${source.abbrev}) in the text before its first reference`);
+          problems.push(`introduce ${source.short.replaceAll("*", "")} (${source.abbrev}) in the text before its first reference`);
         }
         const name = source.abbrev ?? source.short;
         return `${cf}${name}${locator ? ` ${locator.replace(/-/g, "–")}` : ""}`;
       })
       .join("; ");
 
-  const lineStart = (at: number) => text.lastIndexOf("\n", at - 1) + 1;
-  const quoted = (at: number) => text.slice(lineStart(at)).startsWith(">");
+  const quoted = (at: number) => {
+    const line = text.slice(0, at).split("\n").length - 1;
+    return out[line]!.startsWith(">") && !storyLine[line];
+  };
 
   // Both forms in one pass, in reading order.
   const both = new RegExp(`${NOTE.source}|${IN_TEXT.source}`, "g");
@@ -162,7 +199,11 @@ export function prepareBody(body: string, sources: ReadonlyMap<string, SourceRec
     return `(${render(inText!, at, quoted(at))})`;
   });
 
-  if (notes.length) text = `${text.trimEnd()}\n\n${notes.map((n, i) => `[^cite-${i + 1}]: ${n}.`).join("\n")}\n`;
+  for (const m of text.matchAll(LEFTOVER)) problems.push(`citation syntax left unresolved: "${m[0].trim()}"; write (@key locator) or [@key locator]`);
+  if (notes.length) {
+    const end = (n: string) => (n.endsWith(".") ? n : `${n}.`);
+    text = `${text.trimEnd()}\n\n${notes.map((n, i) => `[^cite-${i + 1}]: ${end(n)}`).join("\n")}\n`;
+  }
   return { markdown: text, cited, problems };
 }
 
@@ -198,14 +239,18 @@ function readableDate(date: string): string {
   return `${d ? `${Number(d)} ` : ""}${MONTHS[Number(m) - 1]} ${y}`;
 }
 
-/** Reader-facing names for the orders of authority. */
-export const AUTHORITY_LABEL: Record<SourceRecord["authority"], string> = {
-  scripture: "Scripture",
-  magisterium: "Magisterium",
-  "church-father-or-doctor": "Church Father or Doctor",
-  theology: "Theology",
-  philosophy: "Philosophy",
-  "empirical-research": "Empirical research",
-  "professional-guidance": "Professional guidance",
-  other: "Other",
-};
+const preparedFor = new WeakMap<Curriculum, ReadonlyMap<string, SourceRecord>>();
+/** The curriculum's source records by id. */
+export function sourcesById(c: Curriculum): ReadonlyMap<string, SourceRecord> {
+  let m = preparedFor.get(c);
+  if (!m) preparedFor.set(c, (m = new Map(c.sources.map((s) => [s.id, s]))));
+  return m;
+}
+
+const authorsFor = new WeakMap<Curriculum, ReadonlyMap<string, AuthorRecord>>();
+/** The curriculum's author records by id. */
+export function authorsById(c: Curriculum): ReadonlyMap<string, AuthorRecord> {
+  let m = authorsFor.get(c);
+  if (!m) authorsFor.set(c, (m = new Map(c.authors.map((a) => [a.id, a]))));
+  return m;
+}

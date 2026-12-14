@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { mkdtempSync, mkdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
-import { loadCurriculum, validateCurriculum, renderMarkdown, CurriculumIndex, type Problem } from "../src/index.ts";
+import { loadCurriculum, validateCurriculum, renderMarkdown, CurriculumIndex, citation, type Problem } from "../src/index.ts";
 import { newId } from "../src/new-id.ts";
 import { parse as parseYaml } from "yaml";
 
@@ -219,6 +219,17 @@ describe("validation", () => {
     expect(m).toMatch(/duplicate unit f000000001/);
     expect(m).toMatch(/no en unit with id f000000009/);
     expect(ps.find((p) => p.message.includes("not included"))?.severity).toBe("warning");
+  });
+});
+
+describe("citing a unit", () => {
+  const m = { id: "f000000001", title: "T", review: { status: "unreviewed-draft" as const, history: [] } };
+  const at = { version: "1.0.0", year: "2026" };
+  it("names one, two or more authors as APA does", () => {
+    expect(citation(m, { ...at, authors: ["A, B."] })).toMatch(/^A, B\. \(2026\)/);
+    expect(citation(m, { ...at, authors: ["A, B.", "C, D."] })).toMatch(/^A, B\., & C, D\. \(2026\)/);
+    expect(citation(m, { ...at, authors: ["A, B.", "C, D.", "E, F."] })).toMatch(/^A, B\., C, D\., & E, F\. \(2026\)/);
+    expect(citation(m, at)).toMatch(/^Formed Parents \(2026\)/);
   });
 });
 
