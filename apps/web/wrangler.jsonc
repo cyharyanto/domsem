@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "formedparents",
+  "name": "domsem",
   "compatibility_date": "2026-12-01",
   // Static assets only. There is deliberately no "main" script: requests that
   // only serve assets are free and unlimited, and do not count against Worker
