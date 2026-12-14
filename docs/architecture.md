@@ -13,7 +13,7 @@ The direction is set in [issue #1](https://github.com/cyharyanto/domsem/issues/1
 | **Honest provenance.** Readers can tell teaching from interpretation, and reviewed from unreviewed. | `authority` on source records; review status on every unit, shown on every page; "editorial review is not ecclesiastical approval" stated wherever review appears. | Schema requires review status; `unit-v1` requires sources. Doctrinal accuracy is checked by people, not code. |
 | **Parent-first curriculum.** Parents are the learners. | Stage and domain spine; `unit-v1` contract requires a parent audience, capabilities and sources; navigation by stage with "earlier" and "prepare ahead". | Schema refinement on `unit-v1`. |
 | **Public and independent.** The curriculum works without accounts, AI or a server. | Pre-rendered static site; build-time search index (Pagefind); downloadable editions. | Site tests: no third-party origins, no inline script. |
-| **Safe to serve.** Pages cannot be made to run foreign code. | No raw HTML in content; strict Content-Security-Policy (`default-src 'none'`), with only WebAssembly added on the search page. | Validator rejects raw HTML; site tests reject inline script and style and external origins. |
+| **Safe to serve.** Pages cannot be made to run foreign code. | No raw HTML in content; strict Content-Security-Policy (`default-src 'none'`), relaxed only for search: WebAssembly for Pagefind and `data:` images for its icons. | Validator rejects raw HTML; site tests reject inline script and style and external origins. |
 | **Identifiable deployments.** Anyone can tell which source revision is live. | Commit in every page footer and in `/version.json`; Wrangler deployment message is the commit. | Site test checks `/version.json`. |
 | **Correct licensing.** | `REUSE.toml`: software AGPL-3.0-or-later, curriculum CC BY-NC 4.0; licence texts in `LICENSES/`. | `reuse lint` in CI. |
 
@@ -51,15 +51,29 @@ Two future surfaces are not part of the issue yet and are recorded here so the s
 
 Both must be separate Workers on their own routes or subdomains (for example `app.` or `/api/*` on a different Worker), never a script in front of the static assets. That keeps the public curriculum unmetered and lets each dynamic surface carry its own controls: authentication before any metered work, rate limiting, a per-invocation CPU limit, and an account spending limit, which Cloudflare provides on the Workers Paid plan to block new invocations past a threshold. The curriculum must remain fully usable without either surface.
 
-## Locales and variants
+## Locales and layers
 
 **Locales.** A translation shares its unit's `id` and has its own `locale`. When a second locale is published, it gets its own URL prefix (for example `/id/` for Bahasa Indonesia), `hreflang` alternates between translations, and a sitemap per locale.
 
-**A secular variant for non-Catholic parents** is a separate question from language, and must not dilute the Catholic curriculum, either for readers or in search. The intended design:
+**Layers of grounding.** Formation will eventually be offered at three nested layers, each building on the one before:
 
-- Secular units are their own units with their own ids, not alternate renderings of Catholic units. A field such as `adapted_from` links a secular unit to the unit it was adapted from, so corrections can be traced across.
-- A `tradition` field (or equivalent) separates the two curricula. The validator forbids a Catholic unit from depending on a secular one, and the reverse wherever the dependency carries faith content.
-- The secular variant lives under its own URL prefix with its own landing page, navigation, sitemap and site name in search results. The Catholic curriculum stays at the root.
-- Each page is canonical for itself. `hreflang` is used only for languages, never to relate the two variants. Where a unit is genuinely identical in both (for example, pure developmental guidance), it is published once, in one variant, with a canonical URL, and linked from the other; it is not duplicated.
+1. **General:** philosophy, empirical research and professional guidance, for any parent.
+2. **Christian:** adds Scripture, read in a broadly shared, non-denominational way.
+3. **Catholic:** adds magisterial teaching, the Fathers and saints, the sacraments and the Church's liturgical life. This is the complete curriculum, and the site's identity.
 
-None of this is built yet. The decisions to make first: the variant's name and URL prefix, and which domains (for example human development, pedagogy) can be shared outright.
+The layers are nested, not parallel. A general unit is equally part of the Christian and Catholic curricula, so there is one curriculum, not three copies. The Christian and general offerings are narrower views of it. This keeps the Catholic curriculum whole, because nothing in it is a diluted rendering of something else, and it gives every piece of content one canonical home.
+
+The intended mechanism, not yet built:
+
+- Each unit declares the layer it is grounded in (a field such as `grounding: general | christian | catholic`).
+- The grounding follows from the unit's sources, and the validator enforces it: a general unit may cite only `philosophy`, `empirical-research`, `professional-guidance` and similar records; a Christian unit may add `scripture`; only a Catholic unit may cite `magisterium` or `church-father-or-doctor`.
+- Dependencies only point inward: a unit may depend on units of its own layer or a more general one, never on a more specific one, so a general pathway never leads into material it cannot stand on. The validator enforces this too.
+- Where a single topic needs different treatments, those are separate units linked by `prerequisites` (the Catholic unit builds on the general one), not variants of one unit.
+
+Search and readers:
+
+- Every unit has one canonical URL. The Christian and general offerings are entry points (their own landing pages and stage navigation, filtered by grounding) that link to canonical unit pages; they do not republish them under other URLs. No duplicate content arises, and the Catholic site stays at the root.
+- Unit pages state their grounding visibly, so a general reader knows what a page does and does not assume, and a Catholic reader knows where the specifically Catholic treatment continues.
+- `hreflang` is used only for languages, never to relate layers.
+
+Decisions to make first: the names and URL prefixes of the general and Christian entry points, and whether section-level grounding is needed (a unit whose general argument is followed by its Catholic completion) or whole units suffice.
