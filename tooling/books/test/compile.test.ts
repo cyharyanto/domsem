@@ -32,7 +32,7 @@ describe("compiled editions", () => {
 
 describe("adaptBody", () => {
   it("nests headings, namespaces footnotes and absolutises unit links outside code", () => {
-    const out = adaptBody("ds-0002", "## A\n\nx[^1] [y](unit:ds-0003#h)\n\n```\n## code[^1]\n```\n\n[^1]: S.", (id) => `https://x/${id}/`);
-    expect(out).toBe("### A\n\nx[^ds-0002-1] [y](https://x/ds-0003/#h)\n\n```\n## code[^1]\n```\n\n[^ds-0002-1]: S.");
+    const out = adaptBody("f000000002", "## A\n\nx[^1] [y](unit:f000000003#h)\n\n```\n## code[^1]\n```\n\n[^1]: S.", (id) => `https://x/${id}/`);
+    expect(out).toBe("### A\n\nx[^f000000002-1] [y](https://x/f000000003/#h)\n\n```\n## code[^1]\n```\n\n[^f000000002-1]: S.");
   });
 });

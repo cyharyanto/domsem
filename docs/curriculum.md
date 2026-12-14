@@ -23,8 +23,8 @@ Every unit is Markdown with YAML frontmatter, validated by `packages/curriculum/
 
 | Field | Meaning |
 |---|---|
-| `id` | Permanent internal identifier, `ds-NNNN`, for cross-references (`unit:` links, prerequisites, editions) and for matching translations. Never changed, never reused. Not shown in URLs. |
-| `slug` | The unit's URL and permanent link: `/units/<slug>/`. Never change it once published. |
+| `id` | Permanent identifier: 10 lowercase hex characters from a secure random generator, like a short commit hash (`2ff8ba63ea`). Generate it with `pnpm new-id`, which never repeats an existing id or produces one YAML would read as a number. It implies no order, never changes once released, and is never reused. Used for the permanent link `/u/<id>/`, for cross-references (`unit:` links, prerequisites, editions) and for matching translations, which share it. |
+| `slug` | The readable URL, `/units/<slug>/`, and the canonical address for search engines. Avoid changing it once published; if wording must change, use `previous_slugs`. |
 | `previous_slugs` | Slugs the unit was published under before. To rename a unit, move its slug here and set a new one; the old URL redirects. Current and previous slugs are unique within a locale. |
 | `title`, `summary` | Title and a one-sentence summary. |
 | `locale` | BCP 47 language tag, e.g. `en`, `id`. |
@@ -65,7 +65,7 @@ All 21 current units are `legacy-v0.1` and `unreviewed-draft`. Reworking them in
 - CommonMark with GitHub extensions (tables, footnotes). No raw HTML.
 - No level-1 heading: the title comes from metadata. Start sections at `##`.
 - Cite with footnotes: `text[^1]` and `[^1]: Source, locator.` Every footnote must be cited and every citation defined.
-- Link to another unit by id, not by URL: `[Who Made Me?](unit:ds-0006)`. Optionally add a heading anchor: `unit:ds-0006#section`.
+- Link to another unit by id, not by URL: `[Who Made Me?](unit:2ff8ba63ea)`. Optionally add a heading anchor: `unit:2ff8ba63ea#section`.
 
 ## Editions
 

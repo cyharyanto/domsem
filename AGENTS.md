@@ -35,8 +35,9 @@ These rules govern how you know and claim things here. Facts about the repositor
 ## Change structure deliberately
 
 - Start from the objective and the outcome that must hold, then the risks to it, then the mechanism. Name a mechanism as one example of meeting an outcome, never as the requirement itself.
-- Never change or reuse a unit's id. Ids outlive titles, file paths and translations.
-- Never drop a published slug: a unit's URL is its permanent link. To rename a unit, move its old slug to `previous_slugs`.
+- Generate every unit id with `pnpm new-id`. Never invent, derive, sequence or hand-edit an id.
+- If validation reports a duplicate id, regenerate the id of the unit that has not been released. Never change or reuse a released id: it is in published permanent links.
+- Never drop a published slug. To rename a unit, move its old slug to `previous_slugs`.
 - Never break a public URL without a redirect.
 - Prefer a check that fails the build to a rule that relies on someone remembering it.
 

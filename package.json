@@ -15,7 +15,8 @@
     "dev": "pnpm --filter @domsem/web dev",
     "build": "pnpm validate && pnpm --filter @domsem/web build",
     "deploy": "pnpm --filter @domsem/web run deploy",
-    "test:site": "pnpm --filter @domsem/web test"
+    "test:site": "pnpm --filter @domsem/web test",
+    "new-id": "node packages/curriculum/src/new-id.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",

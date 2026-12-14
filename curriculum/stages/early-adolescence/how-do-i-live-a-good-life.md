@@ -1,5 +1,5 @@
 ---
-id: ds-0012
+id: 3ed82b510c
 slug: how-do-i-live-a-good-life
 title: "How Do I Live a Good Life?"
 locale: en

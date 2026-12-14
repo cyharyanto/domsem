@@ -5,12 +5,12 @@ title: "Formed Parents: Complete Edition"
 locale: en
 sections:
   - title: Prologue
-    units: [ds-0001]
+    units: [9d5ede6e4b]
   - title: "Part I: Pre-School Formation (Birth to Age 5)"
-    units: [ds-0002, ds-0003, ds-0004, ds-0005]
+    units: [1bb2560898, a5f2e5fc4a, fde1532252, a1de383466]
   - title: "Part II: Primary Years (Years 1–6)"
-    units: [ds-0006, ds-0007, ds-0008, ds-0009, ds-0010, ds-0011]
+    units: [2ff8ba63ea, 638334a82a, 25a33b9954, 55938f796a, c7b0d06797, 6385cae687]
   - title: "Part III: Secondary Years (Years 7–12)"
-    units: [ds-0012, ds-0013, ds-0014, ds-0015, ds-0016, ds-0017]
+    units: [3ed82b510c, 6c6f77cd4f, 6cdc480235, 0dcfa6e72e, aa02ae2b24, 52d87e767a]
   - title: "Part IV: Adulthood in the Faith"
-    units: [ds-0018, ds-0019, ds-0020, ds-0021]
+    units: [77890999be, e50cf6e736, 3e097003af, 573967cded]

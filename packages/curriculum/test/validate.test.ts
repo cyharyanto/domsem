@@ -3,6 +3,8 @@ import { mkdtempSync, mkdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { loadCurriculum, validateCurriculum, renderMarkdown, CurriculumIndex, type Problem } from "../src/index.ts";
+import { newId } from "../src/new-id.ts";
+import { parse as parseYaml } from "yaml";
 
 const repoRoot = resolve(import.meta.dirname, "../../..");
 
@@ -16,7 +18,7 @@ domains:
 
 function unit(fields: Record<string, string>, body = "Text.\n"): string {
   const meta = {
-    id: "ds-0001",
+    id: "f000000001",
     slug: "one",
     title: '"One"',
     locale: "en",
@@ -72,7 +74,7 @@ describe("validation", () => {
 
   it("rejects malformed metadata", () => {
     const ps = problemsFor({ "curriculum/foundations/one.md": unit({ id: "unit-1", extra: "x" }) });
-    expect(messages(ps)).toMatch(/unit ids look like ds-0001/);
+    expect(messages(ps)).toMatch(/unit ids are 10 lowercase hex characters/);
     expect(messages(ps)).toMatch(/extra/);
   });
 
@@ -81,7 +83,7 @@ describe("validation", () => {
       "curriculum/foundations/one.md": unit({}),
       "curriculum/foundations/two.md": unit({}),
     });
-    expect(messages(dup)).toMatch(/id ds-0001 \(en\) already used/);
+    expect(messages(dup)).toMatch(/id f000000001 \(en\) already used/);
     expect(messages(dup)).toMatch(/slug one \(en\) is also used by/);
 
     const translated = problemsFor({
@@ -93,8 +95,8 @@ describe("validation", () => {
 
   it("keeps current and previous slugs unique, so old URLs stay unambiguous", () => {
     const ps = problemsFor({
-      "curriculum/foundations/a.md": unit({ id: "ds-0001", slug: "a", previous_slugs: "[old-a, a]" }),
-      "curriculum/foundations/b.md": unit({ id: "ds-0002", slug: "b", previous_slugs: "[old-a]" }),
+      "curriculum/foundations/a.md": unit({ id: "f000000001", slug: "a", previous_slugs: "[old-a, a]" }),
+      "curriculum/foundations/b.md": unit({ id: "f000000002", slug: "b", previous_slugs: "[old-a]" }),
     });
     const m = messages(ps);
     expect(m).toMatch(/previous slug a is listed twice or equals the current slug/);
@@ -110,25 +112,25 @@ describe("validation", () => {
         stages: "[nowhere]",
         domains: "[alchemy]",
         sources: "[missing-doc]",
-        prerequisites: "[ds-0999]",
-        related: "[ds-0001]",
+        prerequisites: "[f000000999]",
+        related: "[f000000001]",
       }),
     });
     const m = messages(ps);
     expect(m).toMatch(/unknown stage nowhere/);
     expect(m).toMatch(/unknown domain alchemy/);
     expect(m).toMatch(/unknown source missing-doc/);
-    expect(m).toMatch(/prerequisites lists unknown unit ds-0999/);
+    expect(m).toMatch(/prerequisites lists unknown unit f000000999/);
     expect(m).toMatch(/related lists the unit itself/);
   });
 
   it("finds prerequisite cycles", () => {
     const ps = problemsFor({
-      "curriculum/foundations/a.md": unit({ id: "ds-0001", slug: "a", prerequisites: "[ds-0002]" }),
-      "curriculum/foundations/b.md": unit({ id: "ds-0002", slug: "b", prerequisites: "[ds-0003]" }),
-      "curriculum/foundations/c.md": unit({ id: "ds-0003", slug: "c", prerequisites: "[ds-0001]" }),
+      "curriculum/foundations/a.md": unit({ id: "f000000001", slug: "a", prerequisites: "[f000000002]" }),
+      "curriculum/foundations/b.md": unit({ id: "f000000002", slug: "b", prerequisites: "[f000000003]" }),
+      "curriculum/foundations/c.md": unit({ id: "f000000003", slug: "c", prerequisites: "[f000000001]" }),
     });
-    expect(messages(ps)).toMatch(/prerequisite cycle: ds-0001 -> ds-0002 -> ds-0003 -> ds-0001/);
+    expect(messages(ps)).toMatch(/prerequisite cycle: f000000001 -> f000000002 -> f000000003 -> f000000001/);
   });
 
   it("holds unit-v1 units to the parent-first contract", () => {
@@ -149,7 +151,7 @@ describe("validation", () => {
       "",
       "Cited[^1] and missing[^2]. Left over {{ site.baseurl }}.",
       "",
-      "See [two](unit:ds-0404) and [bad](unit:nope).",
+      "See [two](unit:f000000404) and [bad](unit:nope).",
       "",
       "[^1]: Used.",
       "[^3]: Never cited.",
@@ -160,15 +162,15 @@ describe("validation", () => {
     expect(m).toMatch(/\[\^2\] is cited but not defined/);
     expect(m).toMatch(/\[\^3\] is defined but never cited/);
     expect(m).toMatch(/template syntax/);
-    expect(m).toMatch(/unknown unit ds-0404/);
+    expect(m).toMatch(/unknown unit f000000404/);
     expect(m).toMatch(/malformed unit link unit:nope/);
   });
 
   it("rejects a legacy URL claimed twice", () => {
     const legacy = '\n  label: "Old"\n  paths: ["/old/"]';
     const ps = problemsFor({
-      "curriculum/foundations/a.md": unit({ id: "ds-0001", slug: "a", legacy }),
-      "curriculum/foundations/b.md": unit({ id: "ds-0002", slug: "b", legacy }),
+      "curriculum/foundations/a.md": unit({ id: "f000000001", slug: "a", legacy }),
+      "curriculum/foundations/b.md": unit({ id: "f000000002", slug: "b", legacy }),
     });
     expect(messages(ps)).toMatch(/legacy path \/old\/ is also claimed/);
   });
@@ -176,20 +178,36 @@ describe("validation", () => {
   it("checks editions against units", () => {
     const ps = problemsFor({
       "curriculum/foundations/one.md": unit({}),
-      "curriculum/foundations/two.md": unit({ id: "ds-0002", slug: "two" }),
-      "curriculum/editions/e.yaml": "id: e\ntitle: E\nlocale: en\nsections:\n  - { title: S, units: [ds-0001, ds-0001, ds-0009] }\n",
+      "curriculum/foundations/two.md": unit({ id: "f000000002", slug: "two" }),
+      "curriculum/editions/e.yaml": "id: e\ntitle: E\nlocale: en\nsections:\n  - { title: S, units: [f000000001, f000000001, f000000009] }\n",
     });
     const m = messages(ps);
-    expect(m).toMatch(/unit ds-0001 appears twice/);
-    expect(m).toMatch(/no en unit with id ds-0009/);
+    expect(m).toMatch(/unit f000000001 appears twice/);
+    expect(m).toMatch(/no en unit with id f000000009/);
     expect(ps.find((p) => p.message.includes("not included"))?.severity).toBe("warning");
+  });
+});
+
+describe("unit ids", () => {
+  it("are generated as 10 hex characters that YAML reads as text", () => {
+    const ids = Array.from({ length: 2000 }, newId);
+    for (const id of ids) {
+      expect(id).toMatch(/^[0-9a-f]{10}$/);
+      expect(typeof parseYaml(`id: ${id}`).id).toBe("string");
+    }
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it("explain a value YAML read as a number", () => {
+    const ps = problemsFor({ "curriculum/foundations/one.md": unit({ id: "1234567890" }) });
+    expect(messages(ps)).toMatch(/unit ids are text; generate one with pnpm new-id/);
   });
 });
 
 describe("rendering", () => {
   it("resolves unit links, renders footnotes and drops raw HTML", () => {
-    const out = renderMarkdown("## Part\n\nSee [it](unit:ds-0002#x).[^1]\n\n<script>alert(1)</script>\n\n[^1]: Source.\n", {
-      unitHref: (id) => (id === "ds-0002" ? "/units/two/" : undefined),
+    const out = renderMarkdown("## Part\n\nSee [it](unit:f000000002#x).[^1]\n\n<script>alert(1)</script>\n\n[^1]: Source.\n", {
+      unitHref: (id) => (id === "f000000002" ? "/units/two/" : undefined),
     });
     expect(out.html).toContain('href="/units/two/#x"');
     expect(out.html).toContain(">References</h2>");
@@ -202,15 +220,15 @@ describe("index", () => {
   it("walks prerequisites transitively and relates units both ways", () => {
     const { curriculum } = loadCurriculum(
       fixture({
-        "curriculum/foundations/a.md": unit({ id: "ds-0001", slug: "a" }),
-        "curriculum/foundations/b.md": unit({ id: "ds-0002", slug: "b", prerequisites: "[ds-0001]" }),
-        "curriculum/stages/c.md": unit({ id: "ds-0003", slug: "c", stages: "[infancy]", prerequisites: "[ds-0002]", related: "[ds-0001]" }),
+        "curriculum/foundations/a.md": unit({ id: "f000000001", slug: "a" }),
+        "curriculum/foundations/b.md": unit({ id: "f000000002", slug: "b", prerequisites: "[f000000001]" }),
+        "curriculum/stages/c.md": unit({ id: "f000000003", slug: "c", stages: "[infancy]", prerequisites: "[f000000002]", related: "[f000000001]" }),
       }),
     );
     const index = new CurriculumIndex(curriculum, "en");
-    expect(index.prerequisiteClosure("ds-0003").map((u) => u.meta.id)).toEqual(["ds-0002", "ds-0001"]);
-    expect(index.related("ds-0001").map((u) => u.meta.id)).toEqual(["ds-0003"]);
-    expect(index.dependents("ds-0001").map((u) => u.meta.id)).toEqual(["ds-0002"]);
-    expect(index.inStage("infancy").map((u) => u.meta.id)).toEqual(["ds-0003"]);
+    expect(index.prerequisiteClosure("f000000003").map((u) => u.meta.id)).toEqual(["f000000002", "f000000001"]);
+    expect(index.related("f000000001").map((u) => u.meta.id)).toEqual(["f000000003"]);
+    expect(index.dependents("f000000001").map((u) => u.meta.id)).toEqual(["f000000002"]);
+    expect(index.inStage("infancy").map((u) => u.meta.id)).toEqual(["f000000003"]);
   });
 });

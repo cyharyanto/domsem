@@ -1,5 +1,5 @@
 ---
-id: ds-0005
+id: a1de383466
 slug: preparing-for-school
 title: "Preparing for School in a Secular World"
 locale: en

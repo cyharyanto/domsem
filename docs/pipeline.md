@@ -42,7 +42,7 @@ Checks what no single file can show on its own:
 
 Markdown is parsed as CommonMark with GitHub extensions, then converted to HTML:
 
-- `unit:ds-0006` links become the unit's current URL;
+- `unit:2ff8ba63ea` links become the unit's current URL;
 - footnotes become a numbered "References" section with back-links;
 - raw HTML is dropped (validation has already rejected it);
 - headings get ids, and the level-2 headings are collected for the "On this page" list;
@@ -56,7 +56,7 @@ At this step the build also records provenance: the release version from `packag
 
 ### 5. Post-build (`apps/web/scripts/postbuild.ts`)
 
-- **`_redirects`**, from `redirects.ts`: a unit's previous slugs, and every old URL recorded in unit and page metadata. The step fails if a redirect would shadow a page that exists, which also catches a page redirecting to itself.
+- **`_redirects`**, from `redirects.ts`: permanent links `/u/<id>/`, a unit's previous slugs, and every old URL recorded in unit and page metadata. The step fails if a redirect would shadow a page that exists, which also catches a page redirecting to itself.
 - **`_headers`**, from `headers.ts`: security headers, generated from one base Content-Security-Policy plus per-path additions.
 
 ### 6. Search index
@@ -73,7 +73,7 @@ At this step the build also records provenance: the release version from `packag
 |---|---|
 | `pnpm validate` | The curriculum is structurally sound (steps 1 and 2). |
 | `pnpm typecheck` | The TypeScript in the packages, tooling and site scripts type-checks. |
-| `pnpm test` | 18 tests: every validation rule against fixtures, rendering, the graph, and that the complete edition compiles with every footnote resolving. |
+| `pnpm test` | 20 tests: every validation rule against fixtures, rendering, the graph, and that the complete edition compiles with every footnote resolving. |
 | `pnpm build` | Everything above the site tests, end to end. |
 | `pnpm test:site` | 11 tests on `dist/`: no Worker script, no third-party origins, no inline script or style, every internal link and anchor resolves, no words glued to links, every security policy keeps the base directives, canonical URLs, sitemap, version, search index, Cloudflare limits. |
 

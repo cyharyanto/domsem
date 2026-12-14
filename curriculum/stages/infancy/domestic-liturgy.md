@@ -1,5 +1,5 @@
 ---
-id: ds-0003
+id: a5f2e5fc4a
 slug: domestic-liturgy
 title: "Domestic Liturgy: Creating a Home Filled with Holy Signs"
 locale: en

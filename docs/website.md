@@ -13,6 +13,7 @@ A pre-rendered static site (Astro), served by Cloudflare as static assets. No co
 | `/about/`, `/appendices/` | Pages that are not units | `curriculum/pages` |
 | `/search/` | Full-text search | Pagefind |
 | `/downloads/<edition>.md` | Generated edition, as a file download | `curriculum/editions` |
+| `/u/<id>/` | Permanent link: 302 to the unit's current URL | `_redirects` |
 | `/units/<previous-slug>/` | 301 to the unit's current URL, after a rename | `_redirects` |
 | v0.1 URLs (`/part-ii-primary/year-01/`, `/prologue/`, `/domsem.md`, …) | 301 to the new location | `_redirects` |
 | `/version.json` | Release version, commit, build time, unit count | build |
@@ -94,7 +95,8 @@ Curriculum Markdown cannot contain raw HTML (validation rejects it, and the rend
 
 `dist/_redirects` is generated from the curriculum by `apps/web/scripts/redirects.ts`:
 
-- A unit's URL, `/units/<slug>/`, is its permanent link. If a unit is ever renamed, each of its `previous_slugs` gives a **301** to the current URL, so old links keep working.
+- `/u/<id>/` is a unit's permanent link, shown on its page for citing and sharing. It gives a **302** to the unit's current URL: temporary on purpose, so browsers do not cache a slug that may change.
+- If a unit is renamed, each of its `previous_slugs` gives a **301** to the current URL, so old reading links keep working.
 - Every v0.1 URL listed in a unit's or page's `legacy.paths`, the four v0.1 part pages, and `/domsem.md` give a **301** to their new location.
 - Each rule is written with and without its trailing slash.
 

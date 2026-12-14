@@ -23,7 +23,9 @@ export function redirectRules(): Rule[] {
     if (from.endsWith("/") && from.length > 1) rules.push({ from: from.slice(0, -1), to, status, legacy });
   };
 
-  // A unit's URL is its permanent link. A renamed unit keeps its old URLs.
+  // Permanent links by unit id. 302, so browsers do not cache a slug that may change.
+  for (const u of index.units) add(`/u/${u.meta.id}/`, unitPath(u.meta.slug), 302, false);
+  // A renamed unit keeps its old reading URLs.
   for (const u of index.units) for (const old of u.meta.previous_slugs) add(unitPath(old), unitPath(u.meta.slug), 301, false);
 
   // URLs of the v0.1 Jekyll site.

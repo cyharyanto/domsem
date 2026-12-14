@@ -13,7 +13,7 @@ import { toString } from "mdast-util-to-string";
 import type { Root as MdRoot } from "mdast";
 import type { Root as HastRoot, Element } from "hast";
 
-export const UNIT_LINK = /^unit:(ds-\d{4})(#[\w-]+)?$/;
+export const UNIT_LINK = /^unit:([0-9a-f]{10})(#[\w-]+)?$/;
 
 export function parseMarkdown(body: string): MdRoot {
   const processor = unified().use(remarkParse).use(remarkGfm);

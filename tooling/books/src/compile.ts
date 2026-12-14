@@ -73,7 +73,7 @@ export function adaptBody(id: string, body: string, href: (id: string) => string
       return line
         .replace(/^(#{2,5}) /, "#$1 ")
         .replace(/\[\^([^\]\s]+)\]/g, `[^${id}-$1]`)
-        .replace(/\]\(unit:(ds-\d{4})(#[\w-]+)?\)/g, (_, target: string, hash = "") => `](${href(target)}${hash})`);
+        .replace(/\]\(unit:([0-9a-f]{10})(#[\w-]+)?\)/g, (_, target: string, hash = "") => `](${href(target)}${hash})`);
     })
     .join("\n");
 }

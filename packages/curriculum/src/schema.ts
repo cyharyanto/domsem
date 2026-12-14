@@ -5,8 +5,14 @@ import { z } from "zod";
 
 const kebab = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "use lowercase-kebab-case");
 
-/** Permanent unit identifier. Independent of file path, title, locale and format. */
-export const UnitId = z.string().regex(/^ds-\d{4}$/, "unit ids look like ds-0001");
+/**
+ * Permanent unit identifier: 10 lowercase hex characters from a secure random
+ * generator (`pnpm new-id`). Independent of file path, title, slug, locale and
+ * format, and implies no order.
+ */
+export const UnitId = z
+  .string({ error: "unit ids are text; generate one with pnpm new-id (YAML reads some digit-only values as numbers)" })
+  .regex(/^[0-9a-f]{10}$/, "unit ids are 10 lowercase hex characters; generate one with pnpm new-id");
 
 export const Locale = z.string().regex(/^[a-z]{2,3}(?:-[A-Z]{2})?$/, "use a BCP 47 tag such as en or id");
 

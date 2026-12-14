@@ -86,7 +86,7 @@ Releases follow [Semantic Versioning](https://semver.org/) and are cut by [relea
 | `feat!:`, `fix!:` or a `BREAKING CHANGE:` footer | anything that breaks a public contract | major |
 | `docs:`, `refactor:`, `test:`, `ci:`, `chore:`, `build:` | changes that do not alter what readers receive | none |
 
-Use a scope to say what changed, such as `fix(curriculum): correct CCC reference in ds-0006` or `feat(web): …`. Before 1.0.0, breaking changes bump the minor version. Version 1.0.0 will be cut deliberately, once the parent-first spine has representative coverage.
+Use a scope to say what changed, such as `fix(curriculum): correct CCC reference in 2ff8ba63ea` or `feat(web): …`. Before 1.0.0, breaking changes bump the minor version. Version 1.0.0 will be cut deliberately, once the parent-first spine has representative coverage.
 
 **Cutting a release.** Release-please keeps a release pull request open on `main` with the next version and the changelog. Merging it updates `CHANGELOG.md` and `package.json`, tags `vX.Y.Z`, publishes a GitHub release, and deploys that tag to production. Squash-merge other pull requests, so their Conventional Commit title becomes the commit on `main`.
 
