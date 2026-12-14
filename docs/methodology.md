@@ -79,6 +79,7 @@ Stories make a mechanism intelligible. They illustrate; evidence comes from rese
 
 ## Sources and citations
 
+- **Stand on the article's own argument and sources.** The author's earlier writing and talks stay outside the citations; the first person already marks the author's reasoning.
 - **Read before citing.** Every citation is checked against the passage it cites, with its locator.
 - **Paraphrase by default.** Quotation is reserved for sources whose terms allow it, such as a public-domain Bible translation, in our case the World English Bible, Catholic edition.
 - **Link to the rights holder's own copy where its terms allow linking**; otherwise give the locator alone. In our case, Scripture links to the NABRE at bible.usccb.org, research links through doi.org, and vatican.va texts are cited by document and paragraph while permission to link is outstanding.
