@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "formedparents",
+  "compatibility_date": "2026-12-01",
+  // Static assets only. There is deliberately no "main" script: requests that
+  // only serve assets are free and unlimited, and do not count against Worker
+  // request limits. Adding a script, run_worker_first or Workers Caching
+  // changes that, so dynamic features (accounts, the agent) belong in a
+  // separate Worker on their own route.
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "routes": [{ "pattern": "formedparents.org", "custom_domain": true }],
+  "workers_dev": true,
+  "preview_urls": false
+}

@@ -1,0 +1,31 @@
+---
+import type { Unit } from "@domsem/curriculum";
+import { index, unitPath, REVIEW_LABEL } from "../lib/site.ts";
+
+interface Props {
+  units: Unit[];
+  empty?: string;
+}
+
+const { units, empty = "No units yet." } = Astro.props;
+const stageLabel = new Map(index.stages.map((s) => [s.id, s.label]));
+---
+
+{
+  units.length === 0 ? (
+    <p class="muted">{empty}</p>
+  ) : (
+    <ul class="unit-list">
+      {units.map((u) => (
+        <li>
+          <a href={unitPath(u.meta.slug)}>{u.meta.title}</a>
+          <span class="unit-list-meta">
+            {u.meta.legacy && <span>v0.1 {u.meta.legacy.label}</span>}
+            <span>{u.meta.stages.map((s) => stageLabel.get(s)).join(", ")}</span>
+            <span class={`status status-${u.meta.review.status}`}>{REVIEW_LABEL[u.meta.review.status]}</span>
+          </span>
+        </li>
+      ))}
+    </ul>
+  )
+}

@@ -1,0 +1,92 @@
+// Build-time data for every page. The site reads the curriculum only through
+// @domsem/curriculum, the same path editions and the agent use.
+import { execFileSync } from "node:child_process";
+import { existsSync } from "node:fs";
+import { dirname, resolve } from "node:path";
+import { CurriculumIndex, loadValidCurriculum, renderMarkdown, type Rendered, type Unit } from "@domsem/curriculum";
+import { unitPath } from "@domsem/books";
+
+export const SITE = {
+  name: "Formed Parents",
+  project: "Domestic Seminary",
+  tagline: "Preparing parents. Forming generations.",
+  description: "A lifelong Catholic formation resource, beginning before parenthood.",
+  origin: "https://formedparents.org",
+  repo: "https://github.com/cyharyanto/domsem",
+  locale: "en",
+} as const;
+
+/** Repository root: the nearest ancestor of the working directory holding the workspace file. */
+export const ROOT = (() => {
+  for (let dir = process.cwd(); ; dir = dirname(dir)) {
+    if (existsSync(resolve(dir, "pnpm-workspace.yaml"))) return dir;
+    if (dirname(dir) === dir) throw new Error("repository root not found");
+  }
+})();
+
+export const curriculum = loadValidCurriculum(ROOT);
+export const index = new CurriculumIndex(curriculum, SITE.locale);
+
+export const unitHref = (id: string): string | undefined => {
+  const u = index.unit(id);
+  return u ? unitPath(u.meta.slug) : undefined;
+};
+
+const rendered = new Map<string, Rendered>();
+export function render(file: string, body: string): Rendered {
+  let r = rendered.get(file);
+  if (!r) {
+    r = renderMarkdown(body, { unitHref });
+    rendered.set(file, r);
+  }
+  return r;
+}
+
+function git(...args: string[]): string | undefined {
+  try {
+    return execFileSync("git", args, { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim() || undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+/** The source revision this build was made from. */
+export const REVISION = {
+  commit: process.env.GITHUB_SHA ?? git("rev-parse", "HEAD") ?? "unknown",
+  dirty: Boolean(git("status", "--porcelain")),
+  builtAt: new Date().toISOString(),
+};
+
+/** Date of the last commit that touched a file (YYYY-MM-DD). Needs full history. */
+export function lastChanged(file: string): string | undefined {
+  return git("log", "-1", "--format=%cs", "--", file);
+}
+
+export const links = {
+  source: (file: string) => `${SITE.repo}/blob/main/${file}`,
+  history: (file: string) => `${SITE.repo}/commits/main/${file}`,
+  edit: (file: string) => `${SITE.repo}/edit/main/${file}`,
+  report: (u: Unit) =>
+    `${SITE.repo}/issues/new?${new URLSearchParams({
+      title: `[${u.meta.id}] ${u.meta.title}: `,
+      body: `Unit: ${u.meta.id} (${SITE.origin}${unitPath(u.meta.slug)})\n\nWhat needs correcting, and the source for the correction:\n`,
+    })}`,
+};
+
+export const stagePath = (id: string) => `/stages/${id}/`;
+export const domainPath = (id: string) => `/domains/${id}/`;
+export { unitPath };
+
+export const REVIEW_LABEL: Record<string, string> = {
+  "unreviewed-draft": "Unreviewed draft",
+  "in-review": "In review",
+  "editorially-reviewed": "Editorially reviewed",
+};
+
+export const AUDIENCE_LABEL: Record<string, string> = {
+  parent: "Parents",
+  child: "Children",
+  adolescent: "Adolescents",
+  "young-adult": "Young adults",
+  grandparent: "Grandparents",
+};

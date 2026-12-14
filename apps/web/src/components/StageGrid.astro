@@ -1,0 +1,21 @@
+---
+import { index, stagePath } from "../lib/site.ts";
+---
+
+<ol class="stage-grid">
+  {
+    index.stages.map((s) => {
+      const count = index.inStage(s.id).length;
+      return (
+        <li>
+          <a href={stagePath(s.id)}>
+            <span class="stage-ages">{s.ages}</span>
+            <span class="stage-label">{s.label}</span>
+            <span class="stage-focus">{s.focus}</span>
+            <span class="stage-count">{count === 0 ? "In preparation" : `${count} unit${count === 1 ? "" : "s"}`}</span>
+          </a>
+        </li>
+      );
+    })
+  }
+</ol>

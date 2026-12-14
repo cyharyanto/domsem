@@ -1,0 +1,66 @@
+---
+import Base from "../layouts/Base.astro";
+import StageGrid from "../components/StageGrid.astro";
+import { SITE, index, domainPath } from "../lib/site.ts";
+---
+
+<Base>
+  <section class="hero">
+    <p class="eyebrow">{SITE.project}</p>
+    <h1>{SITE.name}</h1>
+    <p class="tagline">{SITE.tagline}</p>
+    <p class="lede">{SITE.description}</p>
+  </section>
+
+  <section class="mission">
+    <p class="pull">Prepare parents before their children need them to be prepared.</p>
+    <p>
+      The parent is the primary learner; the child is the primary beneficiary; the family is the formative environment.
+      Your child's development shapes what you need to learn next, and the curriculum follows it: from before you have a
+      child, through each stage of their growth, to accompanying adult children and grandchildren.
+    </p>
+    <p>
+      Formed Parents builds the theological understanding, moral judgement, character, intellectual competence and
+      teaching ability needed to form children in faith, reason, virtue and Christian life. It complements parish life,
+      sacramental preparation and existing adult formation.
+    </p>
+  </section>
+
+  <section aria-labelledby="stages-heading">
+    <h2 id="stages-heading">Find your stage</h2>
+    <p class="muted">
+      Start wherever you are. Age bands are guides, not thresholds: every child and family is different, and you can
+      look back to recover what you missed or ahead to prepare.
+    </p>
+    <StageGrid />
+  </section>
+
+  <section aria-labelledby="topics-heading">
+    <h2 id="topics-heading">Browse by topic</h2>
+    <ul class="chip-list">
+      {index.domains.map((d) => <li><a class="chip" href={domainPath(d.id)}>{d.label}</a></li>)}
+    </ul>
+  </section>
+
+  <section class="notice" aria-labelledby="status-heading">
+    <h2 id="status-heading">Where this stands</h2>
+    <p>
+      The units here are the <strong>v0.1 draft</strong> of the Domestic Seminary curriculum, written chiefly for
+      children with notes for parents. They are being reworked into parent-first formation, unit by unit, and none has
+      yet been reviewed for sources or doctrine. Each page shows its review status.
+    </p>
+    <p>
+      Corrections are welcome: every unit links to the place to report a problem, and the whole curriculum is
+      <a href={SITE.repo}>open on GitHub</a>.
+    </p>
+  </section>
+
+  <section aria-labelledby="foundations-heading">
+    <h2 id="foundations-heading">Foundations in Church teaching</h2>
+    <p>
+      <em>Gravissimum Educationis</em> §3 · <em>Apostolicam Actuositatem</em> §30 · <em>Catechesi Tradendae</em> §§43,
+      45, 68 · <em>Familiaris Consortio</em> §66 · <em>Catechism of the Catholic Church</em> §§2221–2226 ·
+      <em>Amoris Laetitia</em> §§259–290
+    </p>
+  </section>
+</Base>

@@ -1,0 +1,17 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="Search" description="Search the Formed Parents curriculum." unsearchable>
+  <link slot="head" rel="stylesheet" href="/pagefind/pagefind-component-ui.css" />
+  <script slot="head" type="module" src="/pagefind/pagefind-component-ui.js" is:inline></script>
+  <h1>Search</h1>
+  <div class="search">
+    <pagefind-input></pagefind-input>
+    <pagefind-summary></pagefind-summary>
+    <pagefind-results></pagefind-results>
+  </div>
+  <noscript>
+    <p>Search needs JavaScript. You can also browse by <a href="/stages/">stage</a> or <a href="/domains/">topic</a>.</p>
+  </noscript>
+</Base>

@@ -1,0 +1,110 @@
+// Properties of the built site. Run after `pnpm build`.
+import { describe, expect, it } from "vitest";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { join, relative, resolve } from "node:path";
+import { parse as parseJsonc } from "./jsonc.ts";
+
+const web = resolve(import.meta.dirname, "..");
+const dist = join(web, "dist");
+
+if (!existsSync(join(dist, "index.html"))) {
+  throw new Error("dist/ is missing: run `pnpm build` before the site tests");
+}
+
+function files(dir: string): string[] {
+  return readdirSync(dir).flatMap((name) => {
+    const full = join(dir, name);
+    return statSync(full).isDirectory() ? files(full) : [full];
+  });
+}
+
+const all = files(dist);
+const html = all.filter((f) => f.endsWith(".html"));
+const pageOf = (f: string) => "/" + relative(dist, f).replace(/index\.html$/, "").replaceAll("\\", "/");
+const redirects = readFileSync(join(dist, "_redirects"), "utf8")
+  .trim()
+  .split("\n")
+  .map((l) => l.split(" ")[0]!);
+
+describe("the deployed site needs no Worker", () => {
+  const config = parseJsonc(readFileSync(join(web, "wrangler.jsonc"), "utf8")) as Record<string, any>;
+
+  it("serves static assets only, so requests are not metered", () => {
+    expect(config.main).toBeUndefined();
+    expect(config.assets?.directory).toBe("./dist");
+    expect(config.assets?.run_worker_first).toBeUndefined();
+  });
+
+  it("keeps redirects and headers within Cloudflare's static limits", () => {
+    expect(redirects.length).toBeLessThanOrEqual(2000);
+    const headerRules = readFileSync(join(dist, "_headers"), "utf8").split("\n").filter((l) => /^\//.test(l));
+    expect(headerRules.length).toBeLessThanOrEqual(100);
+  });
+});
+
+describe("pages", () => {
+  it("load nothing from other origins", () => {
+    for (const f of html) {
+      const src = readFileSync(f, "utf8");
+      const external = [...src.matchAll(/<(?:script|link|img|iframe)\b[^>]*\b(?:src|href)="(https?:)?\/\/[^"]*"/g)]
+        .map((m) => m[0])
+        .filter((tag) => !/rel="(?:canonical|license)"/.test(tag));
+      expect(external, pageOf(f)).toEqual([]);
+    }
+  });
+
+  it("contain no inline script or style, which the CSP would block", () => {
+    for (const f of html) {
+      const src = readFileSync(f, "utf8");
+      expect(src, pageOf(f)).not.toMatch(/<script(?![^>]*\bsrc=)[^>]*>/);
+      expect(src, pageOf(f)).not.toMatch(/<style\b/);
+      expect(src, pageOf(f)).not.toMatch(/\sstyle="/);
+    }
+  });
+
+  it("each have a language, a title and a canonical URL", () => {
+    for (const f of html.filter((f) => !f.endsWith("404.html"))) {
+      const src = readFileSync(f, "utf8");
+      expect(src, pageOf(f)).toMatch(/<html lang="en">/);
+      expect(src, pageOf(f)).toMatch(/<title>[^<]+<\/title>/);
+      expect(src, pageOf(f)).toContain(`<link rel="canonical" href="https://formedparents.org${pageOf(f)}">`);
+    }
+  });
+
+  it("link only to pages, files and redirects that exist", () => {
+    const targets = new Set([...all.map((f) => "/" + relative(dist, f).replaceAll("\\", "/")), ...html.map(pageOf), ...redirects]);
+    const broken: string[] = [];
+    for (const f of html) {
+      const src = readFileSync(f, "utf8");
+      const ids = new Set([...src.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
+      for (const [, href] of src.matchAll(/\bhref="([^"]+)"/g)) {
+        if (/^(https?:|mailto:)/.test(href!)) continue;
+        const [path, hash] = href!.split("#");
+        if (!path) {
+          if (hash && !ids.has(hash)) broken.push(`${pageOf(f)} -> #${hash}`);
+          continue;
+        }
+        if (!targets.has(path)) broken.push(`${pageOf(f)} -> ${path}`);
+      }
+    }
+    expect(broken).toEqual([]);
+  });
+});
+
+describe("generated outputs", () => {
+  it("identify the deployed revision", () => {
+    const v = JSON.parse(readFileSync(join(dist, "version.json"), "utf8"));
+    expect(v.commit).toMatch(/^[0-9a-f]{40}$/);
+  });
+
+  it("list every unit in the sitemap", () => {
+    const sitemap = readFileSync(join(dist, "sitemap.xml"), "utf8");
+    for (const f of html.filter((f) => pageOf(f).startsWith("/units/"))) {
+      expect(sitemap).toContain(`<loc>https://formedparents.org${pageOf(f)}</loc>`);
+    }
+  });
+
+  it("index units for search", () => {
+    expect(existsSync(join(dist, "pagefind", "pagefind-entry.json"))).toBe(true);
+  });
+});
