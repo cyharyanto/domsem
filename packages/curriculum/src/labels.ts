@@ -29,8 +29,21 @@ export const AUDIENCE_LABEL: Record<AudienceName, string> = {
   grandparent: "Grandparents",
 };
 
-/** How to cite a unit: its title, id, release and review status, and its permanent link. */
-export function citation(m: Pick<UnitMeta, "id" | "title" | "review">, at: { version: string; year: string }): string {
+/**
+ * How to cite a unit: its authors (or the publication), title, id, release and
+ * review status, and its permanent link.
+ */
+export function citation(
+  m: Pick<UnitMeta, "id" | "title" | "review">,
+  at: { version: string; year: string; authors?: string[] },
+): string {
   const status = REVIEW_LABEL[m.review.status].toLowerCase();
-  return `${PUBLICATION.name} (${at.year}). ${m.title} [Unit ${m.id}, version ${at.version}, ${status}]. ${absoluteUrl(routes.permalink(m.id))}`;
+  const link = absoluteUrl(routes.permalink(m.id));
+  if (at.authors?.length) {
+    return `${at.authors.join(", & ")} (${at.year}). ${m.title}. ${PUBLICATION.name} [Unit ${m.id}, version ${at.version}, ${status}]. ${link}`;
+  }
+  return `${PUBLICATION.name} (${at.year}). ${m.title} [Unit ${m.id}, version ${at.version}, ${status}]. ${link}`;
 }
+
+/** The standard line for a unit whose stories use illustrative details. */
+export const ILLUSTRATIONS_NOTE = "Names and details in the stories are illustrative; the situations are drawn from the author's experience.";

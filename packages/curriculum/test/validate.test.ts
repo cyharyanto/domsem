@@ -138,9 +138,23 @@ describe("validation", () => {
       "curriculum/foundations/one.md": unit({ contract: "unit-v1", audience: "[child]" }),
     });
     const m = messages(ps);
-    for (const field of ["written for parents", "summary", "capabilities", "source record"]) {
+    for (const field of ["written for parents", "summary", "capabilities", "source record", "name their author"]) {
       expect(m).toContain(field);
     }
+  });
+
+  it("checks authors, and that cited and listed sources agree", () => {
+    const record = (id: string) => `id: ${id}\ntitle: T\nshort: "*T*"\nauthority: magisterium\nusage: paraphrase-only\nread: full-text\n`;
+    const m = messages(
+      problemsFor({
+        "curriculum/sources/a.yaml": record("a"),
+        "curriculum/sources/b.yaml": record("b"),
+        "curriculum/foundations/one.md": unit({ sources: "[b]", authors: "[nobody]" }, "Text (@a 1).\n"),
+      }),
+    );
+    expect(m).toContain("unknown author nobody");
+    expect(m).toContain("cites a without listing it in sources");
+    expect(m).toContain("lists source b but never cites it");
   });
 
   it("checks Markdown bodies", () => {

@@ -107,6 +107,20 @@ export function renderMarkdown(body: string, opts: RenderOptions): Rendered {
     });
   };
 
+  // A quotation that opens with "**Story**" (see citations.ts) becomes a story box.
+  const storyBoxes = () => (tree: HastRoot) => {
+    visit(tree, "element", (el: Element) => {
+      if (el.tagName !== "blockquote") return;
+      const first = el.children.find((c): c is Element => c.type === "element");
+      const strong = first?.children.length === 1 ? first.children[0] : undefined;
+      if (first?.tagName !== "p" || strong?.type !== "element" || strong.tagName !== "strong" || hastText(strong) !== "Story") return;
+      el.tagName = "aside";
+      el.properties = { className: ["story"], ariaLabel: "Story" };
+      first.properties = { className: ["story-label"], ariaHidden: "true" };
+      first.children = [{ type: "text", value: "Story" }];
+    });
+  };
+
   const processor = unified()
     .use(remarkParse)
     .use(remarkGfm)
@@ -114,6 +128,7 @@ export function renderMarkdown(body: string, opts: RenderOptions): Rendered {
     // Raw HTML is dropped (allowDangerousHtml is off); lint rejects it earlier.
     .use(remarkRehype, { footnoteLabel: opts.footnoteLabel ?? "References", footnoteLabelTagName: "h2" })
     .use(rehypeSlug)
+    .use(storyBoxes)
     .use(collectHeadings)
     .use(rehypeStringify);
 
