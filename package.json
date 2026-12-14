@@ -17,7 +17,8 @@
     "deploy": "pnpm --filter @domsem/web run deploy",
     "test:site": "pnpm --filter @domsem/web test",
     "new-id": "node packages/curriculum/src/new-id.ts",
-    "screenshots": "node apps/web/scripts/screenshots.ts"
+    "screenshots": "node apps/web/scripts/screenshots.ts",
+    "test:a11y": "node apps/web/scripts/a11y.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",

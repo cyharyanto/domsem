@@ -123,6 +123,15 @@ describe("pages", () => {
     }
   });
 
+  it("each have one h1 and headings that never skip a level", () => {
+    for (const f of html) {
+      const levels = [...readFileSync(f, "utf8").matchAll(/<h([1-6])[\s>]/g)].map((m) => Number(m[1]));
+      expect(levels.filter((l) => l === 1).length, pageOf(f)).toBe(1);
+      const skips = levels.flatMap((l, i) => (i > 0 && l > levels[i - 1]! + 1 ? [`h${levels[i - 1]} -> h${l}`] : []));
+      expect(skips, pageOf(f)).toEqual([]);
+    }
+  });
+
   it("each have a language, a title and a canonical URL", () => {
     for (const f of html.filter((f) => !f.endsWith("404.html"))) {
       const src = readFileSync(f, "utf8");

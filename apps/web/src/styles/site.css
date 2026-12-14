@@ -204,3 +204,24 @@ main { padding-top: 1.5rem; padding-bottom: 3rem; }
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto !important; transition: none !important; }
 }
+
+/* Search: map Pagefind's palette onto the site's colour tokens, which meet
+   WCAG contrast in both colour schemes. "html .search" outranks Pagefind's
+   own theme selectors wherever they are applied. */
+html .search,
+html .search * {
+  --pf-text: var(--ink);
+  --pf-text-secondary: var(--muted);
+  --pf-text-muted: var(--muted);
+  --pf-background: var(--surface);
+  --pf-border: var(--rule);
+  --pf-border-focus: var(--accent);
+  --pf-hover: var(--accent-soft);
+  /* Text colour of highlighted search terms. */
+  --pf-mark: var(--brand);
+  --pf-summary-font-size: 0.95rem;
+  --pf-input-font-size: 1.05rem;
+  --pf-result-title-font-size: 1.05rem;
+  --pf-result-excerpt-font-size: 0.95rem;
+  --pf-font: var(--text);
+}
