@@ -1,0 +1,129 @@
+// Markdown handling shared by every delivery mode.
+//
+// Curriculum Markdown is CommonMark + GFM with no raw HTML. Cross-references
+// use `unit:<id>` links so they survive renames, moves and translation.
+import { unified } from "unified";
+import remarkParse from "remark-parse";
+import remarkGfm from "remark-gfm";
+import remarkRehype from "remark-rehype";
+import rehypeSlug from "rehype-slug";
+import rehypeStringify from "rehype-stringify";
+import { visit } from "unist-util-visit";
+import { toString } from "mdast-util-to-string";
+import type { Root as MdRoot } from "mdast";
+import type { Root as HastRoot, Element } from "hast";
+
+export const UNIT_LINK = /^unit:(ds-\d{4})(#[\w-]+)?$/;
+
+export function parseMarkdown(body: string): MdRoot {
+  const processor = unified().use(remarkParse).use(remarkGfm);
+  return processor.runSync(processor.parse(body)) as MdRoot;
+}
+
+/** Structural problems in a Markdown body, as plain messages. */
+export function lintMarkdown(body: string, knownUnit: (id: string) => boolean): string[] {
+  const tree = parseMarkdown(body);
+  const messages: string[] = [];
+  const used = new Set<string>();
+  const defined = new Set<string>();
+
+  visit(tree, (node) => {
+    const line = node.position?.start.line;
+    const at = line ? ` (line ${line})` : "";
+    switch (node.type) {
+      case "html":
+        messages.push(`raw HTML is not allowed${at}`);
+        break;
+      case "heading":
+        if (node.depth === 1) messages.push(`level-1 heading; the title comes from metadata${at}`);
+        break;
+      case "footnoteReference":
+        used.add(node.identifier);
+        break;
+      case "footnoteDefinition":
+        if (defined.has(node.identifier)) messages.push(`footnote [^${node.label}] defined twice${at}`);
+        defined.add(node.identifier);
+        break;
+      case "link": {
+        const m = UNIT_LINK.exec(node.url);
+        if (node.url.startsWith("unit:") && !m) messages.push(`malformed unit link ${node.url}${at}`);
+        if (m && !knownUnit(m[1]!)) messages.push(`link to unknown unit ${m[1]}${at}`);
+        break;
+      }
+      case "text":
+        if (/\{\{|\{%/.test(node.value)) messages.push(`template syntax left in text${at}`);
+        // GFM only parses [^x] as a reference when x is defined; otherwise it
+        // stays literal text and the citation silently disappears.
+        for (const m of node.value.matchAll(/\[\^([^\]\s]+)\]/g)) {
+          messages.push(`footnote [^${m[1]}] is cited but not defined${at}`);
+        }
+        break;
+    }
+  });
+
+  for (const id of used) if (!defined.has(id)) messages.push(`footnote [^${id}] is cited but not defined`);
+  for (const id of defined) if (!used.has(id)) messages.push(`footnote [^${id}] is defined but never cited`);
+  return messages;
+}
+
+export interface Heading {
+  id: string;
+  text: string;
+}
+
+export interface Rendered {
+  html: string;
+  /** Level-2 headings, for on-page navigation. */
+  headings: Heading[];
+  /** Plain text, for search and retrieval. */
+  text: string;
+}
+
+export interface RenderOptions {
+  /** Maps a unit id to its public URL. */
+  unitHref: (id: string) => string | undefined;
+  footnoteLabel?: string;
+}
+
+export function renderMarkdown(body: string, opts: RenderOptions): Rendered {
+  const headings: Heading[] = [];
+
+  const resolveUnitLinks = () => (tree: MdRoot) => {
+    visit(tree, "link", (node) => {
+      const m = UNIT_LINK.exec(node.url);
+      if (!m) return;
+      const href = opts.unitHref(m[1]!);
+      if (!href) throw new Error(`unresolved unit link ${node.url}`);
+      node.url = href + (m[2] ?? "");
+    });
+  };
+
+  const collectHeadings = () => (tree: HastRoot) => {
+    visit(tree, "element", (el: Element) => {
+      if (el.tagName !== "h2" || typeof el.properties.id !== "string") return;
+      if (el.properties.id === "footnote-label") return;
+      headings.push({ id: el.properties.id, text: hastText(el) });
+    });
+  };
+
+  const processor = unified()
+    .use(remarkParse)
+    .use(remarkGfm)
+    .use(resolveUnitLinks)
+    // Raw HTML is dropped (allowDangerousHtml is off); lint rejects it earlier.
+    .use(remarkRehype, { footnoteLabel: opts.footnoteLabel ?? "References", footnoteLabelTagName: "h2" })
+    .use(rehypeSlug)
+    .use(collectHeadings)
+    .use(rehypeStringify);
+
+  const html = String(processor.processSync(body));
+  return { html, headings, text: toString(parseMarkdown(body)) };
+}
+
+function hastText(node: Element | HastRoot): string {
+  let out = "";
+  visit(node, "text", (t) => {
+    out += t.value;
+  });
+  return out.trim();
+}
