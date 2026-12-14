@@ -113,6 +113,12 @@ Throughout, the reader can see the analysis at work and how it reaches their own
 - **Verify or cut before merging.** Before a pull request with new or changed content is merged, every cited source has been read and its locator checked, or the citation has been cut. A claim that carries the argument and has no source goes to the author, who decides whether it stays as their own reasoning or is cut.
 - **Keep source records** with each source's order of authority, terms of use and linking terms. The citation syntax and source records are being standardised; see the open work in the issue tracker.
 
+## Readers who use an AI assistant
+
+**Outcome.** A reader who meets an article through an AI assistant gains the same capacity as one who reads it: questions fitted to their own situation, in place of an instant answer that may miss its context.
+
+**One way to meet it.** Articles carry their open problems as reflective questions and hedged paths, so a faithful summary keeps them. A plain, visible note on each unit page, in each unit's Markdown copy and in `llms.txt` asks assistants to summarise faithfully, keep the sources' teaching apart from the author's argument, and ask the reader clarifying questions before advising. Assistants may or may not follow it; the audience simulation review checks what one actually returns.
+
 ## Audience simulation review
 
 **Outcome.** Before new or changed content reaches readers, it has been read through the eyes of the people it serves, and what they would misread, miss, stumble on or be hurt by has been found and weighed by the author.
@@ -123,7 +129,10 @@ Throughout, the reader can see the analysis at work and how it reaches their own
 - a reader outside the faith, following the natural argument;
 - a parent who sees their own family in the story, such as a migrant parent or an adult child carrying care;
 - a catechist or theologian checking doctrine, the order of authority and the citations;
-- a reader in distress, such as someone living with abuse, illness or grief.
+- a reader in distress, such as someone living with abuse, illness or grief;
+- a reader who asks an AI assistant to summarise the article, or to answer their own situation from it.
+
+For the last, the check is what the assistant gives back: questions that help the reader see their own situation, drawn from the article's reflective questions, in place of an instant answer that may miss their context.
 
 Each simulated reader reports what they understood, where they lost the thread, what they took the article to say that it does not, and what they would do after reading. The author decides what to change. A simulation informs the author's judgement and the review that follows; it is neither of them.
 
