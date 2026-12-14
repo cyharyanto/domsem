@@ -115,6 +115,7 @@ The v0.1 curriculum was developed by its authors in a dialectical partnership wi
 - Curriculum and other educational content (`curriculum/`): [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
 - Software, tooling and documentation: [AGPL-3.0-or-later](https://www.gnu.org/licenses/agpl-3.0.html).
 - Third-party material keeps its own licence. Church documents and Scripture translations are referenced, not claimed.
+- The site's typeface, [Nunito](https://github.com/googlefonts/nunito), is bundled under the [SIL Open Font License 1.1](https://openfontlicense.org/).
 
 Licensing is declared per path in `REUSE.toml`; licence texts are in `LICENSES/`.
 

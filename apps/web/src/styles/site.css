@@ -1,4 +1,4 @@
-/* Formed Parents. System fonts only: no third-party requests. */
+/* Formed Parents. Nunito is self-hosted: no third-party requests. */
 
 :root {
   --paper: #fbf9f5;
@@ -14,8 +14,9 @@
   --warn-rule: #c98a1d;
   --ok-bg: #e9f4ec;
   --ok-rule: #3c8a55;
-  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
-  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* Rounded throughout; ui-rounded is the system rounded face where one exists. */
+  --text: "Nunito Variable", ui-rounded, "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sans: var(--text);
   --measure: 42rem;
   color-scheme: light dark;
 }
@@ -46,9 +47,10 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--serif);
+  font-family: var(--text);
   font-size: 1.125rem;
-  line-height: 1.65;
+  line-height: 1.7;
+  font-optical-sizing: auto;
 }
 
 .wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.25rem; }
@@ -60,7 +62,7 @@ a:hover { text-decoration-thickness: 2px; }
 .skip { position: absolute; left: -999px; top: 0; background: var(--surface); padding: 0.5rem 1rem; z-index: 10; }
 .skip:focus { left: 0.5rem; top: 0.5rem; }
 
-h1, h2, h3, h4 { font-family: var(--sans); line-height: 1.25; color: var(--brand); }
+h1, h2, h3, h4 { font-family: var(--sans); font-weight: 800; line-height: 1.25; color: var(--brand); }
 h1 { font-size: clamp(2rem, 4vw, 2.75rem); margin: 0.5rem 0 1rem; letter-spacing: -0.01em; }
 h2 { font-size: 1.5rem; margin: 2.5rem 0 0.75rem; }
 h3 { font-size: 1.2rem; margin: 2rem 0 0.5rem; }
@@ -83,7 +85,7 @@ h4 { font-size: 1.05rem; margin: 1.5rem 0 0.5rem; }
 .header-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; padding-top: 0.75rem; padding-bottom: 0.75rem; }
 .brand { display: flex; flex-direction: column; text-decoration: none; color: var(--brand); font-family: var(--sans); line-height: 1.1; }
 .brand-eyebrow { font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
-.brand-name { font-size: 1.35rem; font-weight: 700; }
+.brand-name { font-size: 1.35rem; font-weight: 800; }
 .site-header ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; list-style: none; margin: 0; padding: 0; font-family: var(--sans); font-size: 1rem; }
 .site-header nav a { text-decoration: none; color: var(--ink); }
 .site-header nav a:hover { text-decoration: underline; }
@@ -108,7 +110,7 @@ main { padding-top: 1.5rem; padding-bottom: 3rem; }
 .stage-grid a { display: flex; flex-direction: column; gap: 0.3rem; height: 100%; padding: 1rem 1.1rem; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; text-decoration: none; color: var(--ink); }
 .stage-grid a:hover { border-color: var(--accent); }
 .stage-ages { font-family: var(--sans); font-size: 0.8rem; color: var(--accent); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
-.stage-label { font-family: var(--sans); font-weight: 700; font-size: 1.15rem; color: var(--brand); }
+.stage-label { font-family: var(--sans); font-weight: 800; font-size: 1.15rem; color: var(--brand); }
 .stage-focus { font-size: 0.95rem; color: var(--muted); flex: 1; }
 .stage-count { font-family: var(--sans); font-size: 0.85rem; color: var(--muted); }
 
