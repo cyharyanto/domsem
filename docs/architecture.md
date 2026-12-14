@@ -57,23 +57,23 @@ Both must be separate Workers on their own routes or subdomains (for example `ap
 
 **Layers of grounding.** Formation will eventually be offered at three nested layers, each building on the one before:
 
-1. **General:** philosophy, empirical research and professional guidance, for any parent.
+1. **Secular:** philosophy, empirical research and professional guidance, for any parent.
 2. **Christian:** adds Scripture, read in a broadly shared, non-denominational way.
 3. **Catholic:** adds magisterial teaching, the Fathers and saints, the sacraments and the Church's liturgical life. This is the complete curriculum, and the site's identity.
 
-The layers are nested, not parallel. A general unit is equally part of the Christian and Catholic curricula, so there is one curriculum, not three copies. The Christian and general offerings are narrower views of it. This keeps the Catholic curriculum whole, because nothing in it is a diluted rendering of something else, and it gives every piece of content one canonical home.
+The layers are nested, not parallel. A secular unit is equally part of the Christian and Catholic curricula, so there is one curriculum, not three copies. The secular and Christian offerings are narrower views of it. This keeps the Catholic curriculum whole, because nothing in it is a diluted rendering of something else, and it gives every piece of content one canonical home.
 
 The intended mechanism, not yet built:
 
-- Each unit declares the layer it is grounded in (a field such as `grounding: general | christian | catholic`).
-- The grounding follows from the unit's sources, and the validator enforces it: a general unit may cite only `philosophy`, `empirical-research`, `professional-guidance` and similar records; a Christian unit may add `scripture`; only a Catholic unit may cite `magisterium` or `church-father-or-doctor`.
-- Dependencies only point inward: a unit may depend on units of its own layer or a more general one, never on a more specific one, so a general pathway never leads into material it cannot stand on. The validator enforces this too.
-- Where a single topic needs different treatments, those are separate units linked by `prerequisites` (the Catholic unit builds on the general one), not variants of one unit.
+- Each unit declares the layer it is grounded in (a field such as `grounding: secular | christian | catholic`).
+- The grounding follows from the unit's sources, and the validator enforces it: a secular unit may cite only `philosophy`, `empirical-research`, `professional-guidance` and similar records; a Christian unit may add `scripture`; only a Catholic unit may cite `magisterium` or `church-father-or-doctor`.
+- Dependencies only point inward: a unit may depend on units of its own layer or an outer one, never on a more specific one, so a secular pathway never leads into material it cannot stand on. The validator enforces this too.
+- Where a single topic needs different treatments, those are separate units linked by `prerequisites` (the Catholic unit builds on the secular one), not variants of one unit.
 
 Search and readers:
 
-- Every unit has one canonical URL. The Christian and general offerings are entry points (their own landing pages and stage navigation, filtered by grounding) that link to canonical unit pages; they do not republish them under other URLs. No duplicate content arises, and the Catholic site stays at the root.
-- Unit pages state their grounding visibly, so a general reader knows what a page does and does not assume, and a Catholic reader knows where the specifically Catholic treatment continues.
+- Every unit has one canonical URL. The secular and Christian offerings are entry points (their own landing pages and stage navigation, filtered by grounding) that link to canonical unit pages; they do not republish them under other URLs. No duplicate content arises, and the Catholic site stays at the root.
+- Unit pages state their grounding visibly, so a reader of the secular offering knows what a page does and does not assume, and a Catholic reader knows where the specifically Catholic treatment continues.
 - `hreflang` is used only for languages, never to relate layers.
 
-Decisions to make first: the names and URL prefixes of the general and Christian entry points, and whether section-level grounding is needed (a unit whose general argument is followed by its Catholic completion) or whole units suffice.
+Decisions to make first: the names and URL prefixes of the secular and Christian entry points, and whether section-level grounding is needed (a unit whose secular argument is followed by its Catholic completion) or whole units suffice.
