@@ -95,6 +95,8 @@ describe("generated outputs", () => {
   it("identify the deployed revision", () => {
     const v = JSON.parse(readFileSync(join(dist, "version.json"), "utf8"));
     expect(v.commit).toMatch(/^[0-9a-f]{40}$/);
+    const pkg = JSON.parse(readFileSync(join(web, "../../package.json"), "utf8"));
+    expect(v.version).toBe(pkg.version);
   });
 
   it("list every unit in the sitemap", () => {

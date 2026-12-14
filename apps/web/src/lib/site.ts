@@ -1,7 +1,7 @@
 // Build-time data for every page. The site reads the curriculum only through
 // @domsem/curriculum, the same path editions and the agent use.
 import { execFileSync } from "node:child_process";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { CurriculumIndex, loadValidCurriculum, renderMarkdown, type Rendered, type Unit } from "@domsem/curriculum";
 import { unitPath } from "@domsem/books";
@@ -52,7 +52,11 @@ function git(...args: string[]): string | undefined {
 
 /** The source revision this build was made from. */
 export const REVISION = {
-  commit: process.env.GITHUB_SHA ?? git("rev-parse", "HEAD") ?? "unknown",
+  /** Release version (set by release-please in package.json). */
+  version: (JSON.parse(readFileSync(resolve(ROOT, "package.json"), "utf8")) as { version: string }).version,
+  // The checked-out commit, not GITHUB_SHA: a redeploy of an earlier tag runs
+  // in a workflow whose GITHUB_SHA is the head of main.
+  commit: git("rev-parse", "HEAD") ?? process.env.GITHUB_SHA ?? "unknown",
   dirty: Boolean(git("status", "--porcelain")),
   builtAt: new Date().toISOString(),
 };

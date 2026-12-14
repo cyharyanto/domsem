@@ -65,7 +65,7 @@ const short = REVISION.commit.slice(0, 12);
         </p>
         <p>
           <a href={SITE.repo}>Source and corrections on GitHub</a> ·
-          Built from <a href={`${SITE.repo}/commit/${REVISION.commit}`}><code>{short}</code></a>{REVISION.dirty && " (with uncommitted changes)"}
+          Version {REVISION.version}, built from <a href={`${SITE.repo}/commit/${REVISION.commit}`}><code>{short}</code></a>{REVISION.dirty && " (with uncommitted changes)"}
         </p>
       </div>
     </footer>

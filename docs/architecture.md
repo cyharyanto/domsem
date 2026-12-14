@@ -14,7 +14,7 @@ The direction is set in [issue #1](https://github.com/cyharyanto/domsem/issues/1
 | **Parent-first curriculum.** Parents are the learners. | Stage and domain spine; `unit-v1` contract requires a parent audience, capabilities and sources; navigation by stage with "earlier" and "prepare ahead". | Schema refinement on `unit-v1`. |
 | **Public and independent.** The curriculum works without accounts, AI or a server. | Pre-rendered static site; build-time search index (Pagefind); downloadable editions. | Site tests: no third-party origins, no inline script. |
 | **Safe to serve.** Pages cannot be made to run foreign code. | No raw HTML in content; strict Content-Security-Policy (`default-src 'none'`), relaxed only for search: WebAssembly for Pagefind and `data:` images for its icons. | Validator rejects raw HTML; site tests reject inline script and style and external origins. |
-| **Identifiable deployments.** Anyone can tell which source revision is live. | Commit in every page footer and in `/version.json`; Wrangler deployment message is the commit. | Site test checks `/version.json`. |
+| **Identifiable deployments.** Anyone can tell which release and source revision are live. | Production is deployed only from semver release tags cut by release-please; release version and commit in every page footer and in `/version.json`; the Cloudflare version is tagged with the release. | Deploy workflow rejects anything but a `vX.Y.Z` tag; site test checks `/version.json` against `package.json`. |
 | **Correct licensing.** | `REUSE.toml`: software AGPL-3.0-or-later, curriculum CC BY-NC 4.0; licence texts in `LICENSES/`. | `reuse lint` in CI. |
 
 ## Repository

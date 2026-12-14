@@ -66,12 +66,38 @@ pnpm edition complete-en out.md           # compile an edition to one Markdown f
 
 Run `pnpm validate`, `pnpm typecheck`, `pnpm test`, `pnpm build` and `pnpm test:site` before proposing a change. CI runs the same checks and `reuse lint`.
 
+## Releases and versioning
+
+Releases follow [Semantic Versioning](https://semver.org/) and are cut by [release-please](https://github.com/googleapis/release-please) from [Conventional Commits](https://www.conventionalcommits.org/) on `main`. One version covers the repository: curriculum, site and tooling are published together.
+
+**Public contracts.** A change is breaking if it breaks any of these:
+
+- a unit id, or the meaning of an existing id;
+- a public URL, unless it is redirected;
+- the curriculum metadata schema (`packages/curriculum/src/schema.ts`), for content written to the previous version;
+- the format of generated editions and other published artefacts.
+
+**Commit types and versions:**
+
+| Commit | Use for | Version |
+|---|---|---|
+| `feat:` | new units, stages or pages; new site or tooling features | minor |
+| `fix:` | corrections to text, citations or doctrine; bug fixes | patch |
+| `feat!:`, `fix!:` or a `BREAKING CHANGE:` footer | anything that breaks a public contract | major |
+| `docs:`, `refactor:`, `test:`, `ci:`, `chore:`, `build:` | changes that do not alter what readers receive | none |
+
+Use a scope to say what changed, such as `fix(curriculum): correct CCC reference in ds-0006` or `feat(web): …`. Before 1.0.0, breaking changes bump the minor version. Version 1.0.0 will be cut deliberately, once the parent-first spine has representative coverage.
+
+**Cutting a release.** Release-please keeps a release pull request open on `main` with the next version and the changelog. Merging it updates `CHANGELOG.md` and `package.json`, tags `vX.Y.Z`, publishes a GitHub release, and deploys that tag to production. Squash-merge other pull requests, so their Conventional Commit title becomes the commit on `main`.
+
 ## Deployment
 
 The site is static assets on Cloudflare Workers, with no Worker script, so serving it is free and unmetered. See [docs/architecture.md](docs/architecture.md#hosting-and-cost).
 
-- Every push to `main` is deployed by `.github/workflows/deploy.yml`. It needs the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, and the `formedparents.org` zone on that Cloudflare account.
-- The deployed revision is in each page's footer and at `/version.json`.
+- Production is deployed only from release tags, by `.github/workflows/deploy.yml`, which the release workflow calls. Pushing to `main` does not deploy.
+- To redeploy or roll back, run the *Deploy* workflow by hand with an earlier tag.
+- The workflow needs the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. The Worker is `domsem`, with the `formedparents.org` custom domain.
+- The release version and commit are in each page's footer and at `/version.json`.
 - Old URLs of the v0.1 site are redirected. `.github/workflows/legacy-pages.yml` replaces the old GitHub Pages site with pages that forward to formedparents.org; run it once the new site is live, after setting Settings > Pages > Source to GitHub Actions.
 
 ## Contributing

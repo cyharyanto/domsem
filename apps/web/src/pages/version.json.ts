@@ -6,6 +6,7 @@ export const GET: APIRoute = () =>
   new Response(
     JSON.stringify(
       {
+        version: REVISION.version,
         commit: REVISION.commit,
         dirty: REVISION.dirty,
         builtAt: REVISION.builtAt,
