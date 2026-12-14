@@ -1,18 +1,17 @@
 // Usage: node packages/curriculum/src/cli.ts [repository root]
-// Exits non-zero if the curriculum has errors.
+// Reports every problem in the curriculum; exits non-zero if any is an error.
 import { resolve } from "node:path";
-import { loadCurriculum } from "./load.ts";
-import { validateCurriculum } from "./validate.ts";
+import { checkCurriculum } from "./check.ts";
 import { formatProblems } from "./problems.ts";
+import { findRepoRoot } from "./repo.ts";
 
-const root = resolve(process.argv[2] ?? ".");
-const { curriculum, problems } = loadCurriculum(root);
-const all = [...problems, ...validateCurriculum(curriculum)];
-const errors = all.filter((p) => p.severity === "error").length;
+const root = process.argv[2] ? resolve(process.argv[2]) : findRepoRoot();
+const { curriculum, problems } = checkCurriculum(root);
+const errors = problems.filter((p) => p.severity === "error").length;
 
-if (all.length) console.log(formatProblems(all));
+if (problems.length) console.log(formatProblems(problems));
 console.log(
   `${curriculum.units.length} units, ${curriculum.pages.length} pages, ${curriculum.sources.length} sources, ` +
-    `${curriculum.editions.length} editions: ${errors} errors, ${all.length - errors} warnings`,
+    `${curriculum.editions.length} editions: ${errors} errors, ${problems.length - errors} warnings`,
 );
 process.exit(errors ? 1 : 0);

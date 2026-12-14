@@ -6,3 +6,4 @@ dist/
 *.log
 dist-legacy/
 screenshots/
+.claude/worktrees/

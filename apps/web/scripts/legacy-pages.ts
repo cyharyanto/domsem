@@ -1,42 +1,49 @@
-// Builds redirect pages for the old GitHub Pages site
+// Builds forwarding pages for the old GitHub Pages site
 // (https://cyharyanto.github.io/domsem/...), which cannot send HTTP
-// redirects. Each old URL gets a page that forwards to its new home and
-// names it as canonical, so search engines transfer the old URL.
+// redirects. Each old URL gets a page that forwards instantly to its new home
+// and names it as canonical; search engines treat an instant refresh as a
+// permanent redirect.
 //
 // Usage: node apps/web/scripts/legacy-pages.ts <output dir>
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { redirectRules } from "./redirects.ts";
+import { PUBLICATION, absoluteUrl, findRepoRoot, loadValidCurriculum } from "@domsem/curriculum";
+import { redirectRules, type Rule } from "./redirects.ts";
 
-const ORIGIN = "https://formedparents.org";
-const out = resolve(process.argv[2] ?? "dist-legacy");
-
-const page = (to: string) => {
-  const url = new URL(to, ORIGIN).href;
+function forwardingPage(to: string): string {
+  const url = absoluteUrl(to);
   return `<!doctype html>
-<html lang="en">
+<html lang="${PUBLICATION.locale}">
 <head>
 <meta charset="utf-8">
-<title>Moved to Formed Parents</title>
+<title>Moved to ${PUBLICATION.name}</title>
 <link rel="canonical" href="${url}">
-<meta name="robots" content="noindex">
 <meta http-equiv="refresh" content="0; url=${url}">
 </head>
 <body>
-<p>Domestic Seminary is now <a href="${url}">Formed Parents</a>.</p>
+<p>${PUBLICATION.project} is now <a href="${url}">${PUBLICATION.name}</a>.</p>
 </body>
 </html>
 `;
-};
-
-const targets = new Map<string, string>([["/", "/"]]);
-for (const r of redirectRules()) if (r.legacy && r.from.endsWith("/")) targets.set(r.from, r.to);
-
-for (const [from, to] of targets) {
-  const dir = join(out, from);
-  mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, "index.html"), page(to));
 }
-writeFileSync(join(out, "404.html"), page("/"));
-writeFileSync(join(out, ".nojekyll"), "");
-console.log(`legacy-pages: wrote ${targets.size} redirect pages to ${out}`);
+
+/** Files of the forwarding site, by path relative to its root. */
+export function legacyPages(rules: Rule[]): Map<string, string> {
+  const files = new Map<string, string>([["index.html", forwardingPage("/")]]);
+  for (const r of rules) if (r.legacy && r.from.endsWith("/")) files.set(`${r.from.slice(1)}index.html`, forwardingPage(r.to));
+  // Any other old URL lands on the home page.
+  files.set("404.html", forwardingPage("/"));
+  files.set(".nojekyll", "");
+  return files;
+}
+
+if (import.meta.main) {
+  const out = resolve(process.argv[2] ?? "dist-legacy");
+  const rules = redirectRules(loadValidCurriculum(findRepoRoot(import.meta.dirname)), PUBLICATION.locale);
+  const files = legacyPages(rules);
+  for (const [path, content] of files) {
+    mkdirSync(join(out, path, ".."), { recursive: true });
+    writeFileSync(join(out, path), content);
+  }
+  console.log(`legacy-pages: wrote ${files.size} files to ${out}`);
+}

@@ -32,7 +32,8 @@ export class CurriculumIndex {
   /** Units in spine order: by earliest stage, then by id. */
   ordered(units: Unit[] = this.units): Unit[] {
     const rank = new Map(this.stages.map((s, i) => [s.id, i]));
-    const first = (u: Unit) => Math.min(...u.meta.stages.map((s) => rank.get(s) ?? Infinity));
+    // A stage missing from the spine sorts last rather than producing NaN.
+    const first = (u: Unit) => Math.min(...u.meta.stages.map((s) => rank.get(s) ?? rank.size));
     return [...units].sort((a, b) => first(a) - first(b) || a.meta.id.localeCompare(b.meta.id));
   }
 

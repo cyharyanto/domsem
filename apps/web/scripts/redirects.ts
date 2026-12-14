@@ -1,45 +1,42 @@
-// Redirect rules, derived from the curriculum so permalinks and old URLs
+// Redirect rules, derived from the curriculum so permanent links and old URLs
 // follow units wherever they move.
-import { resolve } from "node:path";
-import { CurriculumIndex, loadValidCurriculum } from "@domsem/curriculum";
-import { unitPath } from "@domsem/books";
+import { CurriculumIndex, routes, type Curriculum } from "@domsem/curriculum";
 
 export interface Rule {
   from: string;
   to: string;
-  status: 301 | 302;
-  /** True for URLs of the v0.1 Jekyll site. */
+  status: 301;
+  /** True for URLs of the v0.1 site. */
   legacy: boolean;
 }
 
-const root = resolve(import.meta.dirname, "../../..");
-const curriculum = loadValidCurriculum(root);
-const index = new CurriculumIndex(curriculum, "en");
+/** v0.1 part pages, which have no single successor unit. */
+const LEGACY_PARTS: Record<string, string> = {
+  "/part-i-preschool/": routes.stage("infancy"),
+  "/part-ii-primary/": routes.stage("early-primary"),
+  "/part-iii-secondary/": routes.stage("early-adolescence"),
+  "/part-iv-adulthood/": routes.stage("adult-children"),
+};
 
-export function redirectRules(): Rule[] {
+export function redirectRules(curriculum: Curriculum, locale: string): Rule[] {
+  const index = new CurriculumIndex(curriculum, locale);
   const rules: Rule[] = [];
-  const add = (from: string, to: string, status: 301 | 302, legacy = true) => {
-    rules.push({ from, to, status, legacy });
-    if (from.endsWith("/") && from.length > 1) rules.push({ from: from.slice(0, -1), to, status, legacy });
+  const add = (from: string, to: string, legacy: boolean) => {
+    rules.push({ from, to, status: 301, legacy });
+    if (from.endsWith("/") && from.length > 1) rules.push({ from: from.slice(0, -1), to, status: 301, legacy });
   };
 
-  // Permanent links by unit id. 302, so browsers do not cache a slug that may change.
-  for (const u of index.units) add(`/u/${u.meta.id}/`, unitPath(u.meta.slug), 302, false);
-  // A renamed unit keeps its old reading URLs.
-  for (const u of index.units) for (const old of u.meta.previous_slugs) add(unitPath(old), unitPath(u.meta.slug), 301, false);
-
-  // URLs of the v0.1 Jekyll site.
-  for (const u of index.units) for (const p of u.meta.legacy?.paths ?? []) add(p, unitPath(u.meta.slug), 301);
-  for (const p of curriculum.pages) for (const old of p.meta.legacy?.paths ?? []) add(old, `/${p.meta.slug}/`, 301);
-  const parts: Record<string, string> = {
-    "/part-i-preschool/": "/stages/infancy/",
-    "/part-ii-primary/": "/stages/early-primary/",
-    "/part-iii-secondary/": "/stages/early-adolescence/",
-    "/part-iv-adulthood/": "/stages/adult-children/",
-  };
-  for (const [from, to] of Object.entries(parts)) add(from, to, 301);
-  add("/domsem.md", "/downloads/complete-en.md", 301);
-
+  for (const u of index.units) {
+    const to = routes.unit(u.meta.slug);
+    // Permanent link. A later rename is followed through previous_slugs.
+    add(routes.permalink(u.meta.id), to, false);
+    for (const old of u.meta.previous_slugs) add(routes.unit(old), to, false);
+    for (const path of u.meta.legacy?.paths ?? []) add(path, to, true);
+  }
+  for (const p of curriculum.pages.filter((p) => p.meta.locale === locale)) {
+    for (const path of p.meta.legacy?.paths ?? []) add(path, routes.page(p.meta.slug), true);
+  }
+  for (const [from, to] of Object.entries(LEGACY_PARTS)) add(from, to, true);
+  add("/domsem.md", routes.edition("complete-en"), true);
   return rules;
 }
-

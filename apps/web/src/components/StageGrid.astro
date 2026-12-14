@@ -1,5 +1,5 @@
 ---
-import { index, stagePath } from "../lib/site.ts";
+import { index, routes } from "../lib/site.ts";
 ---
 
 <ol class="stage-grid">
@@ -8,7 +8,7 @@ import { index, stagePath } from "../lib/site.ts";
       const count = index.inStage(s.id).length;
       return (
         <li>
-          <a href={stagePath(s.id)}>
+          <a href={routes.stage(s.id)}>
             <span class="stage-ages">{s.ages}</span>
             <span class="stage-label">{s.label}</span>
             <span class="stage-focus">{s.focus}</span>

@@ -1,7 +1,7 @@
 ---
 import type { Doc, PageMeta } from "@domsem/curriculum";
 import Base from "../layouts/Base.astro";
-import { curriculum, render, links, SITE, lastChanged } from "../lib/site.ts";
+import { curriculum, render, links, SITE, changedOn } from "../lib/site.ts";
 
 export function getStaticPaths() {
   return curriculum.pages
@@ -15,7 +15,7 @@ interface Props {
 
 const { page } = Astro.props;
 const { html } = render(page.file, page.body);
-const changed = lastChanged(page.file);
+const changed = changedOn(page.file);
 ---
 
 <Base title={page.meta.title}>

@@ -1,6 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { index, domainPath } from "../../lib/site.ts";
+import { index, routes } from "../../lib/site.ts";
 ---
 
 <Base title="Topics" description="Parental formation by topic: theology, anthropology, moral judgement, virtue, human development and more.">
@@ -12,7 +12,7 @@ import { index, domainPath } from "../../lib/site.ts";
         const n = index.inDomain(d.id).length;
         return (
           <li>
-            <a href={domainPath(d.id)}>{d.label}</a> <span class="muted">{n === 0 ? "in preparation" : `${n} unit${n === 1 ? "" : "s"}`}</span>
+            <a href={routes.domain(d.id)}>{d.label}</a> <span class="muted">{n === 0 ? "in preparation" : `${n} unit${n === 1 ? "" : "s"}`}</span>
           </li>
         );
       })

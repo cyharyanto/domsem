@@ -49,6 +49,14 @@ describe("the deployed site needs no Worker", () => {
     }
   });
 
+  it("lets search compile its WebAssembly, in the page and in its worker", () => {
+    const headers = readFileSync(join(dist, "_headers"), "utf8");
+    for (const path of ["/search/", "/pagefind/*"]) {
+      const block = headers.slice(headers.indexOf(`\n${path}\n`));
+      expect(block.split("\n\n")[0], path).toMatch(/Content-Security-Policy: [^\n]*script-src 'self' 'wasm-unsafe-eval'/);
+    }
+  });
+
   it("keeps redirects and headers within Cloudflare's static limits", () => {
     expect(redirects.length).toBeLessThanOrEqual(2000);
     const headerRules = readFileSync(join(dist, "_headers"), "utf8").split("\n").filter((l) => /^\//.test(l));
@@ -80,8 +88,10 @@ describe("pages", () => {
     // Astro's HTML compression can drop a line break between text and an
     // element on the next line, gluing words together ("isopen on GitHub").
     for (const f of html) {
-      const glued = [...readFileSync(f, "utf8").matchAll(/[^\s>(\[“‘"'—–-]<(?:a|strong|em|code)\b[^>]*>[^<]{0,20}/g)].map((m) => m[0]);
-      expect(glued, pageOf(f)).toEqual([]);
+      const src = readFileSync(f, "utf8");
+      const before = [...src.matchAll(/[^\s>(\[“‘"'—–-]<(?:a|strong|em|code)\b[^>]*>[^<]{0,20}/g)].map((m) => m[0]);
+      const after = [...src.matchAll(/[^<]{0,20}<\/(?:a|strong|em|code)>[A-Za-z0-9]/g)].map((m) => m[0]);
+      expect([...before, ...after], pageOf(f)).toEqual([]);
     }
   });
 
@@ -118,20 +128,22 @@ describe("pages", () => {
     }
   });
 
-  it("link only to pages, files and redirects that exist", () => {
+  it("link only to pages, files, redirects and anchors that exist", () => {
     const targets = new Set([...all.map((f) => "/" + relative(dist, f).replaceAll("\\", "/")), ...html.map(pageOf), ...redirects]);
+    const idsOf = new Map(html.map((f) => [pageOf(f), new Set([...readFileSync(f, "utf8").matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]))]));
     const broken: string[] = [];
     for (const f of html) {
       const src = readFileSync(f, "utf8");
-      const ids = new Set([...src.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
       for (const [, href] of src.matchAll(/\bhref="([^"]+)"/g)) {
         if (/^(https?:|mailto:)/.test(href!)) continue;
         const [path, hash] = href!.split("#");
-        if (!path) {
-          if (hash && !ids.has(hash)) broken.push(`${pageOf(f)} -> #${hash}`);
+        if (path && !targets.has(path)) {
+          broken.push(`${pageOf(f)} -> ${path}`);
           continue;
         }
-        if (!targets.has(path)) broken.push(`${pageOf(f)} -> ${path}`);
+        // Anchors are checked on the page they point to, here or elsewhere.
+        const ids = idsOf.get(path || pageOf(f));
+        if (hash && ids && !ids.has(hash)) broken.push(`${pageOf(f)} -> ${path}#${hash}`);
       }
     }
     expect(broken).toEqual([]);

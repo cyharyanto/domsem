@@ -12,8 +12,7 @@ import { visit } from "unist-util-visit";
 import { toString } from "mdast-util-to-string";
 import type { Root as MdRoot } from "mdast";
 import type { Root as HastRoot, Element } from "hast";
-
-export const UNIT_LINK = /^unit:([0-9a-f]{10})(#[\w-]+)?$/;
+import { UNIT_LINK } from "./ids.ts";
 
 export function parseMarkdown(body: string): MdRoot {
   const processor = unified().use(remarkParse).use(remarkGfm);
@@ -44,7 +43,8 @@ export function lintMarkdown(body: string, knownUnit: (id: string) => boolean): 
         if (defined.has(node.identifier)) messages.push(`footnote [^${node.label}] defined twice${at}`);
         defined.add(node.identifier);
         break;
-      case "link": {
+      case "link":
+      case "definition": {
         const m = UNIT_LINK.exec(node.url);
         if (node.url.startsWith("unit:") && !m) messages.push(`malformed unit link ${node.url}${at}`);
         if (m && !knownUnit(m[1]!)) messages.push(`link to unknown unit ${m[1]}${at}`);
@@ -89,7 +89,8 @@ export function renderMarkdown(body: string, opts: RenderOptions): Rendered {
   const headings: Heading[] = [];
 
   const resolveUnitLinks = () => (tree: MdRoot) => {
-    visit(tree, "link", (node) => {
+    visit(tree, ["link", "definition"], (node) => {
+      if (node.type !== "link" && node.type !== "definition") return;
       const m = UNIT_LINK.exec(node.url);
       if (!m) return;
       const href = opts.unitHref(m[1]!);
@@ -116,8 +117,10 @@ export function renderMarkdown(body: string, opts: RenderOptions): Rendered {
     .use(collectHeadings)
     .use(rehypeStringify);
 
-  const html = String(processor.processSync(body));
-  return { html, headings, text: toString(parseMarkdown(body)) };
+  const mdast = processor.parse(body);
+  const text = toString(mdast);
+  const html = processor.stringify(processor.runSync(mdast) as HastRoot);
+  return { html, headings, text };
 }
 
 function hastText(node: Element | HastRoot): string {

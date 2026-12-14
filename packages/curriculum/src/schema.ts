@@ -2,6 +2,7 @@
 // all read the curriculum through these schemas, so a file that passes here
 // means the same thing everywhere.
 import { z } from "zod";
+import { ID_LENGTH, ID_PATTERN } from "./ids.ts";
 
 const kebab = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "use lowercase-kebab-case");
 
@@ -12,7 +13,7 @@ const kebab = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "use lowercase-keba
  */
 export const UnitId = z
   .string({ error: "unit ids are text; generate one with pnpm new-id (YAML reads some digit-only values as numbers)" })
-  .regex(/^[0-9a-f]{10}$/, "unit ids are 10 lowercase hex characters; generate one with pnpm new-id");
+  .regex(ID_PATTERN, `unit ids are ${ID_LENGTH} lowercase hex characters; generate one with pnpm new-id`);
 
 export const Locale = z.string().regex(/^[a-z]{2,3}(?:-[A-Z]{2})?$/, "use a BCP 47 tag such as en or id");
 
@@ -25,7 +26,10 @@ export const ReviewStatus = z.enum([
   "editorially-reviewed",
 ]);
 
+export type ReviewStatusName = z.infer<typeof ReviewStatus>;
+
 export const Audience = z.enum(["parent", "child", "adolescent", "young-adult", "grandparent"]);
+export type AudienceName = z.infer<typeof Audience>;
 
 /**
  * legacy-v0.1: material carried over from the v0.1 child-facing curriculum,
@@ -50,7 +54,7 @@ export const ReviewEvent = z
 export const UnitMeta = z
   .object({
     id: UnitId,
-    /** URL segment and permanent link (/units/<slug>/). Never changed once published. */
+    /** Readable URL segment (/units/<slug>/). A renamed unit keeps its old slugs in previous_slugs; its permanent link is /u/<id>/. */
     slug: kebab,
     /** Slugs this unit was published under before; each is redirected to the current one. */
     previous_slugs: z.array(kebab).default([]),

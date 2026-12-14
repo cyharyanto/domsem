@@ -120,7 +120,7 @@ describe("validation", () => {
     expect(m).toMatch(/unknown stage nowhere/);
     expect(m).toMatch(/unknown domain alchemy/);
     expect(m).toMatch(/unknown source missing-doc/);
-    expect(m).toMatch(/prerequisites lists unknown unit f000000999/);
+    expect(m).toMatch(/prerequisites lists f000000999, which has no en unit/);
     expect(m).toMatch(/related lists the unit itself/);
   });
 
@@ -166,6 +166,26 @@ describe("validation", () => {
     expect(m).toMatch(/malformed unit link unit:nope/);
   });
 
+  it("reports a YAML syntax error in frontmatter instead of crashing", () => {
+    const ps = problemsFor({ "curriculum/foundations/one.md": "---\nid: [unclosed\n---\nText.\n" });
+    expect(ps).toHaveLength(1);
+    expect(ps[0]).toMatchObject({ severity: "error", file: "curriculum/foundations/one.md" });
+    expect(ps[0]!.message).toMatch(/invalid YAML/);
+  });
+
+  it("resolves cross-references within the unit's own locale", () => {
+    const ps = problemsFor({
+      "curriculum/foundations/a.md": unit({ id: "f000000001", slug: "a", locale: "id", prerequisites: "[f000000002]" }),
+      "curriculum/foundations/b.md": unit({ id: "f000000002", slug: "b" }),
+    });
+    expect(messages(ps)).toMatch(/prerequisites lists f000000002, which has no id unit/);
+  });
+
+  it("keeps page slugs off the site's own routes", () => {
+    const page = "---\nslug: search\ntitle: Search\nlocale: en\nlicense: CC-BY-NC-4.0\n---\nText.\n";
+    expect(messages(problemsFor({ "curriculum/pages/search.md": page }))).toMatch(/page slug search is reserved/);
+  });
+
   it("rejects a legacy URL claimed twice", () => {
     const legacy = '\n  label: "Old"\n  paths: ["/old/"]';
     const ps = problemsFor({
@@ -182,15 +202,20 @@ describe("validation", () => {
       "curriculum/editions/e.yaml": "id: e\ntitle: E\nlocale: en\nsections:\n  - { title: S, units: [f000000001, f000000001, f000000009] }\n",
     });
     const m = messages(ps);
-    expect(m).toMatch(/unit f000000001 appears twice/);
+    expect(m).toMatch(/duplicate unit f000000001/);
     expect(m).toMatch(/no en unit with id f000000009/);
     expect(ps.find((p) => p.message.includes("not included"))?.severity).toBe("warning");
   });
 });
 
 describe("unit ids", () => {
+  it("never repeat an id that is already taken", () => {
+    const taken = new Set(Array.from({ length: 50 }, () => newId()));
+    for (let i = 0; i < 200; i++) expect(taken.has(newId(taken))).toBe(false);
+  });
+
   it("are generated as 10 hex characters that YAML reads as text", () => {
-    const ids = Array.from({ length: 2000 }, newId);
+    const ids = Array.from({ length: 2000 }, () => newId());
     for (const id of ids) {
       expect(id).toMatch(/^[0-9a-f]{10}$/);
       expect(typeof parseYaml(`id: ${id}`).id).toBe("string");

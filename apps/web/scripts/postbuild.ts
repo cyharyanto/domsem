@@ -2,12 +2,13 @@
 // applies both at the edge without running a Worker.
 import { writeFileSync, existsSync } from "node:fs";
 import { resolve } from "node:path";
+import { PUBLICATION, findRepoRoot, loadValidCurriculum } from "@domsem/curriculum";
 import { redirectRules } from "./redirects.ts";
 import { headersFile } from "./headers.ts";
 
 const dist = resolve(import.meta.dirname, "../dist");
 if (!existsSync(dist)) throw new Error("run astro build first");
-const rules = redirectRules();
+const rules = redirectRules(loadValidCurriculum(findRepoRoot(import.meta.dirname)), PUBLICATION.locale);
 
 // A redirect from a URL that is also a built page would shadow the page,
 // or loop if it points to itself. Refuse to publish either.

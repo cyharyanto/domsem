@@ -1,6 +1,6 @@
 ---
-import type { Unit } from "@domsem/curriculum";
-import { index, unitPath, REVIEW_LABEL } from "../lib/site.ts";
+import { REVIEW_LABEL, type Unit } from "@domsem/curriculum";
+import { index, routes } from "../lib/site.ts";
 
 interface Props {
   units: Unit[];
@@ -18,7 +18,7 @@ const stageLabel = new Map(index.stages.map((s) => [s.id, s.label]));
     <ul class="unit-list">
       {units.map((u) => (
         <li>
-          <a href={unitPath(u.meta.slug)}>{u.meta.title}</a>
+          <a href={routes.unit(u.meta.slug)}>{u.meta.title}</a>
           <span class="unit-list-meta">
             {u.meta.legacy && <span>v0.1 {u.meta.legacy.label}</span>}
             <span>{u.meta.stages.map((s) => stageLabel.get(s)).join(", ")}</span>

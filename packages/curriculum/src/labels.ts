@@ -1,0 +1,36 @@
+// Reader-facing wording for metadata values, defined once for the website,
+// editions and agent-readable files.
+import type { AudienceName, ReviewStatusName, UnitMeta } from "./schema.ts";
+import { PUBLICATION, absoluteUrl } from "./publication.ts";
+import { routes } from "./routes.ts";
+
+export const NOT_APPROVAL = "Editorial review is not ecclesiastical approval.";
+
+export const REVIEW_LABEL: Record<ReviewStatusName, string> = {
+  "unreviewed-draft": "Unreviewed draft",
+  "in-review": "In review",
+  "editorially-reviewed": "Editorially reviewed",
+};
+
+/** One or two sentences explaining a unit's review status to a reader. */
+export function reviewNote(m: Pick<UnitMeta, "contract" | "review">): string {
+  if (m.contract === "legacy-v0.1") {
+    return `Carried over from the v0.1 curriculum, written chiefly for children. It has not yet had independent review of its sources or doctrine and is being reworked into parent-first formation. ${NOT_APPROVAL}`;
+  }
+  if (m.review.status === "editorially-reviewed") return `Reviewed by the editors. ${NOT_APPROVAL}`;
+  return `Not yet fully reviewed for sources or doctrine. ${NOT_APPROVAL}`;
+}
+
+export const AUDIENCE_LABEL: Record<AudienceName, string> = {
+  parent: "Parents",
+  child: "Children",
+  adolescent: "Adolescents",
+  "young-adult": "Young adults",
+  grandparent: "Grandparents",
+};
+
+/** How to cite a unit: its title, id, release and review status, and its permanent link. */
+export function citation(m: Pick<UnitMeta, "id" | "title" | "review">, at: { version: string; year: string }): string {
+  const status = REVIEW_LABEL[m.review.status].toLowerCase();
+  return `${PUBLICATION.name} (${at.year}). ${m.title} [Unit ${m.id}, version ${at.version}, ${status}]. ${absoluteUrl(routes.permalink(m.id))}`;
+}

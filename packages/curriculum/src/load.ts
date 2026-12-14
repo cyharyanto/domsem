@@ -14,13 +14,18 @@ export interface Doc<M> {
   file: string;
 }
 
+/** A record read from a YAML file, with the file it came from. */
+export type Located<T> = T & { file: string };
+
+export const SPINE_FILE = "curriculum/spine.yaml";
+
 export interface Curriculum {
   root: string;
   spine: Spine;
   units: Doc<UnitMeta>[];
   pages: Doc<PageMeta>[];
-  sources: SourceRecord[];
-  editions: Edition[];
+  sources: Located<SourceRecord>[];
+  editions: Located<Edition>[];
 }
 
 export interface Loaded {
@@ -42,10 +47,9 @@ function walk(dir: string, ext: string): string[] {
     });
 }
 
-export function splitFrontmatter(src: string): { data: unknown; body: string } | null {
+function splitFrontmatter(src: string): { yaml: string; body: string } | null {
   const m = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?/.exec(src);
-  if (!m) return null;
-  return { data: parseYaml(m[1]!), body: src.slice(m[0].length) };
+  return m ? { yaml: m[1]!, body: src.slice(m[0].length) } : null;
 }
 
 function formatZod(error: z.ZodError): string {
@@ -57,10 +61,11 @@ export function loadCurriculum(root: string): Loaded {
   const problems: Problem[] = [];
   const rel = (p: string) => relative(root, p).split(sep).join("/");
 
-  function readYaml<S extends z.ZodType>(file: string, schema: S): z.infer<S> | undefined {
+  /** Parses YAML text and checks it against a schema, recording any problem against `file`. */
+  function parse<S extends z.ZodType>(file: string, text: string, schema: S): z.infer<S> | undefined {
     let data: unknown;
     try {
-      data = parseYaml(readFileSync(file, "utf8"));
+      data = parseYaml(text);
     } catch (e) {
       problems.push({ severity: "error", file: rel(file), message: `invalid YAML: ${(e as Error).message}` });
       return undefined;
@@ -68,6 +73,11 @@ export function loadCurriculum(root: string): Loaded {
     const r = schema.safeParse(data);
     if (!r.success) problems.push({ severity: "error", file: rel(file), message: formatZod(r.error) });
     return r.success ? r.data : undefined;
+  }
+
+  function readYaml<S extends z.ZodType>(file: string, schema: S): Located<z.infer<S>> | undefined {
+    const value = parse(file, readFileSync(file, "utf8"), schema);
+    return value === undefined ? undefined : { ...value, file: rel(file) };
   }
 
   function readDocs<S extends z.ZodType>(files: string[], schema: S): Doc<z.infer<S>>[] {
@@ -78,17 +88,13 @@ export function loadCurriculum(root: string): Loaded {
         problems.push({ severity: "error", file: rel(file), message: "missing YAML frontmatter" });
         continue;
       }
-      const r = schema.safeParse(split.data);
-      if (!r.success) {
-        problems.push({ severity: "error", file: rel(file), message: formatZod(r.error) });
-        continue;
-      }
-      out.push({ meta: r.data, body: split.body, file: rel(file) });
+      const meta = parse(file, split.yaml, schema);
+      if (meta !== undefined) out.push({ meta, body: split.body, file: rel(file) });
     }
     return out;
   }
 
-  const spine = readYaml(join(base, "spine.yaml"), Spine) ?? { stages: [], domains: [] };
+  const spine = readYaml(join(root, SPINE_FILE), Spine) ?? { stages: [], domains: [] };
   const units = readDocs(UNIT_DIRS.flatMap((d) => walk(join(base, d), ".md")), UnitMeta);
   const pages = readDocs(walk(join(base, "pages"), ".md"), PageMeta);
   const sources = walk(join(base, "sources"), ".yaml").flatMap((f) => readYaml(f, SourceRecord) ?? []);

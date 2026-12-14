@@ -1,32 +1,29 @@
-// Prints new unit ids: 10 lowercase hex characters (40 bits) from a
-// cryptographically secure random generator, checked against the ids already
-// in the curriculum, and never one that YAML would read as a number.
+// Prints new unit ids from a cryptographically secure random generator,
+// skipping ids already in the curriculum and values YAML would read as numbers.
 //
 // Usage: node packages/curriculum/src/new-id.ts [count]
 import { randomBytes } from "node:crypto";
-import { resolve } from "node:path";
 import { parse as parseYaml } from "yaml";
+import { ID_LENGTH } from "./ids.ts";
 import { loadCurriculum } from "./load.ts";
+import { findRepoRoot } from "./repo.ts";
 
-export const ID_LENGTH = 10;
-
-export function newId(): string {
+/** A fresh id, unique against `taken`. */
+export function newId(taken: ReadonlySet<string> = new Set()): string {
   for (;;) {
     const id = randomBytes(ID_LENGTH / 2).toString("hex");
     // YAML reads all-digit ids, and digits around a single "e", as numbers.
-    if (typeof parseYaml(id) === "string") return id;
+    if (typeof parseYaml(id) === "string" && !taken.has(id)) return id;
   }
 }
 
 if (import.meta.main) {
   const count = Number(process.argv[2] ?? 1);
-  const root = resolve(import.meta.dirname, "../../..");
-  const taken = new Set(loadCurriculum(root).curriculum.units.map((u) => u.meta.id));
-  for (let i = 0; i < count; ) {
-    const id = newId();
-    if (taken.has(id)) continue;
+  if (!Number.isInteger(count) || count < 1) throw new Error("usage: pnpm new-id [count]");
+  const taken = new Set(loadCurriculum(findRepoRoot(import.meta.dirname)).curriculum.units.map((u) => u.meta.id));
+  for (let i = 0; i < count; i++) {
+    const id = newId(taken);
     taken.add(id);
     console.log(id);
-    i++;
   }
 }

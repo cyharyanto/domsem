@@ -1,20 +1,8 @@
 ---
-import type { Unit } from "@domsem/curriculum";
+import { AUDIENCE_LABEL, REVIEW_LABEL, absoluteUrl, citation, reviewNote, type Unit } from "@domsem/curriculum";
 import Base from "../../layouts/Base.astro";
 import UnitList from "../../components/UnitList.astro";
-import {
-  index,
-  render,
-  lastChanged,
-  links,
-  stagePath,
-  domainPath,
-  unitPath,
-  REVIEW_LABEL,
-  AUDIENCE_LABEL,
-  SITE,
-  REVISION,
-} from "../../lib/site.ts";
+import { index, render, changedOn, links, routes, excerpt, REVISION } from "../../lib/site.ts";
 
 export function getStaticPaths() {
   return index.units.map((unit) => ({ params: { slug: unit.meta.slug }, props: { unit } }));
@@ -27,28 +15,21 @@ interface Props {
 const { unit } = Astro.props;
 const m = unit.meta;
 const { html, headings, text } = render(unit.file, unit.body);
-const changed = lastChanged(unit.file);
+const changed = changedOn(unit.file);
 const stages = m.stages.map((id) => index.stages.find((s) => s.id === id)!);
 const domains = m.domains.map((id) => index.domains.find((d) => d.id === id)!);
 const prerequisites = index.prerequisiteClosure(m.id);
 const dependents = index.dependents(m.id);
 const related = index.related(m.id);
-const description = m.summary ?? text.replace(/\s+/g, " ").slice(0, 155).trim() + "…";
-const permalink = `${SITE.origin}/u/${m.id}/`;
-const reviewNote =
-  m.contract === "legacy-v0.1"
-    ? "Carried over from the v0.1 curriculum, written chiefly for children. It has not been checked for sources or doctrine and is being reworked into parent-first formation."
-    : m.review.status === "editorially-reviewed"
-      ? "Reviewed by the editors. Editorial review is not ecclesiastical approval."
-      : "Not yet fully reviewed for sources or doctrine. Editorial review is not ecclesiastical approval.";
-const year = (changed ?? REVISION.builtAt).slice(0, 4);
-const citation = `${SITE.name} (${year}). ${m.title} [Unit ${m.id}, version ${REVISION.version}, ${REVIEW_LABEL[m.review.status]!.toLowerCase()}]. ${permalink}`;
+const description = m.summary ?? excerpt(text);
+const permalink = absoluteUrl(routes.permalink(m.id));
+const cite = citation(m, { version: REVISION.version, year: (changed ?? REVISION.builtAt).slice(0, 4) });
 ---
 
 <Base title={m.title} description={description}>
   <script slot="head" src="/js/share.js" is:inline defer></script>
   <nav class="crumbs" aria-label="Breadcrumb">
-    <a href="/stages/">Stages</a> › <a href={stagePath(stages[0]!.id)}>{stages[0]!.label}</a>
+    <a href="/stages/">Stages</a> › <a href={routes.stage(stages[0]!.id)}>{stages[0]!.label}</a>
   </nav>
 
   <article class="unit" data-pagefind-body>
@@ -104,29 +85,29 @@ const citation = `${SITE.name} (${year}). ${m.title} [Unit ${m.id}, version ${RE
     <h2 id="about-heading">About this unit</h2>
 
     <h3>Review status</h3>
-    <p><span class={`status status-${m.review.status}`}>{REVIEW_LABEL[m.review.status]}</span> {reviewNote}</p>
+    <p><span class={`status status-${m.review.status}`}>{REVIEW_LABEL[m.review.status]}</span> {reviewNote(m)}</p>
     <p><a href={links.report(unit)}>Report a problem with this unit</a></p>
 
     <h3>Cite this unit</h3>
-    <p class="citation">{citation}</p>
+    <p class="citation">{cite}</p>
 
     <h3>Details</h3>
     <dl class="unit-meta">
       {m.legacy && (<><dt>Originally</dt><dd>{m.legacy.label} of the v0.1 curriculum</dd></>)}
       <dt>Stages</dt>
-      <dd>{stages.map((s, i) => <>{i > 0 && ", "}<a href={stagePath(s.id)}>{s.label}</a></>)}</dd>
+      <dd>{stages.map((s, i) => <>{i > 0 && ", "}<a href={routes.stage(s.id)}>{s.label}</a></>)}</dd>
       {
         domains.length > 0 && (
           <>
             <dt>Topics</dt>
-            <dd>{domains.map((d, i) => <>{i > 0 && ", "}<a href={domainPath(d.id)} data-pagefind-filter="topic">{d.label}</a></>)}</dd>
+            <dd>{domains.map((d, i) => <>{i > 0 && ", "}<a href={routes.domain(d.id)} data-pagefind-filter="topic">{d.label}</a></>)}</dd>
           </>
         )
       }
       <dt>Written for</dt>
       <dd>{m.audience.map((a) => AUDIENCE_LABEL[a]).join(", ")}</dd>
       <dt>Permanent link</dt>
-      <dd><a href={`/u/${m.id}/`}><code>{permalink.replace("https://", "")}</code></a></dd>
+      <dd><a href={routes.permalink(m.id)}><code>{permalink.replace("https://", "")}</code></a></dd>
       <dt>Version</dt>
       <dd>{REVISION.version}</dd>
       <dt>Last changed</dt>

@@ -12,6 +12,8 @@ on:
 
 permissions:
   contents: write
+  # release-please labels its pull requests through the issues API.
+  issues: write
   pull-requests: write
 
 jobs:

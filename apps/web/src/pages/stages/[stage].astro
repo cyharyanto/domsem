@@ -2,7 +2,7 @@
 import type { Stage } from "@domsem/curriculum";
 import Base from "../../layouts/Base.astro";
 import UnitList from "../../components/UnitList.astro";
-import { index, stagePath } from "../../lib/site.ts";
+import { index, routes } from "../../lib/site.ts";
 
 export function getStaticPaths() {
   return index.stages.map((stage, i) => ({
@@ -46,7 +46,7 @@ const units = index.inStage(stage.id);
   </section>
 
   <nav class="pager" aria-label="Neighbouring stages">
-    {prev && <a rel="prev" href={stagePath(prev.id)}><span>Earlier</span> {prev.label}</a>}
-    {next && <a rel="next" href={stagePath(next.id)}><span>Prepare ahead</span> {next.label}</a>}
+    {prev && <a rel="prev" href={routes.stage(prev.id)}><span>Earlier</span> {prev.label}</a>}
+    {next && <a rel="next" href={routes.stage(next.id)}><span>Prepare ahead</span> {next.label}</a>}
   </nav>
 </Base>

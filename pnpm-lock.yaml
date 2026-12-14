@@ -88,6 +88,13 @@ importers:
       '@domsem/curriculum':
         specifier: workspace:*
         version: link:../../packages/curriculum
+      unist-util-visit:
+        specifier: ^5.2.0
+        version: 5.2.0
+    devDependencies:
+      '@types/mdast':
+        specifier: ^4.0.4
+        version: 4.0.4
 
 packages:
 

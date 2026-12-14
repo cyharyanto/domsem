@@ -1,35 +1,38 @@
 // Build-time data for every page. The site reads the curriculum only through
-// @domsem/curriculum, the same path editions and the agent use.
-import { execFileSync } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
-import { dirname, resolve } from "node:path";
-import { CurriculumIndex, loadValidCurriculum, renderMarkdown, type Rendered, type Unit } from "@domsem/curriculum";
-import { unitPath } from "@domsem/books";
+// @domsem/curriculum, the same path editions and the agent use; this module
+// adds only what is specific to the website build.
+import {
+  CurriculumIndex,
+  PUBLICATION,
+  findRepoRoot,
+  lastChanged,
+  loadValidCurriculum,
+  releaseVersion,
+  renderMarkdown,
+  revision,
+  routes,
+  type Rendered,
+  type Unit,
+} from "@domsem/curriculum";
 
-export const SITE = {
-  name: "Formed Parents",
-  project: "Domestic Seminary",
-  tagline: "Preparing parents. Forming generations.",
-  description: "A lifelong Catholic formation resource, beginning before parenthood.",
-  origin: "https://formedparents.org",
-  repo: "https://github.com/cyharyanto/domsem",
-  locale: "en",
-} as const;
+export { PUBLICATION as SITE, routes };
 
-/** Repository root: the nearest ancestor of the working directory holding the workspace file. */
-export const ROOT = (() => {
-  for (let dir = process.cwd(); ; dir = dirname(dir)) {
-    if (existsSync(resolve(dir, "pnpm-workspace.yaml"))) return dir;
-    if (dirname(dir) === dir) throw new Error("repository root not found");
-  }
-})();
+/** Repository root, found from the working directory: Vite bundles this module, so its own path is not reliable. */
+export const ROOT = findRepoRoot();
 
 export const curriculum = loadValidCurriculum(ROOT);
-export const index = new CurriculumIndex(curriculum, SITE.locale);
+export const index = new CurriculumIndex(curriculum, PUBLICATION.locale);
 
-export const unitHref = (id: string): string | undefined => {
+/** The source and release this build was made from. */
+export const REVISION = {
+  version: releaseVersion(ROOT),
+  ...revision(ROOT),
+  builtAt: new Date().toISOString(),
+};
+
+const unitHref = (id: string): string | undefined => {
   const u = index.unit(id);
-  return u ? unitPath(u.meta.slug) : undefined;
+  return u ? routes.unit(u.meta.slug) : undefined;
 };
 
 const rendered = new Map<string, Rendered>();
@@ -42,57 +45,28 @@ export function render(file: string, body: string): Rendered {
   return r;
 }
 
-function git(...args: string[]): string | undefined {
-  try {
-    return execFileSync("git", args, { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim() || undefined;
-  } catch {
-    return undefined;
-  }
-}
-
-/** The source revision this build was made from. */
-export const REVISION = {
-  /** Release version (set by release-please in package.json). */
-  version: (JSON.parse(readFileSync(resolve(ROOT, "package.json"), "utf8")) as { version: string }).version,
-  // The checked-out commit, not GITHUB_SHA: a redeploy of an earlier tag runs
-  // in a workflow whose GITHUB_SHA is the head of main.
-  commit: git("rev-parse", "HEAD") ?? process.env.GITHUB_SHA ?? "unknown",
-  dirty: Boolean(git("status", "--porcelain")),
-  builtAt: new Date().toISOString(),
-};
-
-/** Date of the last commit that touched a file (YYYY-MM-DD). Needs full history. */
-export function lastChanged(file: string): string | undefined {
-  return git("log", "-1", "--format=%cs", "--", file);
-}
+/** When a file last changed: full ISO 8601 timestamp, for machines. */
+export const changedAt = (file: string) => lastChanged(ROOT, file);
+/** When a file last changed: calendar date, for readers. */
+export const changedOn = (file: string) => changedAt(file)?.slice(0, 10);
 
 export const links = {
-  source: (file: string) => `${SITE.repo}/blob/main/${file}`,
-  history: (file: string) => `${SITE.repo}/commits/main/${file}`,
-  edit: (file: string) => `${SITE.repo}/edit/main/${file}`,
+  source: (file: string) => `${PUBLICATION.repo}/blob/main/${file}`,
+  history: (file: string) => `${PUBLICATION.repo}/commits/main/${file}`,
+  edit: (file: string) => `${PUBLICATION.repo}/edit/main/${file}`,
   // Opens the "Report a problem with a unit" issue form, with the unit filled in.
   report: (u: Unit) =>
-    `${SITE.repo}/issues/new?${new URLSearchParams({
+    `${PUBLICATION.repo}/issues/new?${new URLSearchParams({
       template: "unit-problem.yml",
       title: `[${u.meta.id}] ${u.meta.title}: `,
-      unit: `${u.meta.title}: ${SITE.origin}/u/${u.meta.id}/`,
+      unit: `${u.meta.title}: ${new URL(routes.permalink(u.meta.id), PUBLICATION.origin).href}`,
     })}`,
 };
 
-export const stagePath = (id: string) => `/stages/${id}/`;
-export const domainPath = (id: string) => `/domains/${id}/`;
-export { unitPath };
-
-export const REVIEW_LABEL: Record<string, string> = {
-  "unreviewed-draft": "Unreviewed draft",
-  "in-review": "In review",
-  "editorially-reviewed": "Editorially reviewed",
-};
-
-export const AUDIENCE_LABEL: Record<string, string> = {
-  parent: "Parents",
-  child: "Children",
-  adolescent: "Adolescents",
-  "young-adult": "Young adults",
-  grandparent: "Grandparents",
-};
+/** A plain-text summary of at most `max` characters, cut at a word boundary. */
+export function excerpt(text: string, max = 155): string {
+  const flat = text.replace(/\s+/g, " ").trim();
+  if (flat.length <= max) return flat;
+  const cut = flat.slice(0, max - 1);
+  return cut.slice(0, cut.lastIndexOf(" ")).replace(/[\s,;:.]+$/, "") + "…";
+}
