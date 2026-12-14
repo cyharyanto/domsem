@@ -38,7 +38,7 @@ These rules govern how you know, claim, write and change things here. Facts abou
 - Suggest freely: wording, structure, arguments, examples.
 - Invent illustrative details only when the author directs it, to illustrate a phenomenon the author has named, and let the author decide every detail.
 - When the author has supplied nothing for an illustration or a passage in their voice, ask before you write: first who, what, when, where, why and how; then where it sits in the argument's flow; then its intended framing and effect on the reader.
-- Treat approved text as the author's own voice.
+- Treat approved text as the author's own voice. Keep your own and any reviewer's wording, framing and conclusions out of the author's voice until the author adopts them.
 
 ## Write by the content methodology
 
