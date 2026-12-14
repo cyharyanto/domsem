@@ -39,13 +39,12 @@ These rules govern how you know, claim, write and change things here. Facts abou
 
 ## Write by the content methodology
 
-Read [docs/methodology.md](docs/methodology.md) before drafting or revising curriculum content, and follow it.
+Read [docs/methodology.md](docs/methodology.md) before drafting or revising curriculum content.
 
-- Build each article's argument as the methodology describes: ontology, analogue, mapping, invariants, disanalogies, hypothesis, independent verification.
+- Meet every outcome it names. Use its methods as the default way there, and deviate where the material calls for it; say why you deviated.
+- Establish each claim within its own order of authority.
 - Let an analogy reveal structure, and let evidence and argument in the target domain decide the conclusion.
-- Order each article as the methodology's ascent: the natural argument and its root cause; what research shows and where it reaches its limit; what Scripture says; how the Church developed it. Establish each claim within its own order of authority.
 - Treat a story as illustration and never as evidence.
-- Cut sentences that announce what the text will do; let the argument and the headings carry the reader.
 
 ## Keep the parent as the learner
 

@@ -1,22 +1,26 @@
 # Content methodology
 
-How Formed Parents articles are reasoned, written, sourced and approved. The rules agents follow are in [`AGENTS.md`](../AGENTS.md); this document describes the method those rules refer to.
+How Formed Parents articles are reasoned, written, sourced and approved. The rules agents follow are in [`AGENTS.md`](../AGENTS.md); this document describes the outcomes those rules refer to.
 
-## The outcome
+Each section names the outcome first. What follows it is one way to meet that outcome: the default we reach for, and an example among others. Material often calls for something else. Deviate where it serves the outcome better, and say why, such as in the pull request.
 
-Each article helps a parent understand something about family life well enough to act on it, and to recognise where it applies beyond the case in front of them. A reader can trust every claim, see which order of authority it belongs to, and check it at its source.
+## What an article achieves
+
+**Outcome.** A parent understands something about family life well enough to act on it, and recognises where it applies beyond the case in front of them. They can trust every claim, see which order of authority it belongs to, and check it at its source.
 
 ## Who writes
 
-Every article has a named author, and its argument is the author's. The author directs the work: the questions, the reasoning, the conclusions and the voice. An agent assists with dialectic, literature analysis and root-cause analysis. It suggests wording, structure, arguments and examples, and the author decides.
+**Outcome.** Every article carries its author's argument and intent, under the author's name. Nothing the author prohibits, and nothing contrary to the author's intent, is published under that name.
 
-- Nothing the author prohibits, and nothing contrary to the author's intent, is published under the author's name.
-- Text the author approves becomes the author's own voice.
-- Review by other people, described in [curriculum.md](curriculum.md#review), is a separate act from the author's approval, and editorial review is separate from ecclesiastical approval.
+**One way to meet it.** The author directs the work: the questions, the reasoning, the conclusions and the voice. An agent assists with dialectic, literature analysis and root-cause analysis, suggesting wording, structure, arguments and examples. The author decides, and text the author approves becomes the author's own voice.
+
+Review by other people, described in [curriculum.md](curriculum.md#review), is a separate act from the author's approval, and editorial review is separate from ecclesiastical approval.
 
 ## How an argument is built
 
-The author's reasoning moves from a domain people already understand to the one under study, and tests the correspondence at every step.
+**Outcome.** The argument reveals the real structure of the situation, holds its distinctions precisely, and reaches a conclusion the evidence and reasoning in its own domain support.
+
+**One way to meet it.** Reason from a domain people already understand to the one under study, and test the correspondence at every step, as the author usually does:
 
 ```mermaid
 flowchart TD
@@ -31,7 +35,7 @@ flowchart TD
   D -.->|"analogue fails"| A
 ```
 
-Some disciplines keep this method honest:
+Some disciplines that keep such an argument honest:
 
 - **Keep the entities distinct.** Love, capability, virtue, habit, responsibility and relationship interact, and each is named for what it is. An analogy that fits capabilities may fit love itself only with further argument.
 - **Map relationships and functions.** Phenomena are decomposed, and component is compared with component.
@@ -42,16 +46,20 @@ Some disciplines keep this method honest:
 
 ## How an article ascends
 
-Each article climbs from what any reader can see to what the Church teaches, so that a reader arrives at doctrine already holding the scaffolding to understand it. The movements follow one another in flowing prose.
+**Outcome.** A reader who does not yet share the faith can follow the argument from its start, and a reader arrives at the Church's teaching already holding what they need to understand it. Each claim is established within its own order of authority: philosophy argues, research evidences, Scripture witnesses, and the Magisterium teaches.
+
+**One way to meet it.** Climb in four movements, joined in flowing prose:
 
 1. **The natural argument.** A real situation, its mechanism and its root cause, argued from reason and common experience, showing why a remedy is needed.
 2. **What research shows, and where it reaches its limit.** Empirical findings confirm, qualify or complicate the mechanism. Research describes what happens and under which conditions; it leaves open what the good is and why a person is bound to it, and the article lets that limit show.
-3. **What Scripture says.** The article goes deeper, into the biblical witness on the same question, introduced as a natural next step ("Let's go deeper and see what the Bible says", or a variation).
+3. **What Scripture says.** The article goes deeper, into the biblical witness on the same question, as a natural next step ("Let's go deeper and see what the Bible says", or a variation).
 4. **How the Church developed it.** How that witness has been developed into the Church's theological argument and doctrine, with its scope and degree of authority.
 
-Each movement establishes its own claims in its own order of authority. Philosophy argues, research evidences, Scripture witnesses, and the Magisterium teaches; one movement may confirm another, and each carries its own proof.
-
 ## Reading aids
+
+**Outcome.** A parent reading on a phone can grasp the argument quickly, find their way through it, and take something into their week.
+
+**Some ways to meet it.**
 
 - **In short.** An opening paragraph that states the whole argument.
 - **Headings** that name what each section holds.
@@ -62,6 +70,10 @@ Each movement establishes its own claims in its own order of authority. Philosop
 
 ## Voice and style
 
+**Outcome.** The text reads as the author's own: clear, direct, and respectful of the reader's intelligence.
+
+**One way to meet it.**
+
 - **First person.** "I" is the named author. Citations mark teaching and evidence; the rest is the author's reasoning.
 - **Affirmative.** State what is. Negation carries prohibitions, constraints and express negations; absence is left out or stated as absence. Quotations keep their own wording.
 - **Trust the reader.** Sentences carry argument; headings and the opening summary do the signposting.
@@ -70,18 +82,24 @@ Each movement establishes its own claims in its own order of authority. Philosop
 
 ## Stories and illustrations
 
-Stories make a mechanism intelligible. They illustrate; evidence comes from research and argument.
+**Outcome.** Stories make a mechanism intelligible and stay faithful to what the author observed. Readers know them as illustration; evidence comes from research and argument. No real family is identifiable.
+
+**One way to meet it.**
 
 - The phenomenon, meaning what happened, its mechanism, its outcome and its lesson, comes from the author.
 - An agent invents illustrative details only when the author directs it, to illustrate a phenomenon the author has named, and the author decides every detail.
 - When the author has supplied nothing, the agent asks first: who, what, when, where, why and how at minimum; then the place of the story in the argument's flow; then the intended framing and its effect on the reader.
-- Illustrative names and details identify no real person. An article with illustrative stories carries one standard line saying so.
+- An article with illustrative stories carries one standard line saying so.
 
 ## Sources and citations
 
+**Outcome.** Every use of another's text is lawful and honestly attributed, every claim traces to a passage the writer has read, and a reader can reach the source.
+
+**One way to meet it.**
+
 - **Stand on the article's own argument and sources.** The author's earlier writing and talks stay outside the citations; the first person already marks the author's reasoning.
-- **Read before citing.** Every citation is checked against the passage it cites, with its locator.
-- **Paraphrase by default.** Quotation is reserved for sources whose terms allow it, such as a public-domain Bible translation, in our case the World English Bible, Catholic edition.
-- **Link to the rights holder's own copy where its terms allow linking**; otherwise give the locator alone. In our case, Scripture links to the NABRE at bible.usccb.org, research links through doi.org, and vatican.va texts are cited by document and paragraph while permission to link is outstanding.
+- **Read before citing.** Check every citation against the passage it cites, with its locator.
+- **Paraphrase by default.** Quote from sources whose terms allow it, such as a public-domain Bible translation, in our case the World English Bible, Catholic edition.
+- **Link to the rights holder's own copy where its terms allow linking**, and give the locator alone otherwise. In our case, Scripture links to the NABRE at bible.usccb.org, research links through doi.org, and vatican.va texts are cited by document and paragraph while permission to link is outstanding.
 - **Name the document in the sentence** when it is the subject ("*Amoris Laetitia* 92 describes…"), and use a note for supporting references.
 - **Keep source records** with each source's order of authority, terms of use and linking terms. The citation syntax and source records are being standardised; see the open work in the issue tracker.
