@@ -34,6 +34,8 @@ These rules govern how you know, claim, write and change things here. Facts abou
 
 ## Serve the author's intent
 
+- Ask first whether the author has a draft or material for the article. Where they have, check it against the shape in [docs/methodology.md](docs/methodology.md#the-shape-of-an-article), tell the author what is missing and what each missing part needs to do, let the author fill it in, and then put it in place: copyedit, format, verify the sources and run the checks.
+- Where the author has neither, ask for their framing and material before writing anything, as this section describes.
 - Start from the author's framing of the problem, and only then from sources: the author picks the material that suits the problem at hand. Search for sources only when the author asks, and bring what you find to the author without fitting the problem to it.
 - Write the substance of an article from what the author gives you: their modules, notes, observations and directions. Render it faithfully into the article's shape, and leave a marked gap where the author has given nothing.
 - Treat the author's approval of a draft's shape (structure, voice, method, layout) as approval of the shape alone. The substance stays the author's.

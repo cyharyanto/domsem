@@ -16,6 +16,33 @@ Each section names the outcome first. What follows it is one way to meet that ou
 
 Review by other people, described in [curriculum.md](curriculum.md#review), is a separate act from the author's approval, and editorial review is separate from ecclesiastical approval.
 
+## Drafting with the author
+
+**Outcome.** The article is the author's work, reaching its final shape with the least of the author's effort spent on anything but substance.
+
+**One way to meet it.**
+
+1. The agent asks whether the author has a draft or material.
+2. Where there is a draft, the agent checks it against [the shape of an article](#the-shape-of-an-article), and tells the author what is missing and what each missing part needs to do.
+3. The author fills the gaps.
+4. The agent puts everything in place: copyediting, formatting, citation syntax, source verification, the build and its checks, and the audience simulation review.
+5. Where there is no draft, the agent asks for the author's framing and material first. In this project's first article, an agent's own first drafts and their iterations proved weaker than work built from the author's material.
+
+## The shape of an article
+
+A checklist for the agent's review of a draft. Each item serves an outcome in this document, and a draft may meet it another way.
+
+- A title and a one-sentence summary.
+- **In short**: the whole argument in a paragraph.
+- A story, set apart, where the author has supplied the situation it illustrates.
+- The natural argument: the situation, its mechanism and root cause, and why a remedy is needed, hedged where it is the author's reasoning.
+- What research shows, and where it reaches its limit.
+- What Scripture says.
+- How the Church developed it, with the author's own readings marked as theirs.
+- Where the problem stays open: the hedged possible paths, leaning toward the true and the good, and reflective questions covering the considerations the reader must weigh.
+- Questions for the week, and the question for the next time the reader sits down with others.
+- Metadata: capabilities, sources, author, and whether stories are illustrative.
+
 ## How an argument is built
 
 **Outcome.** The argument reveals the real structure of the situation, holds its distinctions precisely, and reaches a conclusion the evidence and reasoning in its own domain support.
