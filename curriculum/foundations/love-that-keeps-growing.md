@@ -38,11 +38,11 @@ Now there is a job, a wedding, and a city four hours' flight away. Can Clara go?
 
 ## How help becomes the arrangement
 
-Each act in that story was kind. A husband made a call; a child read a letter. Each solved the problem in front of it, and each was repeated until it became the way the family worked. The immediate transaction succeeded every time. The longer formation failed: a capability Helena could plausibly have built stayed unbuilt, and the work it would have done passed to the people around her.
+Each act in that story was kind. A husband made a call; a child read a letter. Each solved the problem in front of it, and each was repeated until it became the way the family worked. Every call went through, and every letter was answered. Meanwhile the capability that would have made the help unnecessary stayed unbuilt, and the work it would have done passed to the people around Helena.
 
-I read this as the root of the matter. A family arrangement is a formative mechanism. It shapes what each person practises, what they expect of themselves, and what they leave to others. Arrangements that grow their members' capabilities make a family freer over time. Arrangements that substitute for growth make it more dependent, and the bill often falls due a generation later.
+A family's arrangements form the people inside them: what each one practises, what each expects of themselves, what each leaves to others. An arrangement that grows its members' capabilities leaves a family freer each year. One that stands in for growth leaves it more dependent, and the cost often reaches the next generation.
 
-Two things are easily confused here. When Rui made the calls, Helena lost the practical incentive to learn. Her responsibility to learn stayed exactly where it was. A capability can belong to a person's duties toward themselves, their spouse and their children even while someone else is willing, for now, to supply it. The mature response is self-initiated: to see the need while the help is still flowing.
+When Rui made the calls, Helena lost the practical reason to learn English. The responsibility to learn, as far as she was able, stayed with her: the language of her children's school and doctor was part of what she owed herself, her husband and her children, whoever was willing to make the calls for now. The easiest time to see that need is while the help is still flowing.
 
 ## What exists in the situation
 
@@ -63,19 +63,15 @@ Love gives a reason to develop capabilities and virtues, because loving someone 
 
 Capabilities grow the way strength grows. Anyone who has trained a body knows the pattern: a load that fits, repeated, with rest, technique and someone alongside to correct, produces adaptation; a load that is too heavy, too constant, or carried by someone else produces injury, exhaustion or nothing at all. The load rises in stages, and an unused capacity fades.
 
-Mapped onto family life, the correspondence holds for capabilities and acquired virtues. Responsibilities are the load. Habits are the repetition. Support, correction and rest are the conditions. A capability someone else always exercises for us stays undeveloped in us.
-
-The analogy reaches its edge in three places, and each edge is instructive.
+In a family, the same pattern holds for capabilities and acquired virtues. Responsibilities are the load. Habits are the repetition. Support, correction and rest are the conditions. A capability someone else always exercises for us stays undeveloped in us.
 
 **Demand forms only under good conditions.** A demand met with understanding, fitting support, realistic expectations and time to recover can build capability, judgement and virtue. The same demand met with coercion, confusion, exhaustion or abandonment produces resentment, deception, avoidance or harm. And love can deepen as capability falls. A spouse living with a long illness may grow more loving while losing much of what they can do. Love and functional capability grow by different laws.
 
-**Unmet responsibilities have several fates.** Some pass to another person, as Helena's English passed to Clara. Some are deferred and grow more expensive. Some leave a real need unmet, and the loss is simply borne. Some can be removed by redesigning the arrangement, and some can be shared among family, community and professionals. Seeing the whole range opens solutions that a fixed-load picture hides.
+**Unmet responsibilities have several fates.** Some pass to another person, as Helena's English passed to Clara. Some are deferred and grow more expensive. Some leave a real need unmet, and the loss is simply borne. Some can be removed by redesigning the arrangement, and some can be shared among family, community and professionals.
 
 **A spouse is a partner, and a parent is a guardian.** A parent rightly sets a young child's load. Between spouses, each person's growth is their own free work. Yet freedom to refuse an obligation leaves the obligation standing. Spouses can name a real shared duty, ask for accountability when its neglect harms the family, set fair boundaries, and make growth easier for each other. Respect for freedom includes honesty about how it is being used.
 
 ## Weighing a person's part
-
-Helena's story invites a quick verdict, and an honest answer weighs several dimensions at once.
 
 | Dimension | Question |
 |---|---|
@@ -94,7 +90,7 @@ Keeping Portuguese at home was a good. A heritage language carries memory, faith
 
 Parents carry a forward-looking duty here. While they are able, they prepare for the foreseeable: building the capabilities their later years will need, keeping their health where they can, managing resources, keeping friendships, and arranging care in good time. Independence in old age lies beyond anyone's guarantee, and human life is rightly interdependent. The duty is narrower and firmer: to keep from narrowing a child's future through arrangements the parents could reasonably have changed.
 
-Here is where the argument arrives. Love seeks the real good of another person, and because circumstances keep changing, loving well keeps asking us to develop capabilities and dispositions we have yet to acquire. These grow through fitting practice, support, reflection, correction and perseverance. Help that stands in for someone's growth can meet a real need, and under some conditions it also keeps a person from capabilities they could reasonably acquire; then the cost moves to others, compounds over time, or becomes an unmet need, sometimes across generations. Formation therefore aims at people who recognise new responsibilities, acquire what those responsibilities require, and carry them as free persons. A well-formed family keeps asking whether its arrangements help each member grow, fulfil their responsibilities, and widen the freedom of others.
+Love seeks the real good of another person, and because circumstances keep changing, loving well keeps asking us to develop capabilities and dispositions we have yet to acquire. These grow through fitting practice, support, reflection, correction and perseverance. Help that stands in for someone's growth can meet a real need, and under some conditions it also keeps a person from capabilities they could reasonably acquire; then the cost moves to others, compounds over time, or becomes an unmet need, sometimes across generations. Formation therefore aims at people who recognise new responsibilities, acquire what those responsibilities require, and carry them as free persons. A well-formed family keeps asking whether its arrangements help each member grow, fulfil their responsibilities, and widen the freedom of others.
 
 ## What research shows
 
@@ -104,7 +100,7 @@ In a nursing home, Margret Baltes and her colleagues observed six staff members 
 
 Late learning can still bear fruit. In a small exploratory study, sixteen Dutch older adults learning English improved in several areas of proficiency over three months of weekly lessons and daily practice.[@vanderploeg2023]
 
-Research of this kind shows what tends to happen and under which conditions. It leaves open what Helena owed, what Clara owes now, and what kind of life together is good. Those questions need another kind of light.
+Research of this kind shows what tends to happen and under which conditions. It leaves open what Helena owed, what Clara owes now, and what kind of life together is good.
 
 ## Let's go deeper: what the Bible says
 
@@ -122,7 +118,7 @@ And love, in Scripture, keeps growing toward understanding and action. Paul pray
 
 ## How the Church has developed this
 
-The Church's teaching makes precise what the analogy could only point toward. The *Catechism of the Catholic Church* (CCC) teaches that the human virtues are acquired by education, deliberate acts and perseverance, and that grace purifies and elevates them (@ccc 1810). Charity belongs to another order. With faith and hope, it is a theological virtue, infused by God (@ccc 1813), and the Catechism calls it the form of all the virtues, the love that upholds and purifies our human ability to love and raises it toward the love of God (@ccc 1827). Capabilities and acquired virtues grow through practice; charity is a gift that directs and perfects them. The training picture fits the first and leaves the second to grace.
+The *Catechism of the Catholic Church* (CCC) teaches that the human virtues are acquired by education, deliberate acts and perseverance, and that grace purifies and elevates them (@ccc 1810). Charity belongs to another order. With faith and hope, it is a theological virtue, infused by God (@ccc 1813), and the Catechism calls it the form of all the virtues, the love that upholds and purifies our human ability to love and raises it toward the love of God (@ccc 1827). Capabilities and acquired virtues grow through practice; charity is a gift that directs and perfects them. The training picture fits the first and leaves the second to grace.
 
 John Paul II, writing to families as pope, named what love stands against. He described a civilization of use, in which persons are used the way things are used (@ltf 13). The utilitarian outlook, with its freedom stripped of responsibility, he called the opposite of love, and he set against it the person who finds himself through a sincere gift of self, whose freedom is that very gift, with an interior discipline of its own (@ltf 14).
 
@@ -134,7 +130,7 @@ The Church also distinguishes the person from the situation. Ignorance, fear, ha
 
 ## Back to Clara's decision
 
-The Church's teaching gives Clara firm ground on both sides, and read together, it narrows her decision a great deal.
+Read together, these teachings narrow Clara's decision.
 
 Her duty to her mother is real and lasting. Grown children owe their parents material and moral support in old age, illness, loneliness and distress, as far as they are able (@ccc 2218), and Francis hears in the psalms the plea of the elderly to be held onto when their strength is spent (@al 191). Jesus treated a pious excuse for neglecting a parent as a voiding of God's word (@mark 7:9-13). One door, then, is closed: Clara may never leave in a way that leaves her mother uncared for. Whether she stays or goes, Helena's care has to be secured.
 
