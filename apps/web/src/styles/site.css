@@ -86,6 +86,10 @@ h4 { font-size: 1.05rem; margin: 1.5rem 0 0.5rem; }
 .brand { display: flex; flex-direction: column; text-decoration: none; color: var(--brand); font-family: var(--sans); line-height: 1.1; }
 .brand-eyebrow { font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
 .brand-name { font-size: 1.35rem; font-weight: 800; }
+/* Site-wide status notice, below the header on every page. */
+.site-notice { background: var(--accent-soft); border-bottom: 1px solid var(--rule); font-family: var(--sans); font-size: 0.9rem; line-height: 1.5; }
+.site-notice p { margin: 0 auto; padding-top: 0.55rem; padding-bottom: 0.55rem; }
+.site-notice strong { color: var(--ink); }
 .site-header ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; list-style: none; margin: 0; padding: 0; font-family: var(--sans); font-size: 1rem; }
 .site-header nav a { text-decoration: none; color: var(--ink); }
 .site-header nav a:hover { text-decoration: underline; }
@@ -103,7 +107,6 @@ main { padding-top: 1.5rem; padding-bottom: 3rem; }
 .tagline { font-family: var(--sans); font-size: 1.35rem; font-weight: 600; margin: 0; color: var(--ink); }
 .hero .lede { margin-top: 0.5rem; }
 .hero-more { font-family: var(--sans); margin: 0.5rem 0 0; }
-.notice-line { max-width: var(--measure); margin-top: 2.5rem; padding: 0.75rem 1rem; background: var(--accent-soft); border-radius: 8px; font-family: var(--sans); font-size: 0.95rem; }
 .pull { font-size: 1.4rem; font-style: italic; border-left: 4px solid var(--accent); padding-left: 1rem; color: var(--brand); }
 
 /* Stage grid */
@@ -191,6 +194,7 @@ main { padding-top: 1.5rem; padding-bottom: 3rem; }
 .licence { max-width: var(--measure); font-family: var(--sans); font-size: 0.85rem; margin-top: 2.5rem; }
 
 @media print {
+  .site-notice { border: 1px solid #999; background: none; }
   .share-group { display: none; }
   .site-header nav, .skip, .pathways, .toc, .site-footer, .crumbs { display: none; }
   body { background: #fff; color: #000; font-size: 11pt; }

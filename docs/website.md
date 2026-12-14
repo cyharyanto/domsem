@@ -24,6 +24,10 @@ A pre-rendered static site (Astro), served by Cloudflare as static assets. No co
 
 Trailing slashes are canonical: `/units/who-made-me` redirects to `/units/who-made-me/`.
 
+## On every page
+
+Below the header, a notice tells readers the site is under construction: the units are an early draft, written chiefly for children, being reworked into formation for parents, with a link to "Where this stands" on the About page. It is a labelled region (`aria-label="Site status"`), kept out of the search index, and a site test checks it appears on every page. Remove it from `src/layouts/Base.astro` once the units have been reworked.
+
 ## A unit page
 
 Laid out like a journal article: the content first, and provenance in a visible section at the end, linked from the top.

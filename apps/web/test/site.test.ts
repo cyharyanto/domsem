@@ -123,6 +123,12 @@ describe("pages", () => {
     }
   });
 
+  it("each tell the reader the site is under construction", () => {
+    for (const f of html) {
+      expect(readFileSync(f, "utf8"), pageOf(f)).toMatch(/<aside class="site-notice" aria-label="Site status"[^>]*>\s*<p class="wrap">\s*<strong>Under construction\.<\/strong>/);
+    }
+  });
+
   it("each have one h1 and headings that never skip a level", () => {
     for (const f of html) {
       const levels = [...readFileSync(f, "utf8").matchAll(/<h([1-6])[\s>]/g)].map((m) => Number(m[1]));
