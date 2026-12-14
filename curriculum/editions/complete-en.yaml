@@ -1,0 +1,16 @@
+# Reading order for the complete English edition. Generated editions follow
+# this order; the website does not. Units are referred to by id.
+id: complete-en
+title: "Formed Parents: Complete Edition"
+locale: en
+sections:
+  - title: Prologue
+    units: [9d5ede6e4b]
+  - title: "Part I: Pre-School Formation (Birth to Age 5)"
+    units: [1bb2560898, a5f2e5fc4a, fde1532252, a1de383466]
+  - title: "Part II: Primary Years (Years 1–6)"
+    units: [2ff8ba63ea, 638334a82a, 25a33b9954, 55938f796a, c7b0d06797, 6385cae687]
+  - title: "Part III: Secondary Years (Years 7–12)"
+    units: [3ed82b510c, 6c6f77cd4f, 6cdc480235, 0dcfa6e72e, aa02ae2b24, 52d87e767a]
+  - title: "Part IV: Adulthood in the Faith"
+    units: [77890999be, e50cf6e736, 3e097003af, 573967cded]

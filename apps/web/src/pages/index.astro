@@ -1,0 +1,33 @@
+---
+import Base from "../layouts/Base.astro";
+import StageGrid from "../components/StageGrid.astro";
+import { SITE, index, routes } from "../lib/site.ts";
+---
+
+<Base>
+  <section class="hero">
+    <p class="eyebrow">{SITE.project}</p>
+    <h1>{SITE.name}</h1>
+    <p class="tagline">{SITE.tagline}</p>
+    <p class="lede">{SITE.description}</p>
+    <p class="pull">Prepare parents before their children need them to be prepared.</p>
+    <p class="hero-more"><a href="/about/">About Formed Parents</a></p>
+  </section>
+
+  <section aria-labelledby="stages-heading">
+    <h2 id="stages-heading">Find your stage</h2>
+    <p class="muted">
+      Start wherever you are. Age bands are guides, not thresholds: every child and family is different, and you can
+      look back to recover what you missed or ahead to prepare.
+    </p>
+    <StageGrid />
+  </section>
+
+  <section aria-labelledby="topics-heading">
+    <h2 id="topics-heading">Browse by topic</h2>
+    <ul class="chip-list">
+      {index.domains.map((d) => <li><a class="chip" href={routes.domain(d.id)}>{d.label}</a></li>)}
+    </ul>
+  </section>
+
+</Base>

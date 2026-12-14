@@ -1,0 +1,52 @@
+---
+import type { Stage } from "@domsem/curriculum";
+import Base from "../../layouts/Base.astro";
+import UnitList from "../../components/UnitList.astro";
+import { index, routes } from "../../lib/site.ts";
+
+export function getStaticPaths() {
+  return index.stages.map((stage, i) => ({
+    params: { stage: stage.id },
+    props: { stage, prev: index.stages[i - 1], next: index.stages[i + 1] },
+  }));
+}
+
+interface Props {
+  stage: Stage;
+  prev?: Stage;
+  next?: Stage;
+}
+
+const { stage, prev, next } = Astro.props;
+const units = index.inStage(stage.id);
+---
+
+<Base title={stage.label} description={`${stage.label} (${stage.ages}): ${stage.focus}`}>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/stages/">Stages</a></nav>
+  <p class="eyebrow">{stage.ages}</p>
+  <h1>{stage.label}</h1>
+  <p class="lede">{stage.focus}</p>
+
+  {
+    stage.outline.length > 0 && (
+      <section aria-labelledby="outline-heading">
+        <h2 id="outline-heading">What this stage covers</h2>
+        <ul>
+          {stage.outline.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  <section aria-labelledby="units-heading">
+    <h2 id="units-heading">Units</h2>
+    <UnitList units={units} empty="Units for this stage are in preparation." />
+  </section>
+
+  <nav class="pager" aria-label="Neighbouring stages">
+    {prev && <a rel="prev" href={routes.stage(prev.id)}><span>Earlier</span> {prev.label}</a>}
+    {next && <a rel="next" href={routes.stage(next.id)}><span>Prepare ahead</span> {next.label}</a>}
+  </nav>
+</Base>

@@ -1,0 +1,30 @@
+---
+import type { Doc, PageMeta } from "@domsem/curriculum";
+import Base from "../layouts/Base.astro";
+import { curriculum, render, links, SITE, changedOn } from "../lib/site.ts";
+
+export function getStaticPaths() {
+  return curriculum.pages
+    .filter((p) => p.meta.locale === SITE.locale)
+    .map((page) => ({ params: { page: page.meta.slug }, props: { page } }));
+}
+
+interface Props {
+  page: Doc<PageMeta>;
+}
+
+const { page } = Astro.props;
+const { html } = render(page.file, page.body);
+const changed = changedOn(page.file);
+---
+
+<Base title={page.meta.title}>
+  <article data-pagefind-body>
+    <h1>{page.meta.title}</h1>
+    <div class="prose" set:html={html} />
+  </article>
+  <p class="licence muted">
+    Last changed {changed ?? "unknown"} · <a href={links.history(page.file)}>history</a> ·{" "}
+    <a href={links.edit(page.file)}>Suggest an edit on GitHub</a>
+  </p>
+</Base>

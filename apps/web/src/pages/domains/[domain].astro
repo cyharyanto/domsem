@@ -1,0 +1,23 @@
+---
+import type { Domain } from "@domsem/curriculum";
+import Base from "../../layouts/Base.astro";
+import UnitList from "../../components/UnitList.astro";
+import { index } from "../../lib/site.ts";
+
+export function getStaticPaths() {
+  return index.domains.map((domain) => ({ params: { domain: domain.id }, props: { domain } }));
+}
+
+interface Props {
+  domain: Domain;
+}
+
+const { domain } = Astro.props;
+---
+
+<Base title={domain.label} description={`Formed Parents units on ${domain.label.toLowerCase()}, across every stage.`}>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/domains/">Topics</a></nav>
+  <h1>{domain.label}</h1>
+  <p class="lede">Units across every stage, in developmental order.</p>
+  <UnitList units={index.inDomain(domain.id)} empty="Units on this topic are in preparation." />
+</Base>

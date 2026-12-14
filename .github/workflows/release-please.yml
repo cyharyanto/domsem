@@ -1,0 +1,37 @@
+# Keeps a release pull request open with the next version and changelog,
+# computed from Conventional Commits on main. Merging that pull request tags
+# the release, and the tag is deployed to production.
+#
+# The deploy runs here, not on a tag-push trigger: tags created with
+# GITHUB_TOKEN do not start other workflows.
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  # release-please labels its pull requests through the issues API.
+  issues: write
+  pull-requests: write
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    outputs:
+      release_created: ${{ steps.release.outputs.release_created }}
+      tag_name: ${{ steps.release.outputs.tag_name }}
+    steps:
+      - id: release
+        uses: googleapis/release-please-action@v5
+
+  deploy:
+    needs: release-please
+    if: ${{ needs.release-please.outputs.release_created == 'true' }}
+    permissions:
+      contents: read
+    uses: ./.github/workflows/deploy.yml
+    with:
+      tag: ${{ needs.release-please.outputs.tag_name }}
+    secrets: inherit

@@ -1,0 +1,21 @@
+---
+import Base from "../../layouts/Base.astro";
+import { index, routes } from "../../lib/site.ts";
+---
+
+<Base title="Topics" description="Parental formation by topic: theology, anthropology, moral judgement, virtue, human development and more.">
+  <h1>Topics</h1>
+  <p class="lede">The fields that formation draws on, across every stage.</p>
+  <ul class="topic-list">
+    {
+      index.domains.map((d) => {
+        const n = index.inDomain(d.id).length;
+        return (
+          <li>
+            <a href={routes.domain(d.id)}>{d.label}</a> <span class="muted">{n === 0 ? "in preparation" : `${n} unit${n === 1 ? "" : "s"}`}</span>
+          </li>
+        );
+      })
+    }
+  </ul>
+</Base>

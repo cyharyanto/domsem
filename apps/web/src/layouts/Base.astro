@@ -1,0 +1,91 @@
+---
+import { SITE, REVISION } from "../lib/site.ts";
+// Nunito: a rounded typeface, self-hosted (SIL Open Font License 1.1).
+import "@fontsource-variable/nunito/wght.css";
+import "@fontsource-variable/nunito/wght-italic.css";
+import "../styles/site.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Exclude the page from the search index. */
+  unsearchable?: boolean;
+}
+
+const { title, description = SITE.description, unsearchable = false } = Astro.props;
+const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name}: ${SITE.tagline}`;
+const canonical = new URL(Astro.url.pathname, SITE.origin).href;
+const short = REVISION.commit.slice(0, 12);
+---
+
+<!doctype html>
+<html lang={SITE.locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={title ?? SITE.name} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+    <meta name="generator" content={`domsem ${short}`} />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">
+          <span class="brand-eyebrow">{SITE.project}</span>
+          <span class="brand-name">{SITE.name}</span>
+        </a>
+        <nav aria-label="Main">
+          <ul>
+            <li><a href="/stages/">Stages</a></li>
+            <li><a href="/domains/">Topics</a></li>
+            <li><a href="/search/">Search</a></li>
+            <li><a href="/about/">About</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <aside class="site-notice" aria-label="Site status" data-pagefind-ignore>
+      <p class="wrap">
+        <strong>Under construction.</strong> These units are an early draft, written chiefly for children, and are being
+        reworked into formation for parents.{" "}<a href="/about/#where-this-stands">Where this stands</a>
+      </p>
+    </aside>
+
+    <main id="main" class="wrap" data-pagefind-ignore={unsearchable ? "all" : undefined}>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p><strong>{SITE.name}</strong>: {SITE.tagline}</p>
+        <nav aria-label="Site information">
+          <ul class="footer-links">
+            <li><a href="/about/">About</a></li>
+            <li><a href="/privacy/">Privacy</a></li>
+            <li><a href="/terms/">Terms of use</a></li>
+            <li><a href="/accessibility/">Accessibility</a></li>
+          </ul>
+        </nav>
+        <p>
+          Curriculum content is licensed <a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="license">CC BY-NC 4.0</a>.
+          Software is licensed <a href="https://www.gnu.org/licenses/agpl-3.0.html" rel="license">AGPL-3.0-or-later</a>.
+          Editorial review is not ecclesiastical approval.
+        </p>
+        <p>
+          <a href={SITE.repo}>Source and corrections on GitHub</a> ·
+          Version {REVISION.version}, built from <a href={`${SITE.repo}/commit/${REVISION.commit}`}><code>{short}</code></a>{REVISION.dirty && " (with uncommitted changes)"}
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,148 @@
+---
+import { AUDIENCE_LABEL, PUBLICATION, REVIEW_LABEL, absoluteUrl, citation, reviewNote, type Unit } from "@domsem/curriculum";
+import Base from "../../layouts/Base.astro";
+import UnitList from "../../components/UnitList.astro";
+import { index, render, changedAt, changedOn, links, routes, excerpt, REVISION } from "../../lib/site.ts";
+
+export function getStaticPaths() {
+  return index.units.map((unit) => ({ params: { slug: unit.meta.slug }, props: { unit } }));
+}
+
+interface Props {
+  unit: Unit;
+}
+
+const { unit } = Astro.props;
+const m = unit.meta;
+const { html, headings, text } = render(unit.file, unit.body);
+const changed = changedOn(unit.file);
+const stages = m.stages.map((id) => index.stages.find((s) => s.id === id)!);
+const domains = m.domains.map((id) => index.domains.find((d) => d.id === id)!);
+const prerequisites = index.prerequisiteClosure(m.id);
+const dependents = index.dependents(m.id);
+const related = index.related(m.id);
+const description = m.summary ?? excerpt(text);
+const permalink = absoluteUrl(routes.permalink(m.id));
+const cite = citation(m, { version: REVISION.version, year: (changed ?? REVISION.builtAt).slice(0, 4) });
+const canonical = absoluteUrl(routes.unit(m.slug));
+// Structured data for search engines. "<" is escaped so the text cannot end the element.
+const structuredData = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      headline: m.title,
+      description,
+      url: canonical,
+      inLanguage: m.locale,
+      ...(changedAt(unit.file) ? { dateModified: changedAt(unit.file) } : {}),
+      isAccessibleForFree: true,
+      license: PUBLICATION.licence.url,
+      author: { "@type": "Organization", name: PUBLICATION.name, url: absoluteUrl(routes.page("about")) },
+      publisher: { "@type": "Organization", name: PUBLICATION.name, url: PUBLICATION.origin },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Stages", item: absoluteUrl("/stages/") },
+        { "@type": "ListItem", position: 2, name: stages[0]!.label, item: absoluteUrl(routes.stage(stages[0]!.id)) },
+        { "@type": "ListItem", position: 3, name: m.title, item: canonical },
+      ],
+    },
+  ],
+}).replace(/</g, "\\u003c");
+---
+
+<Base title={m.title} description={description}>
+  <script slot="head" src="/js/share.js" is:inline defer></script>
+  <link slot="head" rel="alternate" type="text/markdown" href={routes.unitMarkdown(m.slug)} title="This unit as Markdown" />
+  <script slot="head" type="application/ld+json" is:inline set:html={structuredData} />
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="/stages/">Stages</a> › <a href={routes.stage(stages[0]!.id)}>{stages[0]!.label}</a>
+  </nav>
+
+  <article class="unit" data-pagefind-body>
+    <header>
+      <h1>{m.title}</h1>
+      {m.summary && <p class="lede">{m.summary}</p>}
+      <p class="status-line" data-pagefind-ignore>
+        <span class={`status status-${m.review.status}`}>{REVIEW_LABEL[m.review.status]}</span>
+        <span class="status-links">
+          <a href="#about">About this unit</a><span aria-hidden="true"> · </span><a href={links.report(unit)}>Report a problem</a>
+        </span>
+        <span class="share-group">
+          <button type="button" class="share" data-share data-url={permalink} data-title={m.title} hidden>Share</button>
+          <span class="share-status" data-share-status role="status"></span>
+        </span>
+      </p>
+    </header>
+
+    {
+      headings.length > 1 && (
+        <details class="toc" data-pagefind-ignore>
+          <summary>On this page</summary>
+          <nav aria-label="On this page">
+            <ol>{headings.map((h) => <li><a href={`#${h.id}`}>{h.text}</a></li>)}</ol>
+          </nav>
+        </details>
+      )
+    }
+
+    {
+      m.capabilities.length > 0 && (
+        <section class="capabilities">
+          <h2>What this unit prepares you to do</h2>
+          <ul>{m.capabilities.map((c) => <li>{c}</li>)}</ul>
+        </section>
+      )
+    }
+
+    <div class="prose" set:html={html} />
+  </article>
+
+  <section class="pathways" aria-label="Pathways" data-pagefind-ignore>
+    {prerequisites.length > 0 && <div><h2>Before this</h2><UnitList units={prerequisites} /></div>}
+    {dependents.length > 0 && <div><h2>Builds toward</h2><UnitList units={dependents} /></div>}
+    {related.length > 0 && <div><h2>Related</h2><UnitList units={related} /></div>}
+    <div>
+      <h2>More in {stages[0]!.label}</h2>
+      <UnitList units={index.inStage(stages[0]!.id).filter((u) => u.meta.id !== m.id)} empty="No other units in this stage yet." />
+    </div>
+  </section>
+
+  <section id="about" class="about-unit" aria-labelledby="about-heading" data-pagefind-ignore>
+    <h2 id="about-heading">About this unit</h2>
+
+    <h3>Review status</h3>
+    <p><span class={`status status-${m.review.status}`}>{REVIEW_LABEL[m.review.status]}</span> {reviewNote(m)}</p>
+    <p><a href={links.report(unit)}>Report a problem with this unit</a></p>
+
+    <h3>Cite this unit</h3>
+    <p class="citation">{cite}</p>
+
+    <h3>Details</h3>
+    <dl class="unit-meta">
+      {m.legacy && (<><dt>Originally</dt><dd>{m.legacy.label} of the v0.1 curriculum</dd></>)}
+      <dt>Stages</dt>
+      <dd>{stages.map((s, i) => <>{i > 0 && ", "}<a href={routes.stage(s.id)}>{s.label}</a></>)}</dd>
+      {
+        domains.length > 0 && (
+          <>
+            <dt>Topics</dt>
+            <dd>{domains.map((d, i) => <>{i > 0 && ", "}<a href={routes.domain(d.id)} data-pagefind-filter="topic">{d.label}</a></>)}</dd>
+          </>
+        )
+      }
+      <dt>Written for</dt>
+      <dd>{m.audience.map((a) => AUDIENCE_LABEL[a]).join(", ")}</dd>
+      <dt>Permanent link</dt>
+      <dd><a href={routes.permalink(m.id)}><code>{permalink.replace("https://", "")}</code></a></dd>
+      <dt>Version</dt>
+      <dd>{REVISION.version}</dd>
+      <dt>Last changed</dt>
+      <dd>{changed ?? "unknown"} · <a href={links.history(unit.file)}>history</a> · <a href={links.source(unit.file)}>source</a></dd>
+      <dt>Licence</dt>
+      <dd><a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="license">CC BY-NC 4.0</a> · <a href={links.edit(unit.file)}>Suggest an edit on GitHub</a></dd>
+    </dl>
+  </section>
+</Base>

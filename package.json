@@ -1,0 +1,28 @@
+{
+  "name": "domsem",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.0.4",
+  "engines": {
+    "node": ">=22.19"
+  },
+  "scripts": {
+    "validate": "node packages/curriculum/src/cli.ts .",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p packages/curriculum && tsc --noEmit -p tooling/books && tsc --noEmit -p apps/web",
+    "edition": "node tooling/books/src/cli.ts",
+    "dev": "pnpm --filter @domsem/web dev",
+    "build": "pnpm validate && pnpm --filter @domsem/web build",
+    "deploy": "pnpm --filter @domsem/web run deploy",
+    "test:site": "pnpm --filter @domsem/web test",
+    "new-id": "node packages/curriculum/src/new-id.ts",
+    "screenshots": "node apps/web/scripts/screenshots.ts",
+    "test:a11y": "node apps/web/scripts/a11y.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
