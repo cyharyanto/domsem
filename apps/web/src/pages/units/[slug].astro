@@ -1,8 +1,8 @@
 ---
-import { AUDIENCE_LABEL, PUBLICATION, REVIEW_LABEL, absoluteUrl, citation, reviewNote, type Unit } from "@domsem/curriculum";
+import { AUDIENCE_LABEL, AUTHORITY_LABEL, ILLUSTRATIONS_NOTE, PUBLICATION, REVIEW_LABEL, absoluteUrl, citation, reviewNote, type Unit } from "@domsem/curriculum";
 import Base from "../../layouts/Base.astro";
 import UnitList from "../../components/UnitList.astro";
-import { index, render, changedAt, changedOn, links, routes, excerpt, REVISION } from "../../lib/site.ts";
+import { index, render, changedAt, changedOn, links, routes, excerpt, REVISION, authorById, sourceById, sourceEntry } from "../../lib/site.ts";
 
 export function getStaticPaths() {
   return index.units.map((unit) => ({ params: { slug: unit.meta.slug }, props: { unit } }));
@@ -14,7 +14,8 @@ interface Props {
 
 const { unit } = Astro.props;
 const m = unit.meta;
-const { html, headings, text } = render(unit.file, unit.body);
+const { html, headings, text } = render(unit.file, unit.body, m.contract === "unit-v1" ? "Notes" : "References");
+const authors = m.authors.map((id) => authorById.get(id)!);
 const changed = changedOn(unit.file);
 const stages = m.stages.map((id) => index.stages.find((s) => s.id === id)!);
 const domains = m.domains.map((id) => index.domains.find((d) => d.id === id)!);
@@ -23,7 +24,7 @@ const dependents = index.dependents(m.id);
 const related = index.related(m.id);
 const description = m.summary ?? excerpt(text);
 const permalink = absoluteUrl(routes.permalink(m.id));
-const cite = citation(m, { version: REVISION.version, year: (changed ?? REVISION.builtAt).slice(0, 4) });
+const cite = citation(m, { version: REVISION.version, year: (changed ?? REVISION.builtAt).slice(0, 4), authors: authors.map((a) => a.citation_name) });
 const canonical = absoluteUrl(routes.unit(m.slug));
 // Structured data for search engines. "<" is escaped so the text cannot end the element.
 const structuredData = JSON.stringify({
@@ -38,7 +39,9 @@ const structuredData = JSON.stringify({
       ...(changedAt(unit.file) ? { dateModified: changedAt(unit.file) } : {}),
       isAccessibleForFree: true,
       license: PUBLICATION.licence.url,
-      author: { "@type": "Organization", name: PUBLICATION.name, url: absoluteUrl(routes.page("about")) },
+      author: authors.length
+        ? authors.map((a) => ({ "@type": "Person", name: a.name, ...(a.url ? { url: a.url } : {}) }))
+        : { "@type": "Organization", name: PUBLICATION.name, url: absoluteUrl(routes.page("about")) },
       publisher: { "@type": "Organization", name: PUBLICATION.name, url: PUBLICATION.origin },
     },
     {
@@ -64,6 +67,7 @@ const structuredData = JSON.stringify({
   <article class="unit" data-pagefind-body>
     <header>
       <h1>{m.title}</h1>
+      {authors.length > 0 && <p class="byline">By {authors.map((a) => a.name).join(" and ")}</p>}
       {m.summary && <p class="lede">{m.summary}</p>}
       <p class="status-line" data-pagefind-ignore>
         <span class={`status status-${m.review.status}`}>{REVIEW_LABEL[m.review.status]}</span>
@@ -117,11 +121,24 @@ const structuredData = JSON.stringify({
     <p><span class={`status status-${m.review.status}`}>{REVIEW_LABEL[m.review.status]}</span> {reviewNote(m)}</p>
     <p><a href={links.report(unit)}>Report a problem with this unit</a></p>
 
+    {
+      m.sources.length > 0 && (
+        <>
+          <h3>Sources</h3>
+          <ul class="sources">
+            {m.sources.map((id) => <li><Fragment set:html={sourceEntry(id)} /> <span class="src-authority">{AUTHORITY_LABEL[sourceById.get(id)!.authority]}</span></li>)}
+          </ul>
+        </>
+      )
+    }
+
     <h3>Cite this unit</h3>
     <p class="citation">{cite}</p>
 
     <h3>Details</h3>
     <dl class="unit-meta">
+      {authors.length > 0 && (<><dt>{authors.length > 1 ? "Authors" : "Author"}</dt><dd>{authors.map((a) => a.name).join(", ")}</dd></>)}
+      {m.illustrations === "synthetic" && (<><dt>Stories</dt><dd>{ILLUSTRATIONS_NOTE}</dd></>)}
       {m.legacy && (<><dt>Originally</dt><dd>{m.legacy.label} of the v0.1 curriculum</dd></>)}
       <dt>Stages</dt>
       <dd>{stages.map((s, i) => <>{i > 0 && ", "}<a href={routes.stage(s.id)}>{s.label}</a></>)}</dd>

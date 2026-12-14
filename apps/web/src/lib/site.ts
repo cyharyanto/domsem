@@ -6,7 +6,9 @@ import {
   PUBLICATION,
   findRepoRoot,
   lastChanged,
+  formatSource,
   loadValidCurriculum,
+  prepareBody,
   releaseVersion,
   renderMarkdown,
   revision,
@@ -35,14 +37,24 @@ const unitHref = (id: string): string | undefined => {
   return u ? routes.unit(u.meta.slug) : undefined;
 };
 
+export const sourceById = new Map(curriculum.sources.map((s) => [s.id, s]));
+export const authorById = new Map(curriculum.authors.map((a) => [a.id, a]));
+
 const rendered = new Map<string, Rendered>();
-export function render(file: string, body: string): Rendered {
+/** A body as HTML, with its citations and stories resolved. Citation notes are headed "Notes"; a legacy unit's own footnotes, "References". */
+export function render(file: string, body: string, footnoteLabel = "References"): Rendered {
   let r = rendered.get(file);
   if (!r) {
-    r = renderMarkdown(body, { unitHref });
+    r = renderMarkdown(prepareBody(body, sourceById).markdown, { unitHref, footnoteLabel });
     rendered.set(file, r);
   }
   return r;
+}
+
+/** A source's entry for a unit's list of sources, as HTML. */
+export function sourceEntry(id: string): string {
+  const html = renderMarkdown(formatSource(sourceById.get(id)!), { unitHref }).html;
+  return html.replace(/^<p>|<\/p>\s*$/g, "");
 }
 
 /** When a file last changed: full ISO 8601 timestamp, for machines. */

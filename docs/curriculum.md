@@ -35,14 +35,16 @@ Every unit is Markdown with YAML frontmatter, validated by `packages/curriculum/
 | `prerequisites` | Unit ids a parent should have worked through first. Must not form a cycle. |
 | `related` | Unit ids worth reading alongside. Shown in both directions. |
 | `capabilities` | What the parent will be able to do after the unit. |
-| `sources` | Ids of records in `curriculum/sources/`. |
+| `sources` | Ids of records in `curriculum/sources/`, in the order the unit lists them. Every listed source is cited in the body, and every cited source is listed. |
+| `authors` | Ids of records in `curriculum/authors/`. The unit's argument and its first person are theirs. |
+| `illustrations` | `synthetic` when the unit's stories use illustrative names and details around situations the author supplied; the page then says so. |
 | `review` | `status` (`unreviewed-draft`, `in-review`, `editorially-reviewed`), optional `notes` and a `history` of review events. See [Review](#review). |
 | `license` | `CC-BY-NC-4.0`. |
 | `legacy` | The v0.1 label and old URL paths, which are redirected to the unit. |
 
 ### The parent-first unit contract (`unit-v1`)
 
-A `unit-v1` unit is written for parents and must have a summary, at least one domain, at least one capability and at least one source record. Its body establishes, where they apply:
+A `unit-v1` unit is written for parents and must have a summary, at least one domain, at least one capability, at least one source record and an author. How its argument is built and written is described in [methodology.md](methodology.md). Its body establishes, where they apply:
 
 1. The child's emerging developmental needs.
 2. The parent's corresponding responsibilities and how to prepare ahead.
@@ -54,7 +56,7 @@ A `unit-v1` unit is written for parents and must have a summary, at least one do
 
 Use the scholastic method (question, objections, *sed contra*, response, replies), critical-thinking exercises and metacognitive prompts where they serve the parent's learning. Do not impose a template where it adds nothing.
 
-All 21 current units are `legacy-v0.1` and `unreviewed-draft`. Reworking them into `unit-v1` units includes source and doctrinal scrutiny, not only restructuring.
+The first `unit-v1` unit, *Love that keeps growing* (`curriculum/foundations/love-that-keeps-growing.md`), is the model for those that follow. The other 21 units are `legacy-v0.1` and `unreviewed-draft`, and are being replaced by new parent-first units.
 
 ## Review
 
@@ -68,7 +70,47 @@ Editorial review is not ecclesiastical approval. Only people change a review sta
 
 ## Source records
 
-`curriculum/sources/*.yaml` holds one record per source, with an `authority` that keeps the orders of authority apart: `scripture`, `magisterium`, `church-father-or-doctor`, `theology`, `philosophy`, `empirical-research`, `professional-guidance`, `other`. Units cite records by id. Claim-level provenance (which sentence rests on which passage, quoted or paraphrased, with what qualification) is the next step and will extend this schema.
+`curriculum/sources/*.yaml` holds one record per source. Units cite records by id, so a reference reads the same on the website, in the Markdown copies and in editions.
+
+| Field | Meaning |
+|---|---|
+| `id`, `title` | The record's id, and the work's title as its rights holder gives it. |
+| `short` | How a reference names it, in Markdown: `"*Amoris Laetitia*"`, `Shen et al. 2022`. |
+| `abbrev` | A standard short form, such as `AL` or `CCC`, used once the text has introduced it: "*Amoris Laetitia* (AL)". |
+| `authority` | The order of authority: `scripture`, `magisterium`, `church-father-or-doctor`, `theology`, `philosophy`, `empirical-research`, `professional-guidance`, `other`. Shown beside the source on the page. |
+| `author`, `date`, `document_type`, `publisher` | Bibliographic details. |
+| `container`, `volume`, `issue`, `pages`, `doi` | For articles and chapters. |
+| `url` | The rights holder's own copy, given only where its terms allow linking. |
+| `usage` | `quote` (public domain or openly licensed), `with-notice` (quotation with the `notice` the rights holder requires) or `paraphrase-only`. |
+| `read` | What the person who checked it read: `full-text`, `abstract` or `secondary`. Claims stay within it. |
+
+## Authors
+
+`curriculum/authors/*.yaml` holds one record per author: `id`, `name` (for the byline), `citation_name` (for citing the unit, such as `Haryanto, C. Y.`) and an optional `url`.
+
+## Citations and stories
+
+References are written against source records:
+
+| Write | Reads as |
+|---|---|
+| `(@al 221)` | (AL 221), in the text |
+| `(@al 221; @ccc 1735)` | (AL 221; CCC 1735) |
+| `(@gal 6:2-5)` | (Galatians 6:2–5), linked to the passage at bible.usccb.org; listed under the `bible-web` source |
+| `[@shen2022]` | a numbered note, for supporting references |
+| `[cf. @fc 34]` | a note marked "cf." |
+
+A story is set apart from the argument:
+
+```md
+:::story
+Clara is thirty-six, engaged, and has been offered a nursing post in another city.
+:::
+```
+
+On the website it is a story box; in Markdown it is a quotation that opens with **Story**.
+
+Validation fails on a reference to an unknown source, on a reference marked unverified (`[@al 92 ?]`), on a `paraphrase-only` source cited inside a quotation, on a short form used before the text introduces it, and on any mark of pending approval, such as `:::suggestion` or a `status` on a block. Drafts may carry those marks; `main` never does.
 
 ## Markdown
 

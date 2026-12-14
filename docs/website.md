@@ -26,7 +26,7 @@ Trailing slashes are canonical: `/units/who-made-me` redirects to `/units/who-ma
 
 ## On every page
 
-Below the header, a notice tells readers the site is under construction: the units are an early draft, written chiefly for children, being reworked into formation for parents, with a link to "Where this stands" on the About page. It is a labelled region (`aria-label="Site status"`), kept out of the search index, and a site test checks it appears on every page. Remove it from `src/layouts/Base.astro` once the units have been reworked.
+Below the header, a notice tells readers the site is under construction: most units are an early draft, written chiefly for children, being reworked into formation for parents, with a link to "Where this stands" on the About page. It is a labelled region (`aria-label="Site status"`), kept out of the search index, and a site test checks it appears on every page. Remove it from `src/layouts/Base.astro` once the units have been reworked.
 
 ## A unit page
 
@@ -34,19 +34,23 @@ Laid out like a journal article: the content first, and provenance in a visible 
 
 ```mermaid
 flowchart TD
-  H["Breadcrumb, title, summary"]
+  H["Breadcrumb, title, byline (authored units), summary"]
   RS["Status line: review status,<br/>'About this unit' (jumps to the end), 'Report a problem', Share"]
   TOC["On this page (collapsed)"]
   CAP["Capabilities (unit-v1 units)"]
-  BODY["Body, then References (footnotes)"]
+  BODY["Body, with story boxes,<br/>then Notes or References (footnotes)"]
   PATH["Pathways: before this, builds toward,<br/>related, more in this stage"]
-  ABOUT["About this unit: review status explained,<br/>citation, stages, topics, audience, permanent link,<br/>version, last changed, history, source, licence"]
+  ABOUT["About this unit: review status explained,<br/>sources with their order of authority, citation,<br/>author, stories, stages, topics, audience, permanent link,<br/>version, last changed, history, source, licence"]
   H --> RS --> TOC --> CAP --> BODY --> PATH --> ABOUT
 ```
 
 - The status line shows the review status as a badge ("Unreviewed draft", "In review" or "Editorially reviewed") directly under the title. A site test fails if it is ever inside a collapsed section.
 - "About this unit" explains the status in plain words. For v0.1 units it says the text was written chiefly for children and has not yet had independent review of its sources or doctrine. Every review note states that editorial review is not ecclesiastical approval.
-- "Cite this unit" gives a citation built from the unit's metadata, ready to copy: `Formed Parents (year). Title [Unit <id>, version <release>, <review status>]. https://formedparents.org/u/<id>/`. The year is that of the unit's last change.
+- "Cite this unit" gives a citation built from the unit's metadata, ready to copy. An authored unit is cited by its authors: `Haryanto, C. Y. (year). Title. Formed Parents [Unit <id>, version <release>, <review status>]. https://formedparents.org/u/<id>/`; a unit without authors, by the publication: `Formed Parents (year). Title [Unit <id>, …]. …`. The year is that of the unit's last change.
+- An authored unit shows its byline under the title, and its author in the details. The structured data names the author as a `Person`.
+- "Sources" lists every source the unit cites, built from its source records, each with its order of authority. A link appears only where the rights holder's terms allow it; research links through doi.org.
+- References in the text read as "(AL 221)"; supporting references are numbered notes, gathered under "Notes" at the end of the body. Scripture references link to the passage at bible.usccb.org. See [curriculum.md](curriculum.md#citations-and-stories).
+- A story is set apart in a box labelled "Story" (an `aside` named "Story"). Where a unit's stories use illustrative details, the details say so under "Stories".
 - "Share" opens the device's share sheet where the browser offers one (most phones), sharing the permanent link and title. Otherwise it copies the link and says "Link copied"; if copying is refused, it shows the link. The button stays hidden until its script (`/js/share.js`, served from the site, so the security policy holds) has run, so a page without JavaScript shows no dead control.
 - "Report a problem" opens the "Report a problem with a unit" GitHub issue form (`.github/ISSUE_TEMPLATE/unit-problem.yml`), with the unit filled in. It asks for the kind of problem, what is wrong, and the source for the correction.
 - "Last changed" is the date of the last commit to the unit's file; "history" and "source" link to it on GitHub.
