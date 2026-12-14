@@ -89,6 +89,7 @@ Some disciplines that keep such an argument honest:
 - The phenomenon, meaning what happened, its mechanism, its outcome and its lesson, comes from the author.
 - An agent invents illustrative details only when the author directs it, to illustrate a phenomenon the author has named, and the author decides every detail.
 - When the author has supplied nothing, the agent asks first: who, what, when, where, why and how at minimum; then the place of the story in the argument's flow; then the intended framing and its effect on the reader.
+- Each story is set apart from the argument, such as in a story box, so a reader sees at once where illustration ends and the argument resumes. The box is also a reading aid: a reader can skim the argument or linger in the story.
 - An article with illustrative stories carries one standard line saying so.
 
 ## Sources and citations
@@ -103,3 +104,18 @@ Some disciplines that keep such an argument honest:
 - **Link to the rights holder's own copy where its terms allow linking**, and give the locator alone otherwise. In our case, Scripture links to the NABRE at bible.usccb.org, research links through doi.org, and vatican.va texts are cited by document and paragraph while permission to link is outstanding.
 - **Name the document in the sentence** when it is the subject ("*Amoris Laetitia* 92 describes…"), and use a note for supporting references.
 - **Keep source records** with each source's order of authority, terms of use and linking terms. The citation syntax and source records are being standardised; see the open work in the issue tracker.
+
+## Audience simulation review
+
+**Outcome.** Before new or changed content reaches readers, it has been read through the eyes of the people it serves, and what they would misread, miss, stumble on or be hurt by has been found and weighed by the author.
+
+**One way to meet it.** Before a pull request with new or changed content is merged, simulate its readers and record what each finds in the pull request. Readers worth simulating include:
+
+- a tired parent reading on a phone, with ten minutes;
+- a reader outside the faith, following the natural argument;
+- a parent who sees their own family in the story, such as a migrant parent or an adult child carrying care;
+- a catechist or theologian checking doctrine, the order of authority and the citations;
+- a reader in distress, such as someone living with abuse, illness or grief.
+
+Each simulated reader reports what they understood, where they lost the thread, what they took the article to say that it does not, and what they would do after reading. The author decides what to change. A simulation informs the author's judgement and the review that follows; it is neither of them.
+

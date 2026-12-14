@@ -44,7 +44,8 @@ Read [docs/methodology.md](docs/methodology.md) before drafting or revising curr
 - Meet every outcome it names. Use its methods as the default way there, and deviate where the material calls for it; say why you deviated.
 - Establish each claim within its own order of authority.
 - Let an analogy reveal structure, and let evidence and argument in the target domain decide the conclusion.
-- Treat a story as illustration and never as evidence.
+- Treat a story as illustration and never as evidence, and set it apart from the argument.
+- Before a pull request with new or changed content is merged, run an audience simulation review as the methodology describes, record its findings in the pull request, and leave the decisions to the author.
 
 ## Keep the parent as the learner
 
