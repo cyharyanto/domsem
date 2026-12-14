@@ -25,11 +25,17 @@ The website's software is licensed under the [GNU Affero General Public License,
 
 ## No warranty
 
-The site and its content are provided "as is", without warranties of any kind, including accuracy, completeness or fitness for a purpose. To the extent the law allows, the authors and contributors are not liable for any loss arising from using the site or its content.
+To the extent the law allows, the site and its content are provided "as is", without warranties of any kind, including accuracy, completeness or fitness for a purpose, and the authors and contributors are not liable for any loss arising from using the site or its content.
 
 ## Corrections
 
 If you find an error, please [report it](https://github.com/cyharyanto/domsem/issues). Corrections are made in public, with their history.
+
+## Governing law
+
+These terms are governed by the law of Victoria, Australia, where Formed Parents is published. The courts of Victoria have non-exclusive jurisdiction over any dispute about them.
+
+You keep every protection the law of your own country gives you that cannot be excluded by agreement, such as consumer guarantees; the rest of these terms apply alongside them.
 
 ## Changes
 
