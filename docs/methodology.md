@@ -55,6 +55,8 @@ Some disciplines that keep such an argument honest:
 3. **What Scripture says.** The article goes deeper, into the biblical witness on the same question, as a natural next step ("Let's go deeper and see what the Bible says", or a variation).
 4. **How the Church developed it.** How that witness has been developed into the Church's theological argument and doctrine, with its scope and degree of authority.
 
+Throughout, the reader can see the analysis at work and how it reaches their own life. Where the argument carries a teaching or a text beyond what it says, the author says so in their own voice, such as "I extend that teaching to…" or "In this context, I interpret it as…", and the citation marks only what the source itself says.
+
 ## Reading aids
 
 **Outcome.** A parent reading on a phone can grasp the argument quickly, find their way through it, and take something into their week.
