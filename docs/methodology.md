@@ -102,6 +102,7 @@ Throughout, the reader can see the analysis at work and how it reaches their own
 **One way to meet it.**
 
 - **Stand on the article's own argument and sources.** The author's earlier writing and talks stay outside the citations; the first person already marks the author's reasoning.
+- **Bring found sources to the author.** A source the author has not supplied goes to the author with what it says; the author decides whether and how it serves their argument, and an agent applies it only as directed.
 - **Read before citing.** Check every citation against the passage it cites, with its locator.
 - **Read the original.** Where the original text is available, read it: the document itself, the paper's full text, the verse in its chapter. Summaries, abstracts, reviews and another agent's report point to the original and stand in for it only where it is unavailable. Record what was read for each source (full text, abstract or secondary account) and claim only what that reading supports.
 - **Paraphrase by default.** Quote from sources whose terms allow it, such as a public-domain Bible translation, in our case the World English Bible, Catholic edition.
