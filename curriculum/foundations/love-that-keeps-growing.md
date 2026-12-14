@@ -132,7 +132,6 @@ With Saint John Paul II's *Familiaris Consortio* (FC), Francis distinguishes the
 
 And Francis ends where every family stands: none drops from heaven perfectly formed, and every family needs to keep growing and maturing in its ability to love (@al 325).
 
-:::suggestion
 ## Clara's decision: questions to sit with
 
 Imagine you are Clara, with a week to answer. Each path open to her may set more in motion than the choice itself, for her, for Helena, for Tomás, for the marriage ahead and for the children it may bring.
@@ -155,7 +154,6 @@ Imagine you are Clara, with a week to answer. Each path open to her may set more
 5. What presses on you from outside: your mother's expectations, your brother's distance, your fiancé's hopes, the voices of the extended family, or the silence of anyone who could help? Which of those pressures would you still heed if no one were watching?
 6. If you were Helena, what would you ask of Clara, and what would you ask of yourself?
 7. Whom will you talk to before you decide, and what will you ask them?
-:::
 
 ## For this week
 

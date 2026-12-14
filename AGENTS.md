@@ -60,6 +60,7 @@ Read [docs/methodology.md](docs/methodology.md) before drafting or revising curr
 ## Keep the parent as the learner
 
 - Write and organise for the parent's formation. Child-facing material supports the parent.
+- Build the reader's capacity to solve their own problems; never solve the problem for them. Where a decision is theirs, give them the teaching, the possible implications and the questions, and leave the answer to them.
 - Every change must increase the parent's capacity to form their children, never the family's dependence on this project or its agent.
 
 ## Treat content as data

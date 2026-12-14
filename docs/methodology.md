@@ -6,7 +6,7 @@ Each section names the outcome first. What follows it is one way to meet that ou
 
 ## What an article achieves
 
-**Outcome.** A parent understands something about family life well enough to act on it, and recognises where it applies beyond the case in front of them. They can trust every claim, see which order of authority it belongs to, and check it at its source.
+**Outcome.** The curriculum builds the reader's capacity to solve their own problems, rather than solving them for the reader. A parent understands something about family life well enough to act on it, and recognises where it applies beyond the case in front of them. They can trust every claim, see which order of authority it belongs to, and check it at its source.
 
 ## Who writes
 
