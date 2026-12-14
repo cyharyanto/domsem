@@ -101,6 +101,7 @@ Some disciplines that keep such an argument honest:
 
 - **Stand on the article's own argument and sources.** The author's earlier writing and talks stay outside the citations; the first person already marks the author's reasoning.
 - **Read before citing.** Check every citation against the passage it cites, with its locator.
+- **Read the original.** Where the original text is available, read it: the document itself, the paper's full text, the verse in its chapter. Summaries, abstracts, reviews and another agent's report point to the original and stand in for it only where it is unavailable. Record what was read for each source (full text, abstract or secondary account) and claim only what that reading supports.
 - **Paraphrase by default.** Quote from sources whose terms allow it, such as a public-domain Bible translation, in our case the World English Bible, Catholic edition.
 - **Link to the rights holder's own copy where its terms allow linking**, and give the locator alone otherwise. In our case, Scripture links to the NABRE at bible.usccb.org, research links through doi.org, and vatican.va texts are cited by document and paragraph while permission to link is outstanding.
 - **Give the full title at first mention, then a short form**, such as *Catechism of the Catholic Church* (CCC) and then CCC.
