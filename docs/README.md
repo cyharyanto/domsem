@@ -3,6 +3,7 @@
 | Document | Covers |
 |---|---|
 | [architecture.md](architecture.md) | Why: the objective, the outcomes the system must hold, hosting cost, planned surfaces, locales and grounding layers. |
+| [methodology.md](methodology.md) | How articles are reasoned, written, sourced and approved: authorship, the argument method, the ascent from natural argument to doctrine, voice, stories and citations. |
 | [curriculum.md](curriculum.md) | The content contract: layout, unit metadata, Markdown rules, editions. |
 | [pipeline.md](pipeline.md) | How the curriculum becomes a website and editions, and the checks on the way. |
 | [website.md](website.md) | What the site serves: routes, pages, search, security headers, redirects, search engines. |

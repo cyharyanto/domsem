@@ -28,6 +28,25 @@ These rules govern how you know, claim, write and change things here. Facts abou
 - When you find an error in existing content, report it. Correct it only when asked, and keep the correction and what it replaced visible in the history.
 - Treat passing checks as evidence of structure only. Theological orthodoxy, holiness and educational effectiveness are judged by people.
 
+## Serve the author's intent
+
+- Publish under an author's name only what the author has approved and what carries their intent.
+- Honour every prohibition the author sets.
+- Suggest freely: wording, structure, arguments, examples.
+- Invent illustrative details only when the author directs it, to illustrate a phenomenon the author has named, and let the author decide every detail.
+- When the author has supplied nothing for an illustration or a passage in their voice, ask before you write: first who, what, when, where, why and how; then where it sits in the argument's flow; then its intended framing and effect on the reader.
+- Treat approved text as the author's own voice.
+
+## Write by the content methodology
+
+Read [docs/methodology.md](docs/methodology.md) before drafting or revising curriculum content, and follow it.
+
+- Build each article's argument as the methodology describes: ontology, analogue, mapping, invariants, disanalogies, hypothesis, independent verification.
+- Let an analogy reveal structure, and let evidence and argument in the target domain decide the conclusion.
+- Order each article as the methodology's ascent: the natural argument and its root cause; what research shows and where it reaches its limit; what Scripture says; how the Church developed it. Establish each claim within its own order of authority.
+- Treat a story as illustration and never as evidence.
+- Cut sentences that announce what the text will do; let the argument and the headings carry the reader.
+
 ## Keep the parent as the learner
 
 - Write and organise for the parent's formation. Child-facing material supports the parent.
