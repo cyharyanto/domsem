@@ -2,14 +2,22 @@
 
 **Objective:** prepare parents before their children need them to be prepared. Every component exists to increase a parent's capacity to fulfil their vocation, not the family's dependence on this project.
 
-The direction is set in [issue #1](https://github.com/cyharyanto/domsem/issues/1). This document records the outcomes the system must hold, and the mechanisms that currently hold them. Each mechanism is one way of meeting its outcome, and can be replaced by another that meets it as well.
+Formed Parents is a lifelong Catholic formation resource for parents, beginning before they have a child. The parent is the primary learner, the child the primary beneficiary, and the family the formative environment. The child's development sets what the parent needs to learn next. Formed Parents complements parish life, sacramental preparation and existing adult formation; it does not replace them.
+
+Three commitments shape the system:
+
+- **One canonical curriculum, several ways to receive it.** The curriculum is written once; the website, the generated editions and the agent all derive from it.
+- **Each layer stands without the next.** The curriculum is usable without the website; the website and editions are useful without AI; the agent consumes the curriculum and never defines its teaching.
+- **Capacity, not dependence.** Every component exists to make parents more able to form their children, not to make families rely on this project.
+
+This document records the outcomes the system must hold, and the mechanisms that currently hold them. Each mechanism is one way of meeting its outcome, and can be replaced by another that meets it as well.
 
 ## Outcomes and mechanisms
 
 | Outcome | Mechanism today | How it is checked |
 |---|---|---|
 | **One canonical curriculum.** Website, editions and agent teach the same thing. | Markdown units in `curriculum/`, read only through `packages/curriculum` (schema, loader, validator, renderer). Editions are compiled, never hand-edited. | `pnpm validate`; edition tests compile the whole curriculum and check every footnote resolves. |
-| **Stable identity.** Links and references survive renames, moves and translation. | Permanent ids (`ds-NNNN`); `unit:` links resolved at build; `/u/<id>/` permalinks; old URLs redirected from metadata. | Validator rejects duplicate ids, unknown targets and doubly claimed old URLs; build refuses redirects that shadow pages; site tests check every internal link. |
+| **Stable identity.** Links and references survive renames, moves and translation. | Readable permanent URLs (`/units/<slug>/`) that are never changed once published, with previous slugs redirected; internal ids (`ds-NNNN`) for cross-references and translations; `unit:` links resolved at build; v0.1 URLs redirected from metadata. | Validator rejects duplicate ids, slugs that clash with current or previous slugs, unknown targets and doubly claimed old URLs; build refuses redirects that shadow pages; site tests check every internal link. |
 | **Honest provenance.** Readers can tell teaching from interpretation, and reviewed from unreviewed. | `authority` on source records; review status on every unit, shown on every page; "editorial review is not ecclesiastical approval" stated wherever review appears. | Schema requires review status; `unit-v1` requires sources. Doctrinal accuracy is checked by people, not code. |
 | **Parent-first curriculum.** Parents are the learners. | Stage and domain spine; `unit-v1` contract requires a parent audience, capabilities and sources; navigation by stage with "earlier" and "prepare ahead". | Schema refinement on `unit-v1`. |
 | **Public and independent.** The curriculum works without accounts, AI or a server. | Pre-rendered static site; build-time search index (Pagefind); downloadable editions. | Site tests: no third-party origins, no inline script. |
@@ -35,12 +43,12 @@ Static asset limits that apply: 25 MiB per file; 20,000 files per version (Free)
 
 ## This repository and what lies outside it
 
-This repository is the **free, public-facing** part of Formed Parents: the canonical curriculum, the website that publishes it anonymously, the generated editions, and, per issue #1, the agent's recipe and browser runtime. It holds no accounts, no user data and no server code.
+This repository is the **free, public-facing** part of Formed Parents: the canonical curriculum, the website that publishes it anonymously, the generated editions, and the agent's recipe and browser runtime (planned). It holds no accounts, no user data and no server code.
 
 Two further surfaces are planned. They are recorded here so this repository does not have to be restructured for them:
 
 - **Parents network (`domsem-network`): outside this repository.** A separate project with its own repository, deployment and data, offering free sign-up for parents to join the network. It does not need the agent.
-- **Agent subscription.** The agent is offered on a subscription basis. Browser-direct BYOK inference (issue #1, section 8) needs no server. Where a hosted, subscription-backed mode would live is not decided.
+- **Agent subscription.** The agent is offered on a subscription basis. Its browser-direct mode needs no server (see [The agent](#the-agent-planned)). Where a hosted, subscription-backed mode would live is not decided.
 
 ```mermaid
 flowchart LR
@@ -63,6 +71,21 @@ flowchart LR
 ```
 
 The boundary is enforced by structure: this repository contains nothing that can authenticate a user or store their data, so the public site cannot leak what it never holds. Dynamic services run as their own Workers on their own routes or subdomains, never as a script in front of these static assets. That keeps the public curriculum unmetered, and lets each dynamic service carry its own controls: authentication before any metered work, rate limiting, a per-invocation CPU limit, and an account spending limit (Workers Paid), which blocks new invocations past a threshold while static assets keep being served. The curriculum must remain fully usable without any of them.
+
+## The agent (planned)
+
+The agent helps a parent apply the curriculum to their own family: it establishes the family's situation, finds the parent's actual formation need, retrieves the relevant units, prerequisites and sources, explains the reasoning behind them, and helps the parent prepare conversations and practices. It names gaps in the curriculum rather than filling them, and preserves doctrinal meaning, moral distinctions, attribution and qualifications while adapting language and examples. It is not a catechist for children, a substitute for parental judgement or an ecclesiastical authority.
+
+Its browser-direct mode keeps the project out of the inference path:
+
+- The parent chooses the inference provider, endpoint, model and API key (Anthropic Messages and OpenAI-compatible endpoints, including local ones where the browser allows).
+- The browser does the retrieval, context assembly and orchestration, and sends requests straight to the chosen provider. No Formed Parents server sees prompts, keys or family context.
+- Keys live in memory only: never in storage, URLs, logs or exports, and gone on reload. Family context is ephemeral unless the parent chooses to keep it locally.
+- The page shows where requests go and what they contain. A failed request (for example, a provider that refuses browser requests) is reported, never silently routed through a proxy.
+
+This is private from the project's infrastructure, not necessarily from the chosen provider, browser extensions or compromised page code. A hosted mode, if added for the subscription, needs explicit opt-in, its own privacy guarantees, server-held credentials and spending controls.
+
+The agent reads the same versioned curriculum as the website, through `packages/curriculum`, with bounded retrieval rather than one large prompt. Its recipe, runtime and the curriculum stay separately identifiable.
 
 ## Locales and layers
 
