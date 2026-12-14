@@ -46,6 +46,7 @@ const citation = `${SITE.name} (${year}). ${m.title} [Unit ${m.id}, version ${RE
 ---
 
 <Base title={m.title} description={description}>
+  <script slot="head" src="/js/share.js" is:inline defer></script>
   <nav class="crumbs" aria-label="Breadcrumb">
     <a href="/stages/">Stages</a> › <a href={stagePath(stages[0]!.id)}>{stages[0]!.label}</a>
   </nav>
@@ -56,10 +57,13 @@ const citation = `${SITE.name} (${year}). ${m.title} [Unit ${m.id}, version ${RE
       {m.summary && <p class="lede">{m.summary}</p>}
       <p class="status-line" data-pagefind-ignore>
         <span class={`status status-${m.review.status}`}>{REVIEW_LABEL[m.review.status]}</span>
-        <span aria-hidden="true">·</span>
-        <a href="#about">About this unit</a>
-        <span aria-hidden="true">·</span>
-        <a href={links.report(unit)}>Report a problem</a>
+        <span class="status-links">
+          <a href="#about">About this unit</a><span aria-hidden="true"> · </span><a href={links.report(unit)}>Report a problem</a>
+        </span>
+        <span class="share-group">
+          <button type="button" class="share" data-share data-url={permalink} data-title={m.title} hidden>Share</button>
+          <span class="share-status" data-share-status role="status"></span>
+        </span>
       </p>
     </header>
 

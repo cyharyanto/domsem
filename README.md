@@ -62,6 +62,7 @@ pnpm test:site       # properties of the built site (run after build)
 pnpm dev             # local development server
 pnpm --filter @domsem/web preview          # serve dist/ through Wrangler, as Cloudflare would
 pnpm edition complete-en out.md           # compile an edition to one Markdown file
+pnpm screenshots --first-screen           # render key pages at phone, tablet and desktop sizes
 ```
 
 Run `pnpm validate`, `pnpm typecheck`, `pnpm test`, `pnpm build` and `pnpm test:site` before proposing a change. CI runs the same checks and `reuse lint`.

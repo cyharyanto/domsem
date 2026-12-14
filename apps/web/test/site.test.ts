@@ -101,6 +101,9 @@ describe("pages", () => {
     for (const f of html.filter((f) => pageOf(f).startsWith("/units/"))) {
       const src = readFileSync(f, "utf8");
       expect(src, pageOf(f)).toContain('<a href="#about">About this unit</a>');
+      // The share button ships hidden and is revealed by an external script.
+      expect(src, pageOf(f)).toMatch(/<button type="button" class="share" data-share data-url="https:\/\/formedparents\.org\/u\/[0-9a-f]{10}\/"[^>]* hidden>/);
+      expect(src, pageOf(f)).toContain('<script src="/js/share.js" defer></script>');
       const about = src.slice(src.indexOf('id="about"'));
       expect(about, pageOf(f)).toMatch(/<p class="citation">Formed Parents \(\d{4}\)\. .+ \[Unit [0-9a-f]{10}, version \d+\.\d+\.\d+, [a-z -]+\]\. https:\/\/formedparents\.org\/u\/[0-9a-f]{10}\/<\/p>/);
     }

@@ -139,6 +139,20 @@ main { padding-top: 1.5rem; padding-bottom: 3rem; }
 .status-line .status { padding: 0.1rem 0.6rem; border-radius: 999px; background: var(--warn-bg); border: 1px solid var(--warn-rule); color: var(--ink); font-weight: 600; font-size: 0.8rem; }
 .status-line .status-editorially-reviewed { background: var(--ok-bg); border-color: var(--ok-rule); }
 
+/* The links wrap as one unit, so a separator never dangles at a line end. */
+.status-links { white-space: nowrap; }
+/* Phones: badge and Share on the first row, the links on the second. */
+@media (max-width: 34rem) {
+  .status-line .status { order: 1; }
+  .share-group { order: 2; }
+  .status-links { order: 3; flex-basis: 100%; }
+}
+.share-group { display: inline-flex; align-items: center; gap: 0.5rem; margin-left: auto; }
+.share { font: inherit; font-weight: 600; color: var(--link); background: var(--surface); border: 1px solid var(--rule); border-radius: 999px; padding: 0.35rem 1rem; min-height: 2.25rem; cursor: pointer; }
+.share:hover { border-color: var(--link); }
+.share[hidden] { display: none; }
+.share-status { font-size: 0.85rem; overflow-wrap: anywhere; }
+
 /* Collapsible, collapsed by default: metadata and contents. */
 .unit details { max-width: var(--measure); font-family: var(--sans); font-size: 0.9rem; border-top: 1px solid var(--rule); }
 .unit details:last-of-type { border-bottom: 1px solid var(--rule); }
@@ -176,6 +190,7 @@ main { padding-top: 1.5rem; padding-bottom: 3rem; }
 .licence { max-width: var(--measure); font-family: var(--sans); font-size: 0.85rem; margin-top: 2.5rem; }
 
 @media print {
+  .share-group { display: none; }
   .site-header nav, .skip, .pathways, .toc, .site-footer, .crumbs { display: none; }
   body { background: #fff; color: #000; font-size: 11pt; }
   a { color: inherit; }

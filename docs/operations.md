@@ -75,7 +75,10 @@ pnpm dev                                  # live development server
 pnpm build && pnpm test:site              # what CI and deploy run
 pnpm --filter @domsem/web preview         # serve dist/ through Wrangler with real headers and redirects
 pnpm --filter @domsem/web check:deploy    # wrangler deploy --dry-run
+pnpm screenshots [--first-screen] [path ...]   # render pages at mobile, tablet and desktop sizes
 ```
+
+`pnpm screenshots` drives a Chromium-based browser (`chromium` or `google-chrome` on `PATH`, or `CHROME` set to its path) against a running site, by default `http://127.0.0.1:8787` (`pnpm --filter @domsem/web preview`). It renders each path at 390×844 (phone, touch), 820×1180 (tablet, touch) and 1280×900 (desktop) and writes full-page screenshots to `screenshots/` (not committed); `--first-screen` captures only what a reader sees on opening the page. Without paths it renders the home page, a stage, a unit and search.
 
 `origin` may be an SSH remote; pushing over HTTPS with the GitHub CLI's credentials works without SSH keys:
 

@@ -48,6 +48,11 @@ These rules govern how you know and claim things here. Facts about the repositor
 - Never edit the version or `CHANGELOG.md`, create release tags or publish releases by hand. Release-please does that from the commit history.
 - Never deploy to production except a release tag, through the deploy workflow.
 
+## Look at what readers see
+
+- Before calling a change to pages, styles or layout done, render it and look at it at mobile, tablet and desktop sizes. Start with mobile: most readers use phones.
+- Exercise anything interactive in a real browser, not only in tests of the built HTML, and report which paths you could not exercise.
+
 ## Report what is true
 
 - Run the checks described in the README before claiming that work is done, and report their results as they are, failures included.

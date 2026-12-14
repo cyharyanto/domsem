@@ -29,7 +29,7 @@ Laid out like a journal article: the content first, and provenance in a visible 
 ```mermaid
 flowchart TD
   H["Breadcrumb, title, summary"]
-  RS["Status line: review status,<br/>'About this unit' (jumps to the end), 'Report a problem'"]
+  RS["Status line: review status,<br/>'About this unit' (jumps to the end), 'Report a problem', Share"]
   TOC["On this page (collapsed)"]
   CAP["Capabilities (unit-v1 units)"]
   BODY["Body, then References (footnotes)"]
@@ -41,6 +41,7 @@ flowchart TD
 - The status line shows the review status as a badge ("Unreviewed draft", "In review" or "Editorially reviewed") directly under the title. A site test fails if it is ever inside a collapsed section.
 - "About this unit" explains the status in plain words. For v0.1 units it says the text was written chiefly for children and has not been checked for sources or doctrine. Wherever review is described, the site says that editorial review is not ecclesiastical approval.
 - "Cite this unit" gives a citation built from the unit's metadata, ready to copy: `Formed Parents (year). Title [Unit <id>, version <release>, <review status>]. https://formedparents.org/u/<id>/`. The year is that of the unit's last change.
+- "Share" opens the device's share sheet where the browser offers one (most phones), sharing the permanent link and title. Otherwise it copies the link and says "Link copied"; if copying is refused, it shows the link. The button stays hidden until its script (`/js/share.js`, served from the site, so the security policy holds) has run, so a page without JavaScript shows no dead control.
 - "Report a problem" opens the "Report a problem with a unit" GitHub issue form (`.github/ISSUE_TEMPLATE/unit-problem.yml`), with the unit filled in. It asks for the kind of problem, what is wrong, and the source for the correction.
 - "Last changed" is the date of the last commit to the unit's file; "history" and "source" link to it on GitHub.
 - "On this page" is a native `<details>` element, collapsed by default, and left out of print. Everything else prints.
