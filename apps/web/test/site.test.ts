@@ -97,6 +97,15 @@ describe("pages", () => {
     }
   });
 
+  it("end each unit with an About section that cites its permanent link", () => {
+    for (const f of html.filter((f) => pageOf(f).startsWith("/units/"))) {
+      const src = readFileSync(f, "utf8");
+      expect(src, pageOf(f)).toContain('<a href="#about">About this unit</a>');
+      const about = src.slice(src.indexOf('id="about"'));
+      expect(about, pageOf(f)).toMatch(/<p class="citation">Formed Parents \(\d{4}\)\. .+ \[Unit [0-9a-f]{10}, version \d+\.\d+\.\d+, [a-z -]+\]\. https:\/\/formedparents\.org\/u\/[0-9a-f]{10}\/<\/p>/);
+    }
+  });
+
   it("each have a language, a title and a canonical URL", () => {
     for (const f of html.filter((f) => !f.endsWith("404.html"))) {
       const src = readFileSync(f, "utf8");

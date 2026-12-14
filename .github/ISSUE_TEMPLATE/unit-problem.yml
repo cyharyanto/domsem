@@ -1,0 +1,41 @@
+name: Report a problem with a unit
+description: A doctrinal, citation, factual or wording problem in a curriculum unit.
+title: "[unit] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Reports with a source for the correction are the most useful: a Catechism paragraph, a Church document and section, a Scripture reference, or a published study.
+  - type: input
+    id: unit
+    attributes:
+      label: Unit
+      description: Filled in when you use the unit page's "Report a problem" link.
+      placeholder: https://formedparents.org/u/…
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of problem
+      options:
+        - Doctrine or teaching misstated
+        - Citation wrong, missing or unverifiable
+        - Factual or research claim
+        - Pastoral or developmental appropriateness
+        - Wording, typo or formatting
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong
+      description: Quote the passage or name its section, and say what should change.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source for the correction
+      description: Where the correct teaching or fact can be checked. Leave empty if you do not have one.

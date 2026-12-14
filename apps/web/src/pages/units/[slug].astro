@@ -13,6 +13,7 @@ import {
   REVIEW_LABEL,
   AUDIENCE_LABEL,
   SITE,
+  REVISION,
 } from "../../lib/site.ts";
 
 export function getStaticPaths() {
@@ -33,6 +34,15 @@ const prerequisites = index.prerequisiteClosure(m.id);
 const dependents = index.dependents(m.id);
 const related = index.related(m.id);
 const description = m.summary ?? text.replace(/\s+/g, " ").slice(0, 155).trim() + "…";
+const permalink = `${SITE.origin}/u/${m.id}/`;
+const reviewNote =
+  m.contract === "legacy-v0.1"
+    ? "Carried over from the v0.1 curriculum, written chiefly for children. It has not been checked for sources or doctrine and is being reworked into parent-first formation."
+    : m.review.status === "editorially-reviewed"
+      ? "Reviewed by the editors. Editorial review is not ecclesiastical approval."
+      : "Not yet fully reviewed for sources or doctrine. Editorial review is not ecclesiastical approval.";
+const year = (changed ?? REVISION.builtAt).slice(0, 4);
+const citation = `${SITE.name} (${year}). ${m.title} [Unit ${m.id}, version ${REVISION.version}, ${REVIEW_LABEL[m.review.status]!.toLowerCase()}]. ${permalink}`;
 ---
 
 <Base title={m.title} description={description}>
@@ -47,41 +57,11 @@ const description = m.summary ?? text.replace(/\s+/g, " ").slice(0, 155).trim() 
       <p class="status-line" data-pagefind-ignore>
         <span class={`status status-${m.review.status}`}>{REVIEW_LABEL[m.review.status]}</span>
         <span aria-hidden="true">·</span>
+        <a href="#about">About this unit</a>
+        <span aria-hidden="true">·</span>
         <a href={links.report(unit)}>Report a problem</a>
       </p>
     </header>
-
-    <details class="unit-details" data-pagefind-ignore>
-      <summary>About this unit</summary>
-      <p class="review-note">
-        {
-          m.contract === "legacy-v0.1"
-            ? "Carried over from the v0.1 curriculum, written chiefly for children. It has not been checked for sources or doctrine and is being reworked into parent-first formation."
-            : m.review.status === "editorially-reviewed"
-              ? "Reviewed by the editors. Editorial review is not ecclesiastical approval."
-              : "Not yet fully reviewed for sources or doctrine. Editorial review is not ecclesiastical approval."
-        }
-      </p>
-      <dl class="unit-meta">
-        {m.legacy && (<><dt>Version 0.1</dt><dd>{m.legacy.label}</dd></>)}
-        <dt>Stages</dt>
-        <dd>{stages.map((s, i) => <>{i > 0 && ", "}<a href={stagePath(s.id)}>{s.label}</a></>)}</dd>
-        {
-          domains.length > 0 && (
-            <>
-              <dt>Topics</dt>
-              <dd>{domains.map((d, i) => <>{i > 0 && ", "}<a href={domainPath(d.id)} data-pagefind-filter="topic">{d.label}</a></>)}</dd>
-            </>
-          )
-        }
-        <dt>Written for</dt>
-        <dd>{m.audience.map((a) => AUDIENCE_LABEL[a]).join(", ")}</dd>
-        <dt>Permanent link</dt>
-        <dd><a href={`/u/${m.id}/`}><code>{SITE.origin.replace("https://", "")}/u/{m.id}</code></a></dd>
-        <dt>Last changed</dt>
-        <dd>{changed ?? "unknown"} · <a href={links.history(unit.file)}>history</a> · <a href={links.source(unit.file)}>source</a></dd>
-      </dl>
-    </details>
 
     {
       headings.length > 1 && (
@@ -116,8 +96,39 @@ const description = m.summary ?? text.replace(/\s+/g, " ").slice(0, 155).trim() 
     </div>
   </section>
 
-  <p class="licence muted">
-    {m.title} is part of {SITE.name}, licensed <a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="license">CC BY-NC 4.0</a>.{" "}
-    <a href={links.edit(unit.file)}>Suggest an edit on GitHub</a>.
-  </p>
+  <section id="about" class="about-unit" aria-labelledby="about-heading" data-pagefind-ignore>
+    <h2 id="about-heading">About this unit</h2>
+
+    <h3>Review status</h3>
+    <p><span class={`status status-${m.review.status}`}>{REVIEW_LABEL[m.review.status]}</span> {reviewNote}</p>
+    <p><a href={links.report(unit)}>Report a problem with this unit</a></p>
+
+    <h3>Cite this unit</h3>
+    <p class="citation">{citation}</p>
+
+    <h3>Details</h3>
+    <dl class="unit-meta">
+      {m.legacy && (<><dt>Originally</dt><dd>{m.legacy.label} of the v0.1 curriculum</dd></>)}
+      <dt>Stages</dt>
+      <dd>{stages.map((s, i) => <>{i > 0 && ", "}<a href={stagePath(s.id)}>{s.label}</a></>)}</dd>
+      {
+        domains.length > 0 && (
+          <>
+            <dt>Topics</dt>
+            <dd>{domains.map((d, i) => <>{i > 0 && ", "}<a href={domainPath(d.id)} data-pagefind-filter="topic">{d.label}</a></>)}</dd>
+          </>
+        )
+      }
+      <dt>Written for</dt>
+      <dd>{m.audience.map((a) => AUDIENCE_LABEL[a]).join(", ")}</dd>
+      <dt>Permanent link</dt>
+      <dd><a href={`/u/${m.id}/`}><code>{permalink.replace("https://", "")}</code></a></dd>
+      <dt>Version</dt>
+      <dd>{REVISION.version}</dd>
+      <dt>Last changed</dt>
+      <dd>{changed ?? "unknown"} · <a href={links.history(unit.file)}>history</a> · <a href={links.source(unit.file)}>source</a></dd>
+      <dt>Licence</dt>
+      <dd><a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="license">CC BY-NC 4.0</a> · <a href={links.edit(unit.file)}>Suggest an edit on GitHub</a></dd>
+    </dl>
+  </section>
 </Base>

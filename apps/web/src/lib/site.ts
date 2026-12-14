@@ -70,10 +70,12 @@ export const links = {
   source: (file: string) => `${SITE.repo}/blob/main/${file}`,
   history: (file: string) => `${SITE.repo}/commits/main/${file}`,
   edit: (file: string) => `${SITE.repo}/edit/main/${file}`,
+  // Opens the "Report a problem with a unit" issue form, with the unit filled in.
   report: (u: Unit) =>
     `${SITE.repo}/issues/new?${new URLSearchParams({
+      template: "unit-problem.yml",
       title: `[${u.meta.id}] ${u.meta.title}: `,
-      body: `Unit: ${u.meta.id} (${SITE.origin}${unitPath(u.meta.slug)})\n\nWhat needs correcting, and the source for the correction:\n`,
+      unit: `${u.meta.title}: ${SITE.origin}/u/${u.meta.id}/`,
     })}`,
 };
 

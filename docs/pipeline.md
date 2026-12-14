@@ -75,6 +75,6 @@ At this step the build also records provenance: the release version from `packag
 | `pnpm typecheck` | The TypeScript in the packages, tooling and site scripts type-checks. |
 | `pnpm test` | 20 tests: every validation rule against fixtures, rendering, the graph, and that the complete edition compiles with every footnote resolving. |
 | `pnpm build` | Everything above the site tests, end to end. |
-| `pnpm test:site` | 12 tests on `dist/`: no Worker script, no third-party origins, no inline script or style, every internal link and anchor resolves, no words glued to links, every security policy keeps the base directives, each unit's review status is visible outside collapsed sections, canonical URLs, sitemap, version, search index, Cloudflare limits. |
+| `pnpm test:site` | 13 tests on `dist/`: no Worker script, no third-party origins, no inline script or style, every internal link and anchor resolves, no words glued to links, every security policy keeps the base directives, each unit's review status is visible outside collapsed sections and its About section cites its permanent link, canonical URLs, sitemap, version, search index, Cloudflare limits. |
 
 These checks establish structure, safety and consistency. None of them can establish that a citation is accurate or a teaching faithfully stated; that is review.

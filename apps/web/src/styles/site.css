@@ -146,7 +146,14 @@ main { padding-top: 1.5rem; padding-bottom: 3rem; }
 .unit summary { cursor: pointer; padding: 0.55rem 0; color: var(--muted); font-weight: 600; list-style-position: inside; }
 .unit summary:hover { color: var(--ink); }
 .unit details[open] { padding-bottom: 0.75rem; }
-.review-note { margin: 0 0 0.75rem; }
+/* About this unit: provenance and citation at the end, like a journal's "About this article". */
+.about-unit { max-width: var(--measure); margin-top: 3rem; margin-bottom: 1rem; padding-top: 0.5rem; border-top: 2px solid var(--rule); font-family: var(--sans); font-size: 0.95rem; }
+.about-unit h2 { font-size: 1.2rem; }
+.about-unit h3 { font-size: 1rem; margin: 1.5rem 0 0.4rem; }
+.about-unit p { margin: 0.4rem 0; }
+.about-unit .status { padding: 0.1rem 0.6rem; border-radius: 999px; background: var(--warn-bg); border: 1px solid var(--warn-rule); color: var(--ink); font-weight: 600; font-size: 0.8rem; margin-right: 0.35rem; }
+.about-unit .status-editorially-reviewed { background: var(--ok-bg); border-color: var(--ok-rule); }
+.citation { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 0.6rem 0.8rem; user-select: all; overflow-wrap: anywhere; }
 .unit-meta { display: grid; grid-template-columns: max-content 1fr; gap: 0.3rem 1rem; margin: 0; }
 .unit-meta dt { color: var(--muted); }
 .unit-meta dd { margin: 0; }

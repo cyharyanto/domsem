@@ -24,26 +24,26 @@ Trailing slashes are canonical: `/units/who-made-me` redirects to `/units/who-ma
 
 ## A unit page
 
-The page puts the content first. Metadata is one click away, collapsed by default, and never hides the review status.
+Laid out like a journal article: the content first, and provenance in a visible section at the end, linked from the top.
 
 ```mermaid
 flowchart TD
   H["Breadcrumb, title, summary"]
-  RS["Status line (always visible):<br/>review status, 'Report a problem'"]
-  ABOUT["About this unit (collapsed):<br/>review note, v0.1 label, stages, topics,<br/>audience, permanent link, last changed, history, source"]
+  RS["Status line: review status,<br/>'About this unit' (jumps to the end), 'Report a problem'"]
   TOC["On this page (collapsed)"]
   CAP["Capabilities (unit-v1 units)"]
   BODY["Body, then References (footnotes)"]
   PATH["Pathways: before this, builds toward,<br/>related, more in this stage"]
-  LIC["Licence and 'Suggest an edit'"]
-  H --> RS --> ABOUT --> TOC --> CAP --> BODY --> PATH --> LIC
+  ABOUT["About this unit: review status explained,<br/>citation, stages, topics, audience, permanent link,<br/>version, last changed, history, source, licence"]
+  H --> RS --> TOC --> CAP --> BODY --> PATH --> ABOUT
 ```
 
-- The status line shows the review status as a badge: "Unreviewed draft", "In review" or "Editorially reviewed". A site test fails if it is ever inside a collapsed section.
+- The status line shows the review status as a badge ("Unreviewed draft", "In review" or "Editorially reviewed") directly under the title. A site test fails if it is ever inside a collapsed section.
 - "About this unit" explains the status in plain words. For v0.1 units it says the text was written chiefly for children and has not been checked for sources or doctrine. Wherever review is described, the site says that editorial review is not ecclesiastical approval.
-- The collapsible sections are native `<details>` elements: no JavaScript, keyboard and screen-reader accessible. They are left out of print.
-- "Report a problem" opens a GitHub issue already titled with the unit's id.
+- "Cite this unit" gives a citation built from the unit's metadata, ready to copy: `Formed Parents (year). Title [Unit <id>, version <release>, <review status>]. https://formedparents.org/u/<id>/`. The year is that of the unit's last change.
+- "Report a problem" opens the "Report a problem with a unit" GitHub issue form (`.github/ISSUE_TEMPLATE/unit-problem.yml`), with the unit filled in. It asks for the kind of problem, what is wrong, and the source for the correction.
 - "Last changed" is the date of the last commit to the unit's file; "history" and "source" link to it on GitHub.
+- "On this page" is a native `<details>` element, collapsed by default, and left out of print. Everything else prints.
 
 ## Search
 
@@ -63,7 +63,7 @@ sequenceDiagram
   Note over B: Results show excerpts and links to sections
 ```
 
-**What is indexed.** At build time Pagefind reads each page's `data-pagefind-body`: the unit's title and text, or the page's text. It skips what is marked `data-pagefind-ignore` (the status line, "About this unit", "On this page" and the pathways), so navigation does not swamp results. Each unit's topics are recorded as a filter. Stage, topic and listing pages are not indexed. The index (about 1 MB, in `dist/pagefind/`) is split into small pieces by word; a query downloads only the pieces it needs.
+**What is indexed.** At build time Pagefind reads each page's `data-pagefind-body`: the unit's title and text, or the page's text. It skips what is marked `data-pagefind-ignore` (the status line, "On this page", the pathways and "About this unit"), so navigation does not swamp results. Each unit's topics are recorded as a filter. Stage, topic and listing pages are not indexed. The index (about 1 MB, in `dist/pagefind/`) is split into small pieces by word; a query downloads only the pieces it needs.
 
 **How it behaves** (measured on the current site):
 
