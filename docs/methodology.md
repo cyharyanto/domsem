@@ -59,7 +59,7 @@ Throughout, the reader can see the analysis at work and how it reaches their own
 
 ## Reading aids
 
-**Outcome.** A parent reading on a phone can grasp the argument quickly, find their way through it, and take something into their week.
+**Outcome.** A parent reading on a phone can grasp the argument quickly, find their way through it, and take something into their week. Having read an article, a reader has a sense of the considerations their own situation asks them to weigh, such as the wishes of each person involved, their own needs, safety, the help actually available, urgency and the pressures on them.
 
 **Some ways to meet it.**
 

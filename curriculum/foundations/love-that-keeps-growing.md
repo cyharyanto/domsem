@@ -138,7 +138,7 @@ Imagine you are Clara, with a week to answer. Each path open to her may set more
 
 **If she stays and keeps carrying everything herself,** Helena may feel secure, and the bond between them may deepen. Yet the arrangement may harden further: Helena may lose what little practice she still has, Tomás may come to treat Clara's presence as the family's solution, and Clara's own vocation may wait without a date. Her marriage, if it goes ahead, may begin with one spouse already committed elsewhere, and resentment, hers or her husband's, may grow where no one chose it.
 
-**If she stays and changes the arrangement,** asking Tomás for a real share, bringing in an interpreter or a parish visitor, and sitting beside Helena while she makes one call herself, the immediate weight may stay much the same, but its direction may change. Helena may regain some capability and some dignity with it, Tomás may move from sending money to taking part, and staying may become something Clara chooses freely, which can make it easier to sustain and easier to end well later.
+**If she stays and changes the arrangement,** asking Tomás for a real share, bringing in an interpreter or a parish visitor, and sitting beside Helena while she makes one call herself, the immediate weight may stay much the same, but its direction may change. Helena may regain some capability, and the confidence that comes with it, Tomás may move from sending money to taking part, and staying may become something Clara chooses freely, which can make it easier to sustain and easier to end well later.
 
 **If she goes after arranging shared care,** her marriage may begin as its own hearth, and Helena may meet her new limits with more people around her than before. The transition may be hard: Helena may feel abandoned at first, the extended family may judge Clara, and the arrangement may fail in its first months and need revising. It can also show Tomás, Helena and the community what each of them is able to carry, which a lifetime of Clara carrying everything may have hidden.
 
@@ -153,8 +153,13 @@ Imagine you are Clara, with a week to answer. Each path open to her may set more
 4. Is there real urgency here? Which deadline is real, and which is only felt?
 5. What presses on you from outside: your mother's expectations, your brother's distance, your fiancé's hopes, the voices of the extended family, or the silence of anyone who could help? Which of those pressures would you still heed if no one were watching?
 6. If you were Helena, what would you ask of Clara, and what would you ask of yourself?
-7. Whom will you talk to before you decide, and what will you ask them?
-8. If you ask an AI chatbot for help, what will you ask it: to decide for you, or to help you see?
+7. Have you asked Helena what she wants, in her own words and her own language? What might she say if she felt free to say it?
+8. And what do you want, set apart from guilt and from what others expect?
+9. What do you need yourself to keep going, whichever path you take: rest, someone to share the load, someone to talk to?
+10. What help is actually available where you live: an interpreter, a community or parish group, a doctor, a social worker, other families? Which have you already asked?
+11. Is it safe to say all this to the people involved? If fear of anyone shapes what you can say, what help do you need first, and from whom?
+12. Whom will you talk to before you decide, and what will you ask them?
+13. If you ask an AI chatbot for help, what will you ask it: to decide for you, or to help you see?
 
 Clara may well open a chatbot on her phone and type out her situation. It can help her investigate: find the passages above and others related to them, set out the paths and what each may set in motion, and put to her the questions she has been avoiding. It can widen what she sees. The answer remains hers to find, and hers to live with.
 
