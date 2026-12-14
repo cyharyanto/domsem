@@ -36,7 +36,7 @@ Laid out like a journal article: the content first, and provenance in a visible 
 flowchart TD
   H["Breadcrumb, title, byline (authored units), summary"]
   RS["Status line: review status,<br/>'About this unit' (jumps to the end), 'Report a problem', Share"]
-  TOC["On this page (collapsed)"]
+  TOC["On this page (open)"]
   CAP["Capabilities (unit-v1 units)"]
   BODY["Body, with story boxes,<br/>then Notes or References (footnotes)"]
   PATH["Pathways: before this, builds toward,<br/>related, more in this stage"]
@@ -54,7 +54,7 @@ flowchart TD
 - "Share" opens the device's share sheet where the browser offers one (most phones), sharing the permanent link and title. Otherwise it copies the link and says "Link copied"; if copying is refused, it shows the link. The button stays hidden until its script (`/js/share.js`, served from the site, so the security policy holds) has run, so a page without JavaScript shows no dead control.
 - "Report a problem" opens the "Report a problem with a unit" GitHub issue form (`.github/ISSUE_TEMPLATE/unit-problem.yml`), with the unit filled in. It asks for the kind of problem, what is wrong, and the source for the correction.
 - "Last changed" is the date of the last commit to the unit's file; "history" and "source" link to it on GitHub.
-- "On this page" is a native `<details>` element, collapsed by default, and left out of print. Everything else prints.
+- "On this page" is a native `<details>` element, open by default so readers see the article's shape at once, and left out of print. Everything else prints.
 
 ## Search
 

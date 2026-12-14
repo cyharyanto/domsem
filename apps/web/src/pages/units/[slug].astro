@@ -83,7 +83,7 @@ const structuredData = JSON.stringify({
 
     {
       headings.length > 1 && (
-        <details class="toc" data-pagefind-ignore>
+        <details class="toc" open data-pagefind-ignore>
           <summary>On this page</summary>
           <nav aria-label="On this page">
             <ol>{headings.map((h) => <li><a href={`#${h.id}`}>{h.text}</a></li>)}</ol>
