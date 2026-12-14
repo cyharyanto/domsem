@@ -24,7 +24,7 @@ const changed = lastChanged(page.file);
     <div class="prose" set:html={html} />
   </article>
   <p class="licence muted">
-    Last changed {changed ?? "unknown"} · <a href={links.history(page.file)}>history</a> ·
+    Last changed {changed ?? "unknown"} · <a href={links.history(page.file)}>history</a> ·{" "}
     <a href={links.edit(page.file)}>Suggest an edit on GitHub</a>
   </p>
 </Base>

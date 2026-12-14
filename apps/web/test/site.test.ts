@@ -62,6 +62,15 @@ describe("pages", () => {
     }
   });
 
+  it("keep the space between words and inline elements", () => {
+    // Astro's HTML compression can drop a line break between text and an
+    // element on the next line, gluing words together ("isopen on GitHub").
+    for (const f of html) {
+      const glued = [...readFileSync(f, "utf8").matchAll(/[^\s>(\[“‘"'—–-]<(?:a|strong|em|code)\b[^>]*>[^<]{0,20}/g)].map((m) => m[0]);
+      expect(glued, pageOf(f)).toEqual([]);
+    }
+  });
+
   it("each have a language, a title and a canonical URL", () => {
     for (const f of html.filter((f) => !f.endsWith("404.html"))) {
       const src = readFileSync(f, "utf8");
