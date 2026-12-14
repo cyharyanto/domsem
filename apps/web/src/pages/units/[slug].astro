@@ -1,8 +1,8 @@
 ---
-import { AUDIENCE_LABEL, REVIEW_LABEL, absoluteUrl, citation, reviewNote, type Unit } from "@domsem/curriculum";
+import { AUDIENCE_LABEL, PUBLICATION, REVIEW_LABEL, absoluteUrl, citation, reviewNote, type Unit } from "@domsem/curriculum";
 import Base from "../../layouts/Base.astro";
 import UnitList from "../../components/UnitList.astro";
-import { index, render, changedOn, links, routes, excerpt, REVISION } from "../../lib/site.ts";
+import { index, render, changedAt, changedOn, links, routes, excerpt, REVISION } from "../../lib/site.ts";
 
 export function getStaticPaths() {
   return index.units.map((unit) => ({ params: { slug: unit.meta.slug }, props: { unit } }));
@@ -24,10 +24,39 @@ const related = index.related(m.id);
 const description = m.summary ?? excerpt(text);
 const permalink = absoluteUrl(routes.permalink(m.id));
 const cite = citation(m, { version: REVISION.version, year: (changed ?? REVISION.builtAt).slice(0, 4) });
+const canonical = absoluteUrl(routes.unit(m.slug));
+// Structured data for search engines. "<" is escaped so the text cannot end the element.
+const structuredData = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      headline: m.title,
+      description,
+      url: canonical,
+      inLanguage: m.locale,
+      ...(changedAt(unit.file) ? { dateModified: changedAt(unit.file) } : {}),
+      isAccessibleForFree: true,
+      license: PUBLICATION.licence.url,
+      author: { "@type": "Organization", name: PUBLICATION.name, url: absoluteUrl(routes.page("about")) },
+      publisher: { "@type": "Organization", name: PUBLICATION.name, url: PUBLICATION.origin },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Stages", item: absoluteUrl("/stages/") },
+        { "@type": "ListItem", position: 2, name: stages[0]!.label, item: absoluteUrl(routes.stage(stages[0]!.id)) },
+        { "@type": "ListItem", position: 3, name: m.title, item: canonical },
+      ],
+    },
+  ],
+}).replace(/</g, "\\u003c");
 ---
 
 <Base title={m.title} description={description}>
   <script slot="head" src="/js/share.js" is:inline defer></script>
+  <link slot="head" rel="alternate" type="text/markdown" href={routes.unitMarkdown(m.slug)} title="This unit as Markdown" />
+  <script slot="head" type="application/ld+json" is:inline set:html={structuredData} />
   <nav class="crumbs" aria-label="Breadcrumb">
     <a href="/stages/">Stages</a> › <a href={routes.stage(stages[0]!.id)}>{stages[0]!.label}</a>
   </nav>

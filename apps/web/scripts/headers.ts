@@ -58,5 +58,9 @@ export function headersFile(): string {
   }
   lines.push("/_astro/*", "  Cache-Control: public, max-age=31536000, immutable", "");
   lines.push("/downloads/*", "  Content-Disposition: attachment", "");
+  // Agent-readable copies of pages: readable by any client, kept out of search
+  // results so they never compete with the pages they copy.
+  lines.push("/*.md", "  Content-Type: text/markdown; charset=utf-8", "  X-Robots-Tag: noindex", "");
+  for (const path of ["/llms.txt", "/units/index.json"]) lines.push(path, "  X-Robots-Tag: noindex", "");
   return lines.join("\n");
 }

@@ -78,7 +78,11 @@ describe("pages", () => {
   it("contain no inline script or style, which the CSP would block", () => {
     for (const f of html) {
       const src = readFileSync(f, "utf8");
-      expect(src, pageOf(f)).not.toMatch(/<script(?![^>]*\bsrc=)[^>]*>/);
+      // JSON-LD is data, which browsers do not execute; anything else must be a file.
+      expect(src, pageOf(f)).not.toMatch(/<script(?![^>]*\bsrc=)(?![^>]*type="application\/ld\+json")[^>]*>/);
+      for (const [, json] of src.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+        expect(() => JSON.parse(json!), pageOf(f)).not.toThrow();
+      }
       expect(src, pageOf(f)).not.toMatch(/<style\b/);
       expect(src, pageOf(f)).not.toMatch(/\sstyle="/);
     }
