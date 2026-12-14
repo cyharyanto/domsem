@@ -102,6 +102,7 @@ Some disciplines that keep such an argument honest:
 - **Read before citing.** Check every citation against the passage it cites, with its locator.
 - **Paraphrase by default.** Quote from sources whose terms allow it, such as a public-domain Bible translation, in our case the World English Bible, Catholic edition.
 - **Link to the rights holder's own copy where its terms allow linking**, and give the locator alone otherwise. In our case, Scripture links to the NABRE at bible.usccb.org, research links through doi.org, and vatican.va texts are cited by document and paragraph while permission to link is outstanding.
+- **Give the full title at first mention, then a short form**, such as *Catechism of the Catholic Church* (CCC) and then CCC.
 - **Name the document in the sentence** when it is the subject ("*Amoris Laetitia* 92 describes…"), and use a note for supporting references.
 - **Keep source records** with each source's order of authority, terms of use and linking terms. The citation syntax and source records are being standardised; see the open work in the issue tracker.
 
