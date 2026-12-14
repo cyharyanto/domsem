@@ -5,6 +5,8 @@ nav_order: 1
 parent: "Part I — Pre-School Formation"
 ---
 
+> **Domestic Seminary has moved.** It is now **Formed Parents**, a lifelong Catholic formation resource for parents, beginning before parenthood. This page is now at [formedparents.org/units/the-world-is-holy/](https://formedparents.org/units/the-world-is-holy/). This old site is no longer updated.
+
 ## Chapter 1: The World is Holy - Beginning Life in God
 
 ### The Sacramental Imagination Begins at Birth

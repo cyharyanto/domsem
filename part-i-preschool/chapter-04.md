@@ -5,6 +5,8 @@ nav_order: 4
 parent: "Part I — Pre-School Formation"
 ---
 
+> **Domestic Seminary has moved.** It is now **Formed Parents**, a lifelong Catholic formation resource for parents, beginning before parenthood. This page is now at [formedparents.org/units/preparing-for-school/](https://formedparents.org/units/preparing-for-school/). This old site is no longer updated.
+
 ## Chapter 4: Preparing for School in a Secular World
 
 ### The Great Sending Forth

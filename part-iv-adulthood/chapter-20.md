@@ -5,6 +5,8 @@ nav_order: 20
 parent: "Part IV — Post-Year 12"
 ---
 
+> **Domestic Seminary has moved.** It is now **Formed Parents**, a lifelong Catholic formation resource for parents, beginning before parenthood. This page is now at [formedparents.org/units/a-catechism-for-your-grandchildren/](https://formedparents.org/units/a-catechism-for-your-grandchildren/). This old site is no longer updated.
+
 ## Chapter 20: A Catechism for Your Grandchildren
 
 This final chapter brings the spiral curriculum full circle. It is for you, the parents, as you enter the stage of being grandparents. Your role now becomes that of a living link in the great chain of Tradition.

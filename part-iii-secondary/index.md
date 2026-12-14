@@ -5,6 +5,8 @@ nav_order: 4
 parent: "Home"
 ---
 
+> **Domestic Seminary has moved.** It is now **Formed Parents**, a lifelong Catholic formation resource for parents, beginning before parenthood. This page is now at [formedparents.org/stages/early-adolescence/](https://formedparents.org/stages/early-adolescence/). This old site is no longer updated.
+
 # Part III — Secondary Years (Years 7-12): Maturity in Christ
 
 This section covers the secondary school years (ages 12-17), when young people develop critical thinking skills, grapple with complex questions, and begin to take ownership of their faith through deeper intellectual and spiritual formation.

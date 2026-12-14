@@ -5,6 +5,8 @@ nav_order: 1
 parent: "Home"
 ---
 
+> **Domestic Seminary has moved.** It is now **Formed Parents**, a lifelong Catholic formation resource for parents, beginning before parenthood. This page is now at [formedparents.org/appendices/](https://formedparents.org/appendices/). This old site is no longer updated.
+
 ## Appendices
 
 *(This section would be fully developed with the following content)*

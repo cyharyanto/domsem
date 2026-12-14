@@ -5,6 +5,8 @@ nav_order: 19
 parent: "Part IV — Post-Year 12"
 ---
 
+> **Domestic Seminary has moved.** It is now **Formed Parents**, a lifelong Catholic formation resource for parents, beginning before parenthood. This page is now at [formedparents.org/units/the-faith-grows-with-you/](https://formedparents.org/units/the-faith-grows-with-you/). This old site is no longer updated.
+
 ## Chapter 19: The Faith Grows With You - Living Catholic Adulthood
 
 This chapter is for the young adult. Your formation does not end with graduation. Adulthood is where the faith is truly tested and becomes your own.

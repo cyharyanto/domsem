@@ -5,6 +5,8 @@ nav_order: 2
 parent: "Home"
 ---
 
+> **Domestic Seminary has moved.** It is now **Formed Parents**, a lifelong Catholic formation resource for parents, beginning before parenthood. This page is now at [formedparents.org/stages/infancy/](https://formedparents.org/stages/infancy/). This old site is no longer updated.
+
 # Part I — Pre-School Formation (Birth to Age 5)
 
 This section covers the foundational years of faith formation, from birth to age 5. During this period, children develop their sacramental imagination and learn to encounter God through their senses, daily routines, and family life.

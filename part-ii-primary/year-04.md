@@ -5,6 +5,8 @@ nav_order: 8
 parent: "Part II — Primary Years"
 ---
 
+> **Domestic Seminary has moved.** It is now **Formed Parents**, a lifelong Catholic formation resource for parents, beginning before parenthood. This page is now at [formedparents.org/units/why-do-we-believe/](https://formedparents.org/units/why-do-we-believe/). This old site is no longer updated.
+
 ## Year 4: Why Do We Believe?
 
 **Age Range**: 9-10 years (school Year 4)  

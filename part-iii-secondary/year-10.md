@@ -5,6 +5,8 @@ nav_order: 14
 parent: "Part III — Secondary Years"
 ---
 
+> **Domestic Seminary has moved.** It is now **Formed Parents**, a lifelong Catholic formation resource for parents, beginning before parenthood. This page is now at [formedparents.org/units/can-truth-be-known/](https://formedparents.org/units/can-truth-be-known/). This old site is no longer updated.
+
 ## Year 10: Can Truth Be Known?
 
 **Age Range**: 15-16 years (school Year 10)

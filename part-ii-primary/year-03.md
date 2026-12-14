@@ -5,6 +5,8 @@ nav_order: 7
 parent: "Part II — Primary Years"
 ---
 
+> **Domestic Seminary has moved.** It is now **Formed Parents**, a lifelong Catholic formation resource for parents, beginning before parenthood. This page is now at [formedparents.org/units/what-are-sacraments/](https://formedparents.org/units/what-are-sacraments/). This old site is no longer updated.
+
 ## Year 3: What Are Sacraments?
 
 **Age Range**: 8-9 years (school Year 3)  

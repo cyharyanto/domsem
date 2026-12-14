@@ -5,6 +5,8 @@ nav_order: 13
 parent: "Part III — Secondary Years"
 ---
 
+> **Domestic Seminary has moved.** It is now **Formed Parents**, a lifelong Catholic formation resource for parents, beginning before parenthood. This page is now at [formedparents.org/units/is-faith-rational/](https://formedparents.org/units/is-faith-rational/). This old site is no longer updated.
+
 ## Year 9: Is Faith Rational?
 
 **Age Range**: 14-15 years (school Year 9)

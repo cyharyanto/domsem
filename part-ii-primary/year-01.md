@@ -5,6 +5,8 @@ nav_order: 5
 parent: "Part II — Primary Years"
 ---
 
+> **Domestic Seminary has moved.** It is now **Formed Parents**, a lifelong Catholic formation resource for parents, beginning before parenthood. This page is now at [formedparents.org/units/who-made-me/](https://formedparents.org/units/who-made-me/). This old site is no longer updated.
+
 ## Year 1: Who Made Me, and Why?
 
 **Age Range**: 6–7 years (school Year 1)  

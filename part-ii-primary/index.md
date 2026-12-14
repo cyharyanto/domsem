@@ -5,6 +5,8 @@ nav_order: 3
 parent: "Home"
 ---
 
+> **Domestic Seminary has moved.** It is now **Formed Parents**, a lifelong Catholic formation resource for parents, beginning before parenthood. This page is now at [formedparents.org/stages/early-primary/](https://formedparents.org/stages/early-primary/). This old site is no longer updated.
+
 # Part II — Primary Years (Years 1-6): Building the Grammar of Catholic Life
 
 This section covers the primary school years (ages 6-11), when children begin formal catechetical instruction and develop the "grammar" of Catholic life through systematic learning and deeper understanding.

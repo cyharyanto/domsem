@@ -5,6 +5,8 @@ nav_order: 2
 parent: "Part I — Pre-School Formation"
 ---
 
+> **Domestic Seminary has moved.** It is now **Formed Parents**, a lifelong Catholic formation resource for parents, beginning before parenthood. This page is now at [formedparents.org/units/domestic-liturgy/](https://formedparents.org/units/domestic-liturgy/). This old site is no longer updated.
+
 ## Chapter 2: Domestic Liturgy - Creating a Home Filled with Holy Signs
 
 ### The Home as First Church

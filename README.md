@@ -1,3 +1,5 @@
+> **Domestic Seminary has moved.** It is now **Formed Parents**, a lifelong Catholic formation resource for parents, beginning before parenthood. Visit [formedparents.org](https://formedparents.org/). This old site is no longer updated.
+
 # Domestic Seminary: A 21st Century Catholic Catechetical Curriculum
 
 ![License](https://img.shields.io/badge/License-CC%20BY--NC%204.0-lightgrey.svg)

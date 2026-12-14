@@ -4,6 +4,8 @@ title: "Domestic Seminary"
 description: "A Spiral Catechetical Curriculum for the 21st Century Catholic Family"
 ---
 
+> **Domestic Seminary has moved.** It is now **Formed Parents**, a lifelong Catholic formation resource for parents, beginning before parenthood. Visit [formedparents.org](https://formedparents.org/). This old site is no longer updated.
+
 <!--
 Domestic Seminary Curriculum
 Full Modules - Version 0.1

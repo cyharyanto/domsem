@@ -5,6 +5,8 @@ nav_order: 10
 parent: "Part II — Primary Years"
 ---
 
+> **Domestic Seminary has moved.** It is now **Formed Parents**, a lifelong Catholic formation resource for parents, beginning before parenthood. This page is now at [formedparents.org/units/what-is-the-mass/](https://formedparents.org/units/what-is-the-mass/). This old site is no longer updated.
+
 ## Year 6: What Is the Mass?
 
 **Age Range**: 11-12 years (school Year 6)  

@@ -5,6 +5,8 @@ nav_order: 15
 parent: "Part III — Secondary Years"
 ---
 
+> **Domestic Seminary has moved.** It is now **Formed Parents**, a lifelong Catholic formation resource for parents, beginning before parenthood. This page is now at [formedparents.org/units/what-is-justice/](https://formedparents.org/units/what-is-justice/). This old site is no longer updated.
+
 ## Year 11: What Is Justice?
 
 **Age Range**: 16-17 years (school Year 11)

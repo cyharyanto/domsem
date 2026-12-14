@@ -5,6 +5,8 @@ nav_order: 5
 parent: "Home"
 ---
 
+> **Domestic Seminary has moved.** It is now **Formed Parents**, a lifelong Catholic formation resource for parents, beginning before parenthood. This page is now at [formedparents.org/stages/adult-children/](https://formedparents.org/stages/adult-children/). This old site is no longer updated.
+
 # Part IV — Post-Year 12: Adulthood in the Faith
 
 This section addresses the transition to adulthood and the ongoing formation that continues throughout life. It focuses on supporting young adults as they leave home, discern vocations, and live out their Catholic faith in the world.

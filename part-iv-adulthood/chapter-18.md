@@ -5,6 +5,8 @@ nav_order: 18
 parent: "Part IV — Post-Year 12"
 ---
 
+> **Domestic Seminary has moved.** It is now **Formed Parents**, a lifelong Catholic formation resource for parents, beginning before parenthood. This page is now at [formedparents.org/units/supporting-vocations/](https://formedparents.org/units/supporting-vocations/). This old site is no longer updated.
+
 ## Chapter 18: Supporting Vocations - Religious Life, Marriage, and Mission
 
 Every baptized person has a vocation. Your role as a parent is to create an environment where your children can freely and joyfully discern and respond to God's specific call for their lives.

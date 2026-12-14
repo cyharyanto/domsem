@@ -5,6 +5,8 @@ nav_order: 12
 parent: "Part III — Secondary Years"
 ---
 
+> **Domestic Seminary has moved.** It is now **Formed Parents**, a lifelong Catholic formation resource for parents, beginning before parenthood. This page is now at [formedparents.org/units/who-am-i-really/](https://formedparents.org/units/who-am-i-really/). This old site is no longer updated.
+
 ## Year 8: Who Am I, Really?
 
 **Age Range**: 13-14 years (school Year 8)  

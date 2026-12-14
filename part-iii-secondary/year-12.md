@@ -5,6 +5,8 @@ nav_order: 16
 parent: "Part III — Secondary Years"
 ---
 
+> **Domestic Seminary has moved.** It is now **Formed Parents**, a lifelong Catholic formation resource for parents, beginning before parenthood. This page is now at [formedparents.org/units/what-is-my-mission/](https://formedparents.org/units/what-is-my-mission/). This old site is no longer updated.
+
 ## Year 12: What Is My Mission?
 
 **Age Range**: 17-18 years (school Year 12)

@@ -5,6 +5,8 @@ nav_order: 3
 parent: "Part I — Pre-School Formation"
 ---
 
+> **Domestic Seminary has moved.** It is now **Formed Parents**, a lifelong Catholic formation resource for parents, beginning before parenthood. This page is now at [formedparents.org/units/first-prayers-and-sacred-touch/](https://formedparents.org/units/first-prayers-and-sacred-touch/). This old site is no longer updated.
+
 ## Chapter 3: First Prayers and Sacred Touch
 
 ### The Language of Heaven Begins with Babbling

@@ -5,6 +5,8 @@ nav_order: 9
 parent: "Part II — Primary Years"
 ---
 
+> **Domestic Seminary has moved.** It is now **Formed Parents**, a lifelong Catholic formation resource for parents, beginning before parenthood. This page is now at [formedparents.org/units/what-is-the-church/](https://formedparents.org/units/what-is-the-church/). This old site is no longer updated.
+
 ## Year 5: What is the Church?
 
 **Age Range**: 10-11 years (school Year 5)  

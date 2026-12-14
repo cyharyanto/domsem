@@ -5,6 +5,8 @@ nav_order: 11
 parent: "Part III — Secondary Years"
 ---
 
+> **Domestic Seminary has moved.** It is now **Formed Parents**, a lifelong Catholic formation resource for parents, beginning before parenthood. This page is now at [formedparents.org/units/how-do-i-live-a-good-life/](https://formedparents.org/units/how-do-i-live-a-good-life/). This old site is no longer updated.
+
 ## Year 7: How Do I Live a Good Life?
 
 **Age Range**: 12-13 years (school Year 7)  

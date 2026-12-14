@@ -5,6 +5,8 @@ nav_order: 6
 parent: "Part II — Primary Years"
 ---
 
+> **Domestic Seminary has moved.** It is now **Formed Parents**, a lifelong Catholic formation resource for parents, beginning before parenthood. This page is now at [formedparents.org/units/who-is-jesus/](https://formedparents.org/units/who-is-jesus/). This old site is no longer updated.
+
 ## Year 2: Who is Jesus?
 
 **Age Range**: 7-8 years (school Year 2)  

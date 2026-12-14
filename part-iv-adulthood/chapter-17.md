@@ -5,6 +5,8 @@ nav_order: 17
 parent: "Part IV — Post-Year 12"
 ---
 
+> **Domestic Seminary has moved.** It is now **Formed Parents**, a lifelong Catholic formation resource for parents, beginning before parenthood. This page is now at [formedparents.org/units/when-they-leave-home/](https://formedparents.org/units/when-they-leave-home/). This old site is no longer updated.
+
 ## Chapter 17: When They Leave Home - Trust, Pray, Accompany
 
 This section is primarily for you, the parents. The formal, structured catechesis of the "domestic seminary" is complete. Your role now shifts from that of primary educator to that of prayerful companion, trusted advisor, and faithful witness. This transition requires a profound act of trust in God and in the work you have done.

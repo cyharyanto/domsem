@@ -1,3 +1,5 @@
+> **Domestic Seminary has moved.** It is now **Formed Parents**, a lifelong Catholic formation resource for parents, beginning before parenthood. This page is now at [formedparents.org/downloads/complete-en.md](https://formedparents.org/downloads/complete-en.md). This old site is no longer updated.
+
 <!--
 Domestic Seminary Curriculum
 Full Modules - Version 0.1
