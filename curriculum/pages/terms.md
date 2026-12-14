@@ -17,11 +17,11 @@ Commercial use needs separate permission.
 
 The website's software is licensed under the [GNU Affero General Public License, version 3 or later](https://www.gnu.org/licenses/agpl-3.0.html), and its source is on [GitHub](https://github.com/cyharyanto/domsem). Church documents, Scripture translations and other third-party material keep their own rights; the curriculum cites them but does not claim them.
 
-## What the content is, and is not
+## What the content is
 
-- **A formation resource, not an authority.** Formed Parents complements parish life, sacramental preparation and the Church's own formation. It does not replace them, and it does not speak for the Church.
-- **Shown with its review status.** Many units are unreviewed drafts. Editorial review is not ecclesiastical approval. Check what matters to you against the sources cited and with your parish.
-- **Not professional advice.** Nothing here is medical, psychological, legal or other professional advice. For concerns about a child's health, development or safety, consult a qualified professional.
+- **A formation resource.** Formed Parents complements parish life, sacramental preparation and the Church's own formation. The Church's teaching, as found in the sources the units cite, remains the authority.
+- **Shown with its review status.** Many units are unreviewed drafts, and editorial review is not ecclesiastical approval. Check what matters to you against the sources cited and with your parish.
+- **General formation, for parents.** It is general information and is not medical, psychological, legal or other professional advice. For concerns about a child's health, development or safety, consult a qualified professional.
 
 ## No warranty
 

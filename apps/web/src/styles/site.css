@@ -154,7 +154,7 @@ main { padding-top: 1.5rem; padding-bottom: 3rem; }
 .share[hidden] { display: none; }
 .share-status { font-size: 0.85rem; overflow-wrap: anywhere; }
 
-/* Collapsible, collapsed by default: metadata and contents. */
+/* "On this page": collapsible, collapsed by default. */
 .unit details { max-width: var(--measure); font-family: var(--sans); font-size: 0.9rem; border-top: 1px solid var(--rule); }
 .unit details:last-of-type { border-bottom: 1px solid var(--rule); }
 .unit details + details { border-top: 0; }

@@ -8,7 +8,7 @@ flowchart TD
   LOAD["Load<br/>split frontmatter, parse YAML,<br/>check each file against the schema"]
   VAL["Validate<br/>ids, graph, references, Markdown"]
   REN["Render<br/>Markdown to HTML, footnotes,<br/>unit: links, heading anchors"]
-  ASTRO["Astro build<br/>52 pages, sitemap, robots.txt,<br/>version.json, editions"]
+  ASTRO["Astro build<br/>HTML pages, sitemap, robots.txt,<br/>agent files, editions"]
   POST["Post-build<br/>_redirects and _headers"]
   PF["Pagefind<br/>search index"]
   TEST["Site tests"]
@@ -63,9 +63,15 @@ At this step the build also records provenance: the release version from `packag
 
 `pagefind --site dist` reads the built HTML and writes the index to `dist/pagefind/`. See [website.md](website.md#search).
 
-### Editions (`tooling/books`)
+### Editions and agent files (`tooling/books`)
 
-`compileEdition` follows an edition's reading order, adds the title, revision and licence, nests each unit's headings under its title, renames footnotes per unit so they cannot collide, and makes `unit:` links absolute. The site publishes the result at `/downloads/<edition>.md`; `pnpm edition <id> <file>` writes it locally. The output is Pandoc-ready Markdown, the input for the PDF and EPUB editions to come.
+- `compileEdition` follows an edition's reading order, adds the title, version, revision and licence, nests each unit's headings under its title, renames footnotes per unit so they cannot collide, and points `unit:` links and each unit's heading at its permanent link. The site publishes it at `/downloads/<edition>.md`; `pnpm edition <id> <file>` writes it locally. The output is Pandoc-ready Markdown, the input for the PDF and EPUB editions to come.
+- `unitMarkdown` writes one unit as a self-contained file: metadata, review status and citation first, then the text. The site publishes it at `/units/<slug>/index.md`.
+- Both locate headings, footnotes and links with the Markdown parser and edit the source at those positions, so code, quotations and all other text stay exactly as written.
+
+## Shared definitions
+
+`packages/curriculum` also holds the definitions every output uses, so each exists once: the unit id pattern (`ids.ts`), URL paths (`routes.ts`), reader-facing labels, review notes and the citation format (`labels.ts`), the publication's name, address and licence (`publication.ts`), and repository facts such as the root, the checked-out revision and each file's last change (`repo.ts`). `check.ts` is the one load-then-validate pipeline used by `pnpm validate` and every build step.
 
 ## Checks
 
@@ -73,8 +79,9 @@ At this step the build also records provenance: the release version from `packag
 |---|---|
 | `pnpm validate` | The curriculum is structurally sound (steps 1 and 2). |
 | `pnpm typecheck` | The TypeScript in the packages, tooling and site scripts type-checks. |
-| `pnpm test` | 20 tests: every validation rule against fixtures, rendering, the graph, and that the complete edition compiles with every footnote resolving. |
+| `pnpm test` | 28 tests: every validation rule against fixtures, rendering, the graph, and that the complete edition compiles with every footnote resolving. |
 | `pnpm build` | Everything above the site tests, end to end. |
-| `pnpm test:site` | 13 tests on `dist/`: no Worker script, no third-party origins, no inline script or style, every internal link and anchor resolves, no words glued to links, every security policy keeps the base directives, each unit's review status is visible outside collapsed sections and its About section cites its permanent link, canonical URLs, sitemap, version, search index, Cloudflare limits. |
+| `pnpm test:a11y` | Accessibility in a real browser: axe-core WCAG A and AA rules in light and dark schemes, at phone and desktop sizes, and reflow at 320 px. See [accessibility.md](accessibility.md). |
+| `pnpm test:site` | 18 tests on `dist/` and the redirect rules: no Worker script, no third-party origins, no inline script or style, every internal link and anchor resolves, no words glued to links, every security policy keeps the base directives, each unit's review status is visible outside collapsed sections and its About section cites its permanent link, canonical URLs, sitemap, version, search index, Cloudflare limits. |
 
 These checks establish structure, safety and consistency. None of them can establish that a citation is accurate or a teaching faithfully stated; that is review.

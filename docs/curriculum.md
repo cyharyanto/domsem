@@ -10,7 +10,7 @@ curriculum/
   foundations/          units for before parenthood
   stages/<stage>/       units filed under their first stage
   resources/            supporting units (e.g. child-facing material)
-  pages/                site pages that are not units (About, ...)
+  pages/                site pages that are not units: About, Privacy, Terms, Accessibility, Appendices
   sources/              source records (none yet)
   editions/             reading orders for generated books
 ```
@@ -36,7 +36,7 @@ Every unit is Markdown with YAML frontmatter, validated by `packages/curriculum/
 | `related` | Unit ids worth reading alongside. Shown in both directions. |
 | `capabilities` | What the parent will be able to do after the unit. |
 | `sources` | Ids of records in `curriculum/sources/`. |
-| `review` | `status` (`unreviewed-draft`, `in-review`, `editorially-reviewed`), optional `notes` and a `history` of review events. Editorial review is not ecclesiastical approval. |
+| `review` | `status` (`unreviewed-draft`, `in-review`, `editorially-reviewed`), optional `notes` and a `history` of review events. See [Review](#review). |
 | `license` | `CC-BY-NC-4.0`. |
 | `legacy` | The v0.1 label and old URL paths, which are redirected to the unit. |
 
@@ -55,6 +55,16 @@ A `unit-v1` unit is written for parents and must have a summary, at least one do
 Use the scholastic method (question, objections, *sed contra*, response, replies), critical-thinking exercises and metacognitive prompts where they serve the parent's learning. Do not impose a template where it adds nothing.
 
 All 21 current units are `legacy-v0.1` and `unreviewed-draft`. Reworking them into `unit-v1` units includes source and doctrinal scrutiny, not only restructuring.
+
+## Review
+
+*Review*, in this project, means the independent scrutiny of a unit's sources and doctrine, recorded in its `review` metadata and shown to readers:
+
+- `unreviewed-draft`: no independent review yet. The authors may have scrutinised the text as they wrote it, as the v0.1 methodology describes; that is authorship, recorded in the history, and leaves the status as it is.
+- `in-review`: under independent source and doctrinal scrutiny.
+- `editorially-reviewed`: reviewed by the editors, with the review recorded in `history`.
+
+Editorial review is not ecclesiastical approval. Only people change a review status, and moving, reformatting or migrating a unit leaves it as it was.
 
 ## Source records
 

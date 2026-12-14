@@ -24,7 +24,7 @@ Runs on every pull request and every push to `main`.
 
 | Job | Steps |
 |---|---|
-| `check` | install with the locked dependencies; validate; type-check; test; build (with full git history, for last-changed dates); test the built site; `wrangler deploy --dry-run` |
+| `check` | install with the locked dependencies; validate; type-check; test; build (with full git history, for last-changed dates); test the built site; check accessibility in headless Chrome; `wrangler deploy --dry-run` |
 | `licensing` | `reuse lint`: every file has a licence and copyright declaration |
 
 CI is not a required status check, because pull requests opened by release-please with the default token do not start workflows, so a required check would block every release pull request. Making it required needs release-please to run with a GitHub App or fine-grained token.
@@ -71,14 +71,19 @@ Secrets (repository): `CLOUDFLARE_API_TOKEN`, from the "Edit Cloudflare Workers"
 
 ```sh
 pnpm install
-pnpm dev                                  # live development server
-pnpm build && pnpm test:site              # what CI and deploy run
-pnpm --filter @domsem/web preview         # serve dist/ through Wrangler with real headers and redirects
-pnpm --filter @domsem/web check:deploy    # wrangler deploy --dry-run
-pnpm screenshots [--first-screen] [path ...]   # render pages at mobile, tablet and desktop sizes
+pnpm dev                                         # live development server (Astro), http://localhost:4321
+pnpm build && pnpm test:site && pnpm test:a11y   # what CI and deploy run
+pnpm --filter @domsem/web preview [--port N]     # serve dist/ through Wrangler with real headers and redirects (default port 8787)
+pnpm --filter @domsem/web check:deploy           # wrangler deploy --dry-run
+pnpm screenshots [--base URL] [--out DIR] [--first-screen] [path ...]
+pnpm new-id [count]                              # new unit ids
+pnpm edition <edition-id> <output.md>            # compile an edition to one file
+node apps/web/scripts/legacy-pages.ts <dir>      # build the old site's forwarding pages
 ```
 
-`pnpm screenshots` drives a Chromium-based browser (`chromium` or `google-chrome` on `PATH`, or `CHROME` set to its path) against a running site, by default `http://127.0.0.1:8787` (`pnpm --filter @domsem/web preview`). It renders each path at 390×844 (phone, touch), 820×1180 (tablet, touch) and 1280×900 (desktop) and writes full-page screenshots to `screenshots/` (not committed); `--first-screen` captures only what a reader sees on opening the page. Without paths it renders the home page, a stage, a unit and search.
+- `pnpm dev` may detach and print the process id it runs as; stop it with that id.
+- `pnpm screenshots` drives a Chromium-based browser (one of `chromium`, `chromium-browser`, `google-chrome` on `PATH`, or `CHROME` set to its path) against a running site, by default `http://127.0.0.1:8787`. It renders each path at 390×844 (phone, touch), 820×1180 (tablet, touch) and 1280×900 (desktop), and writes screenshots to `screenshots/` (git-ignored); `--first-screen` captures only what a reader sees on opening the page. Without paths it renders the home page, a stage, a unit and search.
+- `pnpm test:a11y` serves `dist/` itself and needs the same browser; see [accessibility.md](accessibility.md).
 
 `origin` may be an SSH remote; pushing over HTTPS with the GitHub CLI's credentials works without SSH keys:
 
@@ -90,5 +95,6 @@ git -c credential.helper= -c credential.helper='!gh auth git-credential' push ht
 
 The v0.1 Jekyll site at `cyharyanto.github.io/domsem` is served by GitHub Pages from the frozen `legacy-site` branch, so changes to `main` do not affect it. Once formedparents.org serves a release:
 
-1. Settings > Pages > Source: **GitHub Actions**.
-2. Run *Legacy URL redirects* (`.github/workflows/legacy-pages.yml`). It publishes a page per old URL that forwards to its new address on formedparents.org and names that address as canonical, so search engines transfer the old URLs.
+1. Update `legacy-site` so each old page carries a notice linking to its new address (prepared as a commit on top of `legacy-site`). The old site keeps working, with directions.
+2. When ready to retire it, set Settings > Pages > Source: **GitHub Actions**.
+3. Run *Legacy URL redirects* (`.github/workflows/legacy-pages.yml`). It publishes a page per old URL that forwards to its new address on formedparents.org and names that address as canonical, so search engines transfer the old URLs.

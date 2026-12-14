@@ -32,7 +32,7 @@ flowchart LR
   end
 
   R(["Parent's browser"])
-  A(["Future agent<br/>(browser, BYOK)"])
+  A(["Future agent<br/>(in the browser, bring your own key)"])
   N["domsem-network<br/>(separate repository)"]
 
   C --> P

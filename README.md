@@ -4,6 +4,8 @@
 
 A lifelong Catholic formation resource, beginning before parenthood. Published at **[formedparents.org](https://formedparents.org)**.
 
+Formed Parents is the public name of the project first published as *Domestic Seminary*; `domsem` is its repository, package and deployment name.
+
 > "Parents have the first responsibility for the education of their children in the faith, prayer, and all the virtues."
 > — *Catechism of the Catholic Church* §2252
 
@@ -42,10 +44,10 @@ Age bands are navigation defaults, not developmental thresholds.
 | Path | Contents |
 |---|---|
 | `curriculum/` | The canonical curriculum: units, spine, pages, editions. See [docs/curriculum.md](docs/curriculum.md). |
-| `packages/curriculum/` | Schema, validation, rendering and graph queries, shared by everything that reads the curriculum. |
-| `tooling/books/` | Compiles editions in reading order. |
+| `packages/curriculum/` | Schema, validation, rendering, graph queries, and the definitions every output shares (ids, routes, labels, citation, publication identity). |
+| `tooling/books/` | Compiles editions in reading order, and each unit as a self-contained Markdown file. |
 | `apps/web/` | The website (Astro, static) and its Cloudflare configuration. |
-| `docs/` | [Overview](docs/README.md), [architecture](docs/architecture.md), [content contract](docs/curriculum.md), [pipeline](docs/pipeline.md), [website](docs/website.md) and [operations](docs/operations.md). |
+| `docs/` | [Overview](docs/README.md), [architecture](docs/architecture.md), [content contract](docs/curriculum.md), [pipeline](docs/pipeline.md), [website](docs/website.md), [operations](docs/operations.md) and [accessibility](docs/accessibility.md). |
 | `AGENTS.md` | Rules for AI agents working here (`CLAUDE.md` links to it). |
 
 ## Working on the repository
@@ -59,13 +61,15 @@ pnpm typecheck
 pnpm test            # curriculum and tooling tests
 pnpm build           # validate, build the site into apps/web/dist, index search
 pnpm test:site       # properties of the built site (run after build)
+pnpm test:a11y       # accessibility of the built site in a headless browser (run after build)
 pnpm dev             # local development server
+pnpm new-id          # a new unit id
 pnpm --filter @domsem/web preview          # serve dist/ through Wrangler, as Cloudflare would
 pnpm edition complete-en out.md           # compile an edition to one Markdown file
 pnpm screenshots --first-screen           # render key pages at phone, tablet and desktop sizes
 ```
 
-Run `pnpm validate`, `pnpm typecheck`, `pnpm test`, `pnpm build` and `pnpm test:site` before proposing a change. CI runs the same checks and `reuse lint`.
+Run `pnpm validate`, `pnpm typecheck`, `pnpm test`, `pnpm build`, `pnpm test:site` and `pnpm test:a11y` before proposing a change. CI runs the same checks and `reuse lint`. [docs/operations.md](docs/operations.md#local-work) lists every command and its options.
 
 ## Releases and versioning
 
@@ -109,7 +113,7 @@ The site is static assets on Cloudflare Workers, with no Worker script, so servi
 
 ## A note on generation
 
-The v0.1 curriculum was developed by its authors in a dialectical partnership with a large language model. The authors set the structure, pedagogy and themes; the model was instructed to generate only what could be grounded in primary sources (the Catechism, Sacred Scripture and Church documents); and the authors reviewed the result. That draft has not yet had the source and doctrinal review that the parent-first rework includes. The model is a tool, subordinate to the Magisterium and to human judgement; errors that remain are the authors' responsibility.
+The v0.1 curriculum was developed by its authors in a dialectical partnership with a large language model. The authors set the structure, pedagogy and themes; the model was instructed to generate only what could be grounded in primary sources (the Catechism, Sacred Scripture and Church documents); and the authors scrutinised the result. The independent review of sources and doctrine is part of the parent-first rework, and each unit shows its status. The model is a tool, subordinate to the Magisterium and to human judgement; errors that remain are the authors' responsibility.
 
 ## Licence
 
