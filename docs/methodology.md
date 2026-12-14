@@ -91,6 +91,7 @@ Some disciplines that keep such an argument honest:
 - When the author has supplied nothing, the agent asks first: who, what, when, where, why and how at minimum; then the place of the story in the argument's flow; then the intended framing and its effect on the reader.
 - Each story is set apart from the argument, such as in a story box, so a reader sees at once where illustration ends and the argument resumes. The box is also a reading aid: a reader can skim the argument or linger in the story.
 - An article with illustrative stories carries one standard line saying so.
+- Marks of pending approval, such as a "suggested" tag on a story or a suggestion block, belong to drafts before `main`. Content on `main` carries the author's approved text alone: each mark is resolved by approving, rewriting or cutting what it marks.
 
 ## Sources and citations
 

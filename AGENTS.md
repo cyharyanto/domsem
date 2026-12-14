@@ -45,6 +45,7 @@ Read [docs/methodology.md](docs/methodology.md) before drafting or revising curr
 - Establish each claim within its own order of authority.
 - Let an analogy reveal structure, and let evidence and argument in the target domain decide the conclusion.
 - Treat a story as illustration and never as evidence, and set it apart from the argument.
+- Before a pull request with new or changed content is merged, resolve every mark of pending approval with the author, so that `main` carries approved text alone.
 - Before a pull request with new or changed content is merged, verify every cited source or cut it, and bring every unsourced claim that carries the argument to the author to keep or cut.
 - Before a pull request with new or changed content is merged, run an audience simulation review as the methodology describes, record its findings in the pull request, and leave the decisions to the author.
 
