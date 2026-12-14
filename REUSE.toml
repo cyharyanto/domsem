@@ -1,0 +1,17 @@
+# Licensing by path. https://reuse.software/spec-3.3/
+# When several annotations match a file, the last one applies.
+version = 1
+
+# Software: website, tooling, schemas, tests, configuration and documentation.
+[[annotations]]
+path = "**"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2025-2026 Christoforus Yoga Haryanto and Domestic Seminary contributors"
+SPDX-License-Identifier = "AGPL-3.0-or-later"
+
+# Educational content: the curriculum, its pages, spine and editions.
+[[annotations]]
+path = "curriculum/**"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2025-2026 Christoforus Yoga Haryanto and Domestic Seminary contributors"
+SPDX-License-Identifier = "CC-BY-NC-4.0"

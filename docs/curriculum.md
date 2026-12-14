@@ -1,0 +1,75 @@
+# The curriculum: content contract
+
+The curriculum in `curriculum/` is the single canonical source. The website, the generated editions and the future agent all read it through `packages/curriculum`, which validates it. Nothing downstream is edited by hand.
+
+## Layout
+
+```text
+curriculum/
+  spine.yaml            stages and domains (the taxonomy units refer to)
+  foundations/          units for before parenthood
+  stages/<stage>/       units filed under their first stage
+  resources/            supporting units (e.g. child-facing material)
+  pages/                site pages that are not units (About, ...)
+  sources/              source records (none yet)
+  editions/             reading orders for generated books
+```
+
+File location is for people. Identity, stage and topic come from metadata, so a file can move without changing anything a reader or link depends on.
+
+## Unit metadata
+
+Every unit is Markdown with YAML frontmatter, validated by `packages/curriculum/src/schema.ts`.
+
+| Field | Meaning |
+|---|---|
+| `id` | Permanent identifier, `ds-NNNN`. Never changed, never reused. Translations share it. |
+| `slug` | URL segment (`/units/<slug>/`). May change; the permalink `/u/<id>/` always resolves. |
+| `title`, `summary` | Title and a one-sentence summary. |
+| `locale` | BCP 47 language tag, e.g. `en`, `id`. |
+| `audience` | Who the text addresses: `parent`, `child`, `adolescent`, `young-adult`, `grandparent`. |
+| `contract` | `legacy-v0.1` for material carried over from the v0.1 child-facing curriculum; `unit-v1` for units that meet the parent-first contract below. |
+| `stages` | Stage ids from `spine.yaml` where the unit applies. |
+| `domains` | Domain ids from `spine.yaml`. |
+| `prerequisites` | Unit ids a parent should have worked through first. Must not form a cycle. |
+| `related` | Unit ids worth reading alongside. Shown in both directions. |
+| `capabilities` | What the parent will be able to do after the unit. |
+| `sources` | Ids of records in `curriculum/sources/`. |
+| `review` | `status` (`unreviewed-draft`, `in-review`, `editorially-reviewed`), optional `notes` and a `history` of review events. Editorial review is not ecclesiastical approval. |
+| `license` | `CC-BY-NC-4.0`. |
+| `legacy` | The v0.1 label and old URL paths, which are redirected to the unit. |
+
+### The parent-first unit contract (`unit-v1`)
+
+A `unit-v1` unit is written for parents and must have a summary, at least one domain, at least one capability and at least one source record. Its body establishes, where they apply:
+
+1. The child's emerging developmental needs.
+2. The parent's corresponding responsibilities and how to prepare ahead.
+3. The knowledge, judgement, dispositions and practices the parent needs.
+4. Theological, philosophical and empirical foundations, each identified as such.
+5. Pedagogical application and contextual variations.
+6. Optional child-facing resources.
+7. Reflection, recovering missing prerequisites, and further formation.
+
+Use the scholastic method (question, objections, *sed contra*, response, replies), critical-thinking exercises and metacognitive prompts where they serve the parent's learning. Do not impose a template where it adds nothing.
+
+All 21 current units are `legacy-v0.1` and `unreviewed-draft`. Reworking them into `unit-v1` units includes source and doctrinal scrutiny, not only restructuring.
+
+## Source records
+
+`curriculum/sources/*.yaml` holds one record per source, with an `authority` that keeps the orders of authority apart: `scripture`, `magisterium`, `church-father-or-doctor`, `theology`, `philosophy`, `empirical-research`, `professional-guidance`, `other`. Units cite records by id. Claim-level provenance (which sentence rests on which passage, quoted or paraphrased, with what qualification) is the next step and will extend this schema.
+
+## Markdown
+
+- CommonMark with GitHub extensions (tables, footnotes). No raw HTML.
+- No level-1 heading: the title comes from metadata. Start sections at `##`.
+- Cite with footnotes: `text[^1]` and `[^1]: Source, locator.` Every footnote must be cited and every citation defined.
+- Link to another unit by id, not by URL: `[Who Made Me?](unit:ds-0006)`. Optionally add a heading anchor: `unit:ds-0006#section`.
+
+## Editions
+
+`curriculum/editions/<id>.yaml` sets the reading order of a generated book. The website does not follow it. `tooling/books` compiles an edition into a single Markdown file (published at `/downloads/<id>.md`), which is also the input for the PDF and EPUB editions to come.
+
+## Checks
+
+`pnpm validate` reports every problem in one run. It fails on malformed metadata, duplicate ids or slugs, unknown stages, domains, sources or units, prerequisite cycles, footnotes that do not resolve, raw HTML, template syntax, broken unit links, old URLs claimed twice, and editions that name missing units. These checks establish structure only. They cannot establish that a citation is accurate or a teaching faithfully stated: that is review.
