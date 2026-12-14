@@ -135,7 +135,18 @@ And Francis ends where every family stands: none drops from heaven perfectly for
 :::suggestion
 ## Clara's decision: questions to sit with
 
-Imagine you are Clara, with a week to answer.
+Imagine you are Clara, with a week to answer. Each path open to her may set more in motion than the choice itself, for her, for Helena, for Tomás, for the marriage ahead and for the children it may bring.
+
+**If she stays and keeps carrying everything herself,** Helena may feel secure, and the bond between them may deepen. Yet the arrangement may harden further: Helena may lose what little practice she still has, Tomás may come to treat Clara's presence as the family's solution, and Clara's own vocation may wait without a date. Her marriage, if it goes ahead, may begin with one spouse already committed elsewhere, and resentment, hers or her husband's, may grow where no one chose it.
+
+**If she stays and changes the arrangement,** asking Tomás for a real share, bringing in an interpreter or a parish visitor, and sitting beside Helena while she makes one call herself, the immediate weight may stay much the same, but its direction may change. Helena may regain some capability and some dignity with it, Tomás may move from sending money to taking part, and staying may become something Clara chooses freely, which can make it easier to sustain and easier to end well later.
+
+**If she goes after arranging shared care,** her marriage may begin as its own hearth, and Helena may meet her new limits with more people around her than before. The transition may be hard: Helena may feel abandoned at first, the extended family may judge Clara, and the arrangement may fail in its first months and need revising. It can also show Tomás, Helena and the community what each of them is able to carry, which a lifetime of Clara carrying everything may have hidden.
+
+**If she goes without arranging care,** she may gain her freedom quickly, and the cost may move to Helena, to a brother overseas, or to no one at all, leaving a need unmet. Guilt may follow Clara into her marriage, and the family's trust may take years to repair.
+
+**If she delays the decision,** asking her employer or her fiancé for time, she may gain room to set up shared care before choosing. The delay may also become the decision, with the job and the plans quietly closing while nothing else changes.
+
 
 1. Two pieces of common sense pull at you. One says: "Family comes first; a good daughter stays." The other says: "It's your life; your mother will manage." Which have you already half-believed, and where did you learn it?
 2. Read what the Church teaches grown children owe their parents in old age, "as far as they are able" (@ccc 2218), and what it teaches about a grown child's own vocation (@ccc 2230; @ccc 2232). Read Francis on leaving father and mother (@al 190), and on the difficult decisions that caring for ageing parents brings (@al 235). Where do they agree with your common sense, and where do they cut across it?
