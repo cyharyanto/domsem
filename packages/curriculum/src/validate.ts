@@ -30,16 +30,29 @@ export function validateCurriculum(c: Curriculum): Problem[] {
 
   // A unit id may appear once per locale (translations share the id).
   const byIdLocale = new Map<string, string>();
-  const bySlugLocale = new Map<string, string>();
   const unitIds = new Set<string>();
   for (const u of c.units) {
     const key = `${u.meta.id}@${u.meta.locale}`;
     if (byIdLocale.has(key)) err(u.file, `id ${u.meta.id} (${u.meta.locale}) already used by ${byIdLocale.get(key)}`);
     byIdLocale.set(key, u.file);
-    const slugKey = `${u.meta.slug}@${u.meta.locale}`;
-    if (bySlugLocale.has(slugKey)) err(u.file, `slug ${u.meta.slug} (${u.meta.locale}) already used by ${bySlugLocale.get(slugKey)}`);
-    bySlugLocale.set(slugKey, u.file);
     unitIds.add(u.meta.id);
+  }
+
+  // A slug, once published, keeps resolving: current and previous slugs share
+  // one namespace per locale.
+  const slugOwner = new Map<string, string>();
+  for (const u of c.units) {
+    const own = [u.meta.slug, ...u.meta.previous_slugs];
+    for (const [i, slug] of own.entries()) {
+      if (own.indexOf(slug) !== i) {
+        err(u.file, `previous slug ${slug} is listed twice or equals the current slug`);
+        continue;
+      }
+      const key = `${slug}@${u.meta.locale}`;
+      const owner = slugOwner.get(key);
+      if (owner) err(u.file, `slug ${slug} (${u.meta.locale}) is also used by ${owner}`);
+      else slugOwner.set(key, u.file);
+    }
   }
 
   for (const u of c.units) {

@@ -23,8 +23,9 @@ Every unit is Markdown with YAML frontmatter, validated by `packages/curriculum/
 
 | Field | Meaning |
 |---|---|
-| `id` | Permanent identifier, `ds-NNNN`. Never changed, never reused. Translations share it. |
-| `slug` | URL segment (`/units/<slug>/`). May change; the permalink `/u/<id>/` always resolves. |
+| `id` | Permanent internal identifier, `ds-NNNN`, for cross-references (`unit:` links, prerequisites, editions) and for matching translations. Never changed, never reused. Not shown in URLs. |
+| `slug` | The unit's URL and permanent link: `/units/<slug>/`. Never change it once published. |
+| `previous_slugs` | Slugs the unit was published under before. To rename a unit, move its slug here and set a new one; the old URL redirects. Current and previous slugs are unique within a locale. |
 | `title`, `summary` | Title and a one-sentence summary. |
 | `locale` | BCP 47 language tag, e.g. `en`, `id`. |
 | `audience` | Who the text addresses: `parent`, `child`, `adolescent`, `young-adult`, `grandparent`. |

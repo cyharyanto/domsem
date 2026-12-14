@@ -44,7 +44,10 @@ export const ReviewEvent = z
 export const UnitMeta = z
   .object({
     id: UnitId,
+    /** URL segment and permanent link (/units/<slug>/). Never changed once published. */
     slug: kebab,
+    /** Slugs this unit was published under before; each is redirected to the current one. */
+    previous_slugs: z.array(kebab).default([]),
     title: z.string().min(1),
     summary: z.string().min(1).optional(),
     locale: Locale,

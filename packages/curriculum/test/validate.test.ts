@@ -82,13 +82,26 @@ describe("validation", () => {
       "curriculum/foundations/two.md": unit({}),
     });
     expect(messages(dup)).toMatch(/id ds-0001 \(en\) already used/);
-    expect(messages(dup)).toMatch(/slug one \(en\) already used/);
+    expect(messages(dup)).toMatch(/slug one \(en\) is also used by/);
 
     const translated = problemsFor({
       "curriculum/foundations/one.md": unit({}),
       "curriculum/foundations/one.id.md": unit({ locale: "id" }),
     });
     expect(translated).toEqual([]);
+  });
+
+  it("keeps current and previous slugs unique, so old URLs stay unambiguous", () => {
+    const ps = problemsFor({
+      "curriculum/foundations/a.md": unit({ id: "ds-0001", slug: "a", previous_slugs: "[old-a, a]" }),
+      "curriculum/foundations/b.md": unit({ id: "ds-0002", slug: "b", previous_slugs: "[old-a]" }),
+    });
+    const m = messages(ps);
+    expect(m).toMatch(/previous slug a is listed twice or equals the current slug/);
+    expect(m).toMatch(/slug old-a \(en\) is also used by/);
+
+    const ok = problemsFor({ "curriculum/foundations/a.md": unit({ slug: "a", previous_slugs: "[old-a]" }) });
+    expect(ok).toEqual([]);
   });
 
   it("rejects unknown stages, domains, sources and units", () => {

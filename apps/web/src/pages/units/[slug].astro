@@ -9,6 +9,7 @@ import {
   links,
   stagePath,
   domainPath,
+  unitPath,
   REVIEW_LABEL,
   AUDIENCE_LABEL,
   SITE,
@@ -74,7 +75,7 @@ const description = m.summary ?? text.replace(/\s+/g, " ").slice(0, 155).trim() 
       <dt>Written for</dt>
       <dd>{m.audience.map((a) => AUDIENCE_LABEL[a]).join(", ")}</dd>
       <dt>Permanent link</dt>
-      <dd><a href={`/u/${m.id}/`}><code>{SITE.origin.replace("https://", "")}/u/{m.id}</code></a></dd>
+      <dd><a href={unitPath(m.slug)}><code>{SITE.origin.replace("https://", "")}{unitPath(m.slug)}</code></a></dd>
       <dt>Last changed</dt>
       <dd>{changed ?? "unknown"} · <a href={links.history(unit.file)}>history</a> · <a href={links.source(unit.file)}>source</a></dd>
     </dl>
