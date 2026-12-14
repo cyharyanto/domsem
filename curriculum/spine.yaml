@@ -1,0 +1,75 @@
+# The curriculum spine: the stages parents move through and the domains
+# formation draws on. Units refer to these by id. Ids are permanent; labels,
+# descriptions and order may change.
+#
+# Age bands are navigation defaults, not developmental thresholds.
+
+stages:
+  - id: foundations
+    label: Before you have a child
+    ages: Before parenthood
+    focus: Vocation, anthropology, love, marriage, self-formation, moral agency, intellectual responsibility, pedagogy and stewardship.
+    outline:
+      - Discernment of marriage and parenthood.
+      - The child as a person rather than an extension of the parent.
+      - Love, responsibility and formation of the formator.
+      - Moral agency, self-mastery and intellectual responsibility.
+      - Human development and mechanisms of learning.
+      - Marriage and the domestic Church as formative environments.
+      - Responsible parenthood and practical stewardship.
+      - Lifelong learning and intergenerational responsibility.
+  - id: expecting
+    label: Expecting a child
+    ages: Pregnancy and adoption
+    focus: Preparing relationships, household, care capabilities and formative environment.
+  - id: infancy
+    label: Infancy
+    ages: 0–12 months
+    focus: Reliable care, attachment, trust and foundations of religious experience.
+  - id: toddlerhood
+    label: Toddlerhood
+    ages: 1–2 years
+    focus: Imitation, language, boundaries, habits and prayer.
+  - id: early-childhood
+    label: Early childhood
+    ages: 3–5 years
+    focus: Imagination, stories, emerging conscience and school transition.
+  - id: early-primary
+    label: Early primary
+    ages: 6–8 years
+    focus: Foundational doctrine, moral responsibility and sacramental preparation.
+  - id: later-primary
+    label: Later primary
+    ages: 9–11 years
+    focus: Reasoning, discipline, independence and intellectual curiosity.
+  - id: early-adolescence
+    label: Early adolescence
+    ages: 12–14 years
+    focus: Identity, sexuality, conscience, relationships and digital culture.
+  - id: later-adolescence
+    label: Later adolescence
+    ages: 15–18 years
+    focus: Epistemology, faith and reason, justice, vocation and responsible freedom.
+  - id: adult-children
+    label: Adult children
+    ages: 18 and over
+    focus: Accompaniment, independent judgement and vocational discernment.
+  - id: grandparenthood
+    label: Grandparenthood
+    ages: Grandparents
+    focus: Intergenerational transmission without displacing parental responsibility.
+
+domains:
+  - { id: theology, label: Theology }
+  - { id: anthropology, label: Anthropology }
+  - { id: moral-judgement, label: Moral judgement }
+  - { id: virtue, label: Virtue }
+  - { id: human-development, label: Human development }
+  - { id: pedagogy, label: Pedagogy }
+  - { id: epistemology, label: Epistemology }
+  - { id: sexuality, label: Sexuality }
+  - { id: relationships, label: Relationships }
+  - { id: technology, label: Technology }
+  - { id: stewardship, label: Stewardship }
+  - { id: social-responsibility, label: Social responsibility }
+  - { id: vocation, label: Vocation }
