@@ -13,22 +13,13 @@ The direction is set in [issue #1](https://github.com/cyharyanto/domsem/issues/1
 | **Honest provenance.** Readers can tell teaching from interpretation, and reviewed from unreviewed. | `authority` on source records; review status on every unit, shown on every page; "editorial review is not ecclesiastical approval" stated wherever review appears. | Schema requires review status; `unit-v1` requires sources. Doctrinal accuracy is checked by people, not code. |
 | **Parent-first curriculum.** Parents are the learners. | Stage and domain spine; `unit-v1` contract requires a parent audience, capabilities and sources; navigation by stage with "earlier" and "prepare ahead". | Schema refinement on `unit-v1`. |
 | **Public and independent.** The curriculum works without accounts, AI or a server. | Pre-rendered static site; build-time search index (Pagefind); downloadable editions. | Site tests: no third-party origins, no inline script. |
-| **Safe to serve.** Pages cannot be made to run foreign code. | No raw HTML in content; strict Content-Security-Policy (`default-src 'none'`), relaxed only for search: WebAssembly for Pagefind and `data:` images for its icons. | Validator rejects raw HTML; site tests reject inline script and style and external origins. |
+| **Safe to serve.** Pages cannot be made to run foreign code. | No raw HTML in content; strict Content-Security-Policy (`default-src 'none'`) generated from one base policy, relaxed only for search: WebAssembly for Pagefind and `data:` images for its icons. | Validator rejects raw HTML; site tests reject inline script and style and external origins, and check every path's policy keeps the base directives. |
 | **Identifiable deployments.** Anyone can tell which release and source revision are live. | Production is deployed only from semver release tags cut by release-please; release version and commit in every page footer and in `/version.json`; the Cloudflare version is tagged with the release. | Deploy workflow rejects anything but a `vX.Y.Z` tag; site test checks `/version.json` against `package.json`. |
 | **Correct licensing.** | `REUSE.toml`: software AGPL-3.0-or-later, curriculum CC BY-NC 4.0; licence texts in `LICENSES/`. | `reuse lint` in CI. |
 
-## Repository
+## How it works
 
-```text
-curriculum/            canonical content (CC BY-NC 4.0); see docs/curriculum.md
-packages/curriculum/   schema, loading, validation, rendering, graph queries
-tooling/books/         edition compiler (PDF and EPUB to follow)
-apps/web/              Astro static site, Wrangler config, redirect generation
-docs/                  this document and the content contract
-LICENSES/              licence texts
-```
-
-`packages/agent/` and `skills/` will be added with the agent; they are not created empty.
+The machinery is described in [pipeline.md](pipeline.md) (from curriculum to outputs), [website.md](website.md) (what the site serves) and [operations.md](operations.md) (from a change to production). [docs/README.md](README.md) has the overview diagram and the repository layout.
 
 ## Hosting and cost
 
@@ -42,14 +33,36 @@ So the cost of serving the public curriculum does not grow with traffic, includi
 
 Static asset limits that apply: 25 MiB per file; 20,000 files per version (Free) or 100,000 (Paid); 2,000 static redirects; 100 header rules.
 
-## Planned dynamic surfaces
+## This repository and what lies outside it
 
-Two future surfaces are not part of the issue yet and are recorded here so the static site does not have to be restructured for them:
+This repository is the **free, public-facing** part of Formed Parents: the canonical curriculum, the website that publishes it anonymously, the generated editions, and, per issue #1, the agent's recipe and browser runtime. It holds no accounts, no user data and no server code.
 
-- **Parents network:** free sign-up, accounts.
-- **Agent:** paid subscription. Browser-direct BYOK inference (issue #1, section 8) needs no server; a hosted mode would be the subscription.
+Two further surfaces are planned. They are recorded here so this repository does not have to be restructured for them:
 
-Both must be separate Workers on their own routes or subdomains (for example `app.` or `/api/*` on a different Worker), never a script in front of the static assets. That keeps the public curriculum unmetered and lets each dynamic surface carry its own controls: authentication before any metered work, rate limiting, a per-invocation CPU limit, and an account spending limit, which Cloudflare provides on the Workers Paid plan to block new invocations past a threshold. The curriculum must remain fully usable without either surface.
+- **Parents network (`domsem-network`): outside this repository.** A separate project with its own repository, deployment and data, offering free sign-up for parents to join the network. It does not need the agent.
+- **Agent subscription.** The agent is offered on a subscription basis. Browser-direct BYOK inference (issue #1, section 8) needs no server. Where a hosted, subscription-backed mode would live is not decided.
+
+```mermaid
+flowchart LR
+  subgraph this["This repository (free, public, anonymous)"]
+    CUR["Curriculum"]
+    WEB["Website<br/>formedparents.org<br/>static assets only"]
+    ED["Editions"]
+    AG["Agent recipe and<br/>browser runtime (planned)"]
+  end
+  subgraph net["domsem-network (separate repository)"]
+    NW["Parents network<br/>accounts, free sign-up"]
+  end
+  SUB["Agent subscription<br/>(hosting not decided)"]
+
+  CUR --> WEB
+  CUR --> ED
+  CUR -.-> AG
+  NW -. "links to public pages" .-> WEB
+  SUB -.-> AG
+```
+
+The boundary is enforced by structure: this repository contains nothing that can authenticate a user or store their data, so the public site cannot leak what it never holds. Dynamic services run as their own Workers on their own routes or subdomains, never as a script in front of these static assets. That keeps the public curriculum unmetered, and lets each dynamic service carry its own controls: authentication before any metered work, rate limiting, a per-invocation CPU limit, and an account spending limit (Workers Paid), which blocks new invocations past a threshold while static assets keep being served. The curriculum must remain fully usable without any of them.
 
 ## Locales and layers
 

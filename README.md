@@ -45,7 +45,7 @@ Age bands are navigation defaults, not developmental thresholds.
 | `packages/curriculum/` | Schema, validation, rendering and graph queries, shared by everything that reads the curriculum. |
 | `tooling/books/` | Compiles editions in reading order. |
 | `apps/web/` | The website (Astro, static) and its Cloudflare configuration. |
-| `docs/` | [Architecture](docs/architecture.md) and the [content contract](docs/curriculum.md). |
+| `docs/` | [Overview](docs/README.md), [architecture](docs/architecture.md), [content contract](docs/curriculum.md), [pipeline](docs/pipeline.md), [website](docs/website.md) and [operations](docs/operations.md). |
 | `AGENTS.md` | Rules for AI agents working here (`CLAUDE.md` links to it). |
 
 ## Working on the repository
