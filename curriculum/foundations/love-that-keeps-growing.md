@@ -2,18 +2,18 @@
 id: 96ba6fa1bf
 slug: love-that-keeps-growing
 title: "Love that keeps growing"
-summary: "Family arrangements form the people inside them. Help that stands in for a person's growth can, over years, narrow the freedom of the next generation. Reason, research, Scripture and the Church's teaching show how love keeps help formative."
+summary: "Accepting a person in order to help them grow. In Amoris Laetitia, acceptance, patience, accompaniment and mercy all serve the growth of persons and the maturing of love, and no family is ever finished being formed."
 locale: en
 audience: [parent]
 contract: unit-v1
 stages: [foundations]
 domains: [relationships, virtue, human-development, vocation]
 capabilities:
-  - "Recognise when help in your home is hardening into an arrangement that stands in for someone's growth."
-  - "Weigh a family member's part in a problem across several dimensions before judging."
-  - "Arrange care for an ageing parent in a way that honours both the duty of care and each child's vocation."
-  - "Raise children toward owning their responsibilities, with fitting demands, support and freedom."
-sources: [al, ccc, fc, aa, ltf, ryan-deci2000, shen2022, baltes1980, vanderploeg2023, bible-web]
+  - "Tell patience apart from letting things slide, and accompany someone's growth without taking over their duty for good."
+  - "Give each difficulty its own response: formation for someone not yet able, healing for someone wounded, conversion for someone at fault."
+  - "Name the new learning each stage of family life asks for."
+  - "Raise children toward a mature freedom that does the good without supervision."
+sources: [al, ccc, fc, aa, ltf, ddf-duka2023, aristotle-ne, pinquart2017, jensen-thomsen2024, bible-web]
 authors: [christoforus-yoga-haryanto]
 illustrations: synthetic
 review:
@@ -22,7 +22,7 @@ license: CC-BY-NC-4.0
 ---
 ## In short
 
-Every family runs on arrangements: who answers the phone, who handles the money, who speaks to the school. Those arrangements form the people inside them. Help that stands in for someone's growth solves today's problem and can, over years, leave a capability undeveloped, a burden on someone else, and a child's future narrowed. Love seeks the real good of the other person, and that good often includes their growing. Formation aims past carrying today's load: it aims at people who recognise new responsibilities and form themselves to meet them.
+No family arrives finished. Love in the home grows through patience, dialogue, crisis and the education of children, and acceptance is where that growth begins. Accepting a person in order to help them grow differs from leaving them where they are: love is formed, sustained, restored and handed on, in the real life of a family.
 
 ## A decision thirty years in the making
 
@@ -36,72 +36,110 @@ By the time Clara was ten, she was the one translating at the doctor's. At twelv
 Now there is a job, a wedding, and a city four hours' flight away. Can Clara go?
 :::
 
-## A familiar analogue: how capability is trained
+## Between idealism and permissiveness
 
-Capabilities grow the way strength grows. Anyone who has trained a body knows the pattern: a load that fits, repeated, with rest, technique and someone alongside to correct, produces adaptation; a load that is too heavy, too constant, or carried by someone else produces injury, exhaustion or nothing at all. The load rises in stages, and an unused capacity fades.
+There are three ways to look at a person's limits. Idealism demands perfection without understanding human limits. Permissiveness turns limits into a reason to stop pursuing the good. Realism accepts the human condition as it is, and keeps it from becoming the goal.
 
-In a family, the same pattern holds for capabilities and acquired virtues. Responsibilities are the load. Habits are the repetition. Support, correction and rest are the conditions. A capability someone else always exercises for us stays undeveloped in us.
+Realism also tells difficulties apart, because each asks for its own response. Someone not yet able needs formation. Someone wounded needs healing. Someone at fault needs conversion.
 
-**Demand forms only under good conditions.** A demand met with understanding, fitting support, realistic expectations and time to recover can build capability, judgement and virtue. The same demand met with coercion, confusion, exhaustion or abandonment produces resentment, deception, avoidance or harm. And love can deepen as capability falls. A spouse living with a long illness may grow more loving while losing much of what they can do. Love and functional capability grow by different laws.
+The pressures on families today run against this. Individualism, a culture of consumption, fear of commitment, rapid social change and economic strain all make stable relationships harder to build. Underneath them lies a moral question: freedom understood as the right to keep every personal preference, even after taking on a marriage and children. Then commitment seems valid only while it satisfies, duty feels like a threat to freedom, sacrifice feels like an injustice to oneself, and a spouse is judged by the benefits they bring.
 
-**A spouse is a partner, and a parent is a guardian.** A parent rightly sets a young child's load. Between spouses, each person's growth is their own free work. Yet freedom to refuse an obligation leaves the obligation standing. Spouses can name a real shared duty, ask for accountability when its neglect harms the family, set fair boundaries, and make growth easier for each other. Respect for freedom includes honesty about how it is being used.
+## Patience and letting things slide
 
-Love seeks the real good of another person, and because circumstances keep changing, loving well keeps asking us to develop capabilities and dispositions we have yet to acquire. These grow through fitting practice, support, reflection, correction and perseverance. Help that stands in for someone's growth can meet a real need, and under some conditions it also keeps a person from capabilities they could reasonably acquire; then the cost moves to others, compounds over time, or becomes an unmet need, sometimes across generations. Formation therefore aims at people who recognise new responsibilities, acquire what those responsibilities require, and carry them as free persons. A well-formed family keeps asking whether its arrangements help each member grow, fulfil their responsibilities, and widen the freedom of others.
+Patience and letting things slide can look alike. They differ in what they do:
+
+| Patience | Letting things slide |
+|---|---|
+| Gives time to learn | Releases someone from the duty to learn |
+| Understands limits | Turns limits into a permanent excuse |
+| Accompanies improvement | Takes over a duty for good |
+| Controls anger | Avoids correction that is needed |
+
+Patience is measured by the good it seeks, more than by how much suffering it can bear.
+
+Love acts. Loving a child means learning how to educate them. Loving a spouse means developing the capability to carry shared duties. Loving a family means correcting habits that harm its other members. Loving the next generation means preparing them for a life we only partly know. A good intention is the beginning of a moral act; it is no proof that a responsibility has been carried.
+
+Respect for a person's dignity also stays distinct from the rest of who they are:
+
+| | What it is | How it changes |
+|---|---|---|
+| Dignity | Belongs to every person | Stays |
+| Character | Formed by virtue and habit | Grows |
+| Competence | Developed by learning | Grows |
+| Practical trust | Rests on integrity, ability and conduct | Is built |
+
+So we honour a person's dignity when they are at fault, without pretending their fault is a good or that a capability they lack is already there, and we correct the fault without any right to belittle them.
+
+## What a family has to learn
+
+Feelings are formed; they are poor judges on their own. Feeling hurt does not by itself prove that someone has been wronged, and feeling comfortable does not prove that all is right. A person can feel uneasy while doing what is right, and pleased while benefiting from an injustice. Emotional education means understanding feelings, ordering them, and joining them to reason, will, virtue and responsibility.
+
+Dialogue is a learned skill. A dialogue that fails says: "I feel blamed, so stop talking about it." A dialogue that grows says: "I feel uncomfortable talking about this, but I want to understand whether what I did was wrong, and what I need to put right." What it trains is listening, understanding the context, controlling our reactions, giving our reasons, and looking for an understanding we share.
+
+Love that stops growing is in danger, because life keeps moving. As children grow, our ways of raising them have to develop. As the economy changes, our management of the household has to improve. As our faults come to light, our character has to be corrected. Keeping an old habit is not always fidelity; sometimes fidelity to the family asks us to change our habits.
+
+Spouses help each other mature, so the advice "don't try to change your spouse" cannot be absolute. Helping a spouse carry out a moral duty that belongs to their responsibilities is part of love. Imposing our own tastes, or treating a spouse as something to be engineered, is not. Formation respects the other person's freedom, identity and dignity.
+
+Every stage of life asks for new learning. Marriage asks for communication, a sharing of responsibilities and running a home. A first child asks for care, health, nutrition and managing time. School asks for teaching, discipline and habits of study. Adolescence asks for social, moral, sexual and technological literacy. A changing economy asks for financial planning and adjusting what we spend. Illness and old age ask for caregiving, patience and reorganising the family. A household agreement is a sharing of responsibility, and it never commits one person to making up for all the other's failures.
+
+Crises come, and they take one of two paths. Unaddressed, a problem appears, is avoided, returns, and its damage accumulates. Faced, a problem appears, its cause is understood, repair is attempted, and capability grows. Not every crisis yields to personal resolve. Some need professional help, healing from psychological wounds, economic support or pastoral accompaniment.
+
+## Raising children toward mature freedom
+
+Education can fail or succeed in a child's habits:
+
+| A child whose education fails… | A child whose education succeeds… |
+|---|---|
+| acts after being told | understands their duty |
+| avoids punishment | understands the effects of their actions |
+| follows instructions | can judge their own actions |
+| waits for help | develops their capability |
+| depends on supervision | has self-mastery |
+
+Supervision is a temporary instrument; mature freedom is the goal. Education aims past keeping a child obedient while watched, toward forming the capability to use freedom responsibly once no one is watching.
+
+Virtue is formed by practice. Knowing what is good, and why, leads to choosing it; choosing it repeatedly becomes practice; practice settles into habit; habit becomes virtue, an inner disposition to do good; and virtue grows into a mature freedom that does the good without outside supervision. Aristotle saw the same: moral virtue comes about through habit, and we become just by doing just acts (@aristotle-ne II.1). Moral education is unfinished while a child only knows the definitions of good and bad, and the same holds for adults: no one becomes responsible merely by knowing that responsibility is a virtue.
+
+Correction and consequences belong to love. When a child does wrong and the parents clean up all the consequences, the child never learns to repair the harm. When the parents help the child understand the consequences, the child learns to repair them. Education includes admitting a wrong, apologising and making good the harm done. Correction is proportionate and constructive, and never a way for parents to vent their frustration.
+
+Parents, too, are bound to keep improving. Teaching children to accept correction while refusing it ourselves, teaching discipline while excusing our own negligence, and asking children to learn while treating our own learning as finished at adulthood all undo the lesson. Example is no proof that parents never err; it is the capability to admit and repair their errors.
 
 ## What research shows
 
-Children who translate for their parents are well studied; researchers call it language brokering, and they have long debated whether it helps or harms the children who do it. A meta-analysis of sixty-five studies found that how often young people brokered had small associations with poorer family relationships and socioemotional outcomes and with more acculturation stress, and that how they felt about brokering predicted their well-being more strongly than how often they did it.[@shen2022]
-
-In a nursing home, Margret Baltes and her colleagues observed six staff members and the forty-eight residents they cared for during morning care. Residents themselves showed more independent than dependent behaviour. Staff almost always answered a resident's dependent behaviour with help, and most often answered independent behaviour with no response; the authors argued that such a pattern should affect whether dependent and independent behaviour persist.[@baltes1980]
-
-Late learning can still bear fruit. In a small exploratory study, sixteen Dutch older adults learning English improved in several areas of proficiency over three months of weekly online lessons and hour-long homework on five days.[@vanderploeg2023]
-
-Research of this kind shows what tends to happen and under which conditions. It leaves open what Helena owed, what Clara owes now, and what kind of life together is good.
+Research on parenting supports the importance of its quality and consistency. A meta-analysis of 1,435 studies found that parental warmth, behavioural control, autonomy granting and an authoritative style had very small to small associations with fewer externalising problems in children and adolescents, while harsh control, psychological control, and authoritarian, permissive and neglectful parenting were associated with more.[@pinquart2017] Another meta-analysis, of data from 26,451 participants, linked treating siblings differently, and less favourably, with more internalising and externalising problems.[@jensen-thomsen2024] These findings support the importance of the quality and consistency of parenting, without establishing that any one phrase or habit is sure to harm a child.
 
 ## Let's go deeper: what the Bible says
 
-Writing to a church about bearing with one another, Saint Paul sets two lines side by side:
+Saint Paul begins his description of love with patience and kindness:
 
-> Bear one another's burdens, and so fulfill the law of Christ. … For each man will bear his own burden. (@gal 6:2-5)
+> Love is patient and is kind. (@1cor 13:4)
 
-The commandment to honour father and mother (@exod 20:12) is binding enough that Jesus rebuked those who used a religious vow to excuse themselves from supporting their parents (@mark 7:9-13).
-
-And love, in Scripture, keeps growing toward understanding and action. Paul prays that love "may abound yet more and more in knowledge and all discernment" (@phil 1:9); John asks us to love "in deed and truth" (@1john 3:18); and the body of Christ grows as "every joint supplies" its part (@eph 4:16).
+Scripture puts listening first: "let every man be swift to hear, slow to speak, and slow to anger" (@jas 1:19), for whoever answers before hearing has folly and shame (@prov 18:13). It asks for doing as well as hearing, since hearing alone deceives us (@jas 1:22). It treats correction as part of love: discipline grieves for the present and afterward "yields the peaceful fruit of righteousness to those who have been trained by it" (@heb 12:11). It warns against a peace that covers wounds, healing them superficially and saying "Peace, peace!" when there is no peace (@jer 6:14). And Paul himself, far from finished, presses on toward the goal (@phil 3:12-14).
 
 ## How the Church has developed this
 
-The *Catechism of the Catholic Church* (CCC) teaches that the human virtues are acquired by education, deliberate acts and perseverance, and that grace purifies and elevates them (@ccc 1810). Charity is given differently. With faith and hope, it is a theological virtue, infused by God (@ccc 1813), and the Catechism calls it the form of all the virtues, the love that upholds and purifies our human ability to love and raises it toward the love of God (@ccc 1827). Charity also grows. In *Amoris Laetitia* (AL), his letter on love in the family, Pope Francis holds with Saint Thomas that charity has no limit to its increase, that it grows as we answer God's grace with constant acts of love, and that a love which fails to grow is at risk (@al 134). Acquired virtues are built by practice; charity is received, and deepens as it is lived in answer to grace.
+John Paul II, writing to families as pope, set love against a civilization of use, in which persons are used the way things are used (@ltf 13), and called the utilitarian outlook, with its freedom stripped of responsibility, the opposite of love; the person finds himself through a sincere gift of self (@ltf 14). Pope Francis's letter on love in the family, *Amoris Laetitia* (AL), takes up how such love is formed, sustained, restored and handed on.
 
-John Paul II, writing to families as pope, named what love stands against. He described a civilization of use, in which persons are used the way things are used (@ltf 13). The utilitarian outlook, with its freedom stripped of responsibility, he called the opposite of love, and he set against it the person who finds himself through a sincere gift of self, whose freedom is that very gift, with an interior discipline of its own (@ltf 14).
+I read *Amoris Laetitia* as teaching something other than accepting moral stagnation for the sake of family harmony. It acknowledges the complexity of human life, and directs acceptance, patience, accompaniment and mercy toward personal growth and the maturing of love. It is best read whole, and kept from being reduced to its eighth chapter: chapters four and five treat the substance of love, and chapter seven the formation of people able to live it.
 
-Francis carries this into married life in the same letter. He calls married life a process of growth in which each spouse is God's means of helping the other mature (@al 221), and asks each to accept the other as unfinished, still growing (@al 218). Moral formation, in his account, is built from good habits freely and repeatedly chosen (@al 266). He gives patience its limit: it must never mean accepting repeated mistreatment, physical aggression, or being used (@al 92). And he takes up what Saint John Paul II, in *Familiaris Consortio* (FC), called the "law of gradualness": a person comes to know, love and do the good in stages of growth, while God's law holds one measure for everyone (@fc 34; @al 295).
+The sacrament of marriage is no certificate of maturity. The *Catechism of the Catholic Church* (CCC) teaches that its grace is meant to perfect the couple's love and to help them toward holiness (@ccc 1641), and Francis calls the wedding only the beginning of a journey (@al 218). In my reading, grace leaves in place the need for education, the practice of virtue, self-mastery, practical learning and our cooperation with God: a couple can marry validly and still have to learn to live their marriage well. The Second Vatican Council, in its decree on the lay apostolate, *Apostolicam Actuositatem* (AA), asked that formation for the apostolate be perfected throughout life as new responsibilities arrive (@aa 30).
 
-The Second Vatican Council, in its decree on the lay apostolate, *Apostolicam Actuositatem* (AA), asked that formation for the apostolate begin in childhood and be perfected throughout life, as new responsibilities arrive (@aa 30).
+Francis describes patience as making room for others as they are, and sets its limit: it never means letting ourselves be mistreated again and again, tolerating physical aggression, or allowing others to use us (@al 92). He reads the kindness of 1 Corinthians as active: love does good (@al 93-94). With Saint Thomas he holds that charity has no limit to its increase, and warns that a love which fails to grow is at risk (@al 134). He calls dialogue the fruit of a long and demanding apprenticeship (@al 136), in which we listen before offering advice (@al 137). He teaches that an emotion is in itself neither good nor evil (@al 145; @ccc 1767). He asks each spouse to accept the other as unfinished (@al 218), calls each spouse God's means of helping the other mature (@al 221), and asks couples to agree afresh at each new stage how to share the life of the home (@al 220). He names the crises most marriages pass through, including the need to care for ageing parents, which involves making difficult decisions in their regard (@al 235), and recognises that separation can become morally necessary to protect a more vulnerable spouse or young children, as a last resort (@al 241).
 
-The Church also distinguishes the person from the situation. Ignorance, fear, habit and other factors can lessen a person's responsibility for what they do (@ccc 1735; @al 301-302).
+On children, Francis sets anxious control apart from education (@al 261), teaches that maturity forms at the very core of a person's freedom (@al 262), and teaches that good habits, freely and repeatedly chosen, are what moral formation is built from (@al 266-267). Children learn that wrongs have consequences, to ask forgiveness and to repair the harm done (@al 268), and the Catechism teaches that we must do what is possible to repair the harm we cause (@ccc 1459). Parents need not be perfect; they are asked to admit their limits humbly and keep improving (@al 269), and the Catechism adds that parents who acknowledge their failings to their children are better able to guide them (@ccc 2223). Francis marks two harmful extremes: a home revolving around the child's wishes, and a home that deprives the child of a sense of their own dignity and rights (@al 270).
 
-## Back to Clara's decision
+With Saint John Paul II's *Familiaris Consortio* (FC), Francis distinguishes the "law of gradualness", in which a person comes to know, love and do the good in stages, from any "gradualness of the law" (@fc 34; @al 295). He recognises that ignorance, fear, habit and other factors can lessen a person's responsibility (@al 301-302; @ccc 1735), while rejecting relativism and any dimming of the full ideal of marriage (@al 307). The Dicastery for the Doctrine of the Faith, answering Cardinal Duka, explains that in particular cases of divorced people in a new union, after accompanied discernment, limitations that attenuate responsibility can affect access to the sacraments, and that this is no general permission (@ddf-duka2023). In family life, I take this to mean that understanding why someone is not yet able to carry a responsibility is needed for a just response, and remains different from concluding that forming the capability is no longer needed.
 
-Her duty to her mother is real and lasting. Grown children owe their parents material and moral support in old age, illness, loneliness and distress, as far as they are able (@ccc 2218), and Francis hears in the psalms the plea of the elderly to be held onto when their strength is spent (@al 191). Jesus treated a pious excuse for neglecting a parent as a voiding of God's word (@mark 7:9-13).
+And Francis ends where every family stands: none drops from heaven perfectly formed, and every family needs to keep growing and maturing in its ability to love (@al 325).
 
-Her vocation is real too. Adult children have the right and the duty to choose their work and their state of life, and parents should take care to put no pressure on that choice (@ccc 2230); parents are asked to respect and encourage the call God gives their child (@ccc 2232). Marriage itself demands that parents be "left", never abandoned, so that the new home can become its own hearth (@al 190).
-
-Where one family is unable to provide all the care, other persons, other families and, in a subsidiary way, society should help (@ccc 2208).
-
-## Carrying it to our children
-
-The aim of raising a child reaches past a child who performs well while watched, toward a person who owns their responsibilities.
-
-Research on motivation offers one way to picture that movement. Richard Ryan and Edward Deci describe a continuum of how a rule becomes a person's own: done at first for a reward or to avoid punishment, then to avoid guilt or to feel proud, then because the person sees its worth, and finally because it fits with everything else they value.[@ryan-deci2000] They are careful to add that a person can take in a new rule at any point along it, depending on experience and circumstance, so it describes a range more than a sequence of steps. They also report the conditions under which rules are most likely to become one's own: when people feel connected to those who ask, capable of what is asked, and free in how they take it up. Children asked to do things before they can master or understand them are predicted to take in the rule only partly, staying with outward compliance or guilt.[@ryan-deci2000] If that holds in families as it has in schools and clinics, the home that forms well may be the one where children feel loved, able and free.
-
-Francis sets anxious control apart from education, and asks parents to care where their children stand in their convictions and desires (@al 261). He marks two ditches on either side of the road: a home that revolves around the child's wishes raises children who know their rights and miss their responsibilities, and a home that deprives the child of a sense of their own dignity, identity and rights leaves them overwhelmed by duties and by the need to carry out other people's wishes (@al 270). He asks parents to admit their limits humbly and keep improving (@al 269), and the Catechism adds that parents who acknowledge their failings to their children are better able to guide them (@ccc 2223).
-
-Every arrangement in a home trains someone. What we get to choose is what it trains them for.
+:::suggestion
+Clara's decision: the author's direction is needed. Teaching found by the agent, not in the modules, for the author to decide on: grown children's support of parents in old age, "as far as they are able" (CCC 2218); adult children's right and duty to choose their state of life (CCC 2230; CCC 2232); parents "left" at marriage, never abandoned (AL 190); the plea of the elderly (AL 191); help from others and from society where a family cannot provide care alone (CCC 2208); Jesus on neglecting parents (Mark 7:9-13).
+:::
 
 ## For this week
 
-1. Which task in our home has quietly become one person's for good, and could the other learn it?
-2. What are we asking our children to carry that belongs to us, and what are we carrying that they are ready to take?
-3. What foreseeable need of our later years could we start preparing for now?
+1. When did we last talk, just the two of us, away from screens and at an easy pace?
+2. What responsibility is our child already ready to carry that we are still carrying for them?
+3. For the hardest thing in our home, what small step can we take this week?
 
 When you next sit down together, ask: since last time, what did we try, what did we leave, and what did we learn from both?
