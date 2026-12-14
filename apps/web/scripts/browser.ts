@@ -8,7 +8,8 @@ import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-const CANDIDATES = ["chromium", "chromium-browser", "google-chrome", "google-chrome-stable"];
+// Chrome first: on some systems "chromium" is only a stub for a snap package.
+const CANDIDATES = ["google-chrome", "google-chrome-stable", "chromium", "chromium-browser"];
 
 export function findBrowser(): string {
   if (process.env.CHROME) return process.env.CHROME;
@@ -97,10 +98,15 @@ export async function withPage<T>(fn: (page: Page) => Promise<T>): Promise<T> {
   const profile = mkdtempSync(join(tmpdir(), "domsem-browser-"));
   let chrome: ChildProcess | undefined;
   try {
-    chrome = spawn(findBrowser(), ["--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars", "--no-first-run", `--user-data-dir=${profile}`, "--remote-debugging-port=0", "about:blank"], { stdio: "ignore" });
+    const browser = findBrowser();
+    chrome = spawn(browser, ["--headless=new", "--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage", "--hide-scrollbars", "--no-first-run", `--user-data-dir=${profile}`, "--remote-debugging-port=0", "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
+    let stderr = "";
+    chrome.stderr?.on("data", (chunk: Buffer) => {
+      stderr = (stderr + chunk.toString()).slice(-2000);
+    });
     const portFile = join(profile, "DevToolsActivePort");
-    for (let i = 0; i < 100 && !existsSync(portFile); i++) await new Promise((r) => setTimeout(r, 100));
-    if (!existsSync(portFile)) throw new Error("the browser did not start");
+    for (let i = 0; i < 300 && !existsSync(portFile) && chrome.exitCode === null; i++) await new Promise((r) => setTimeout(r, 100));
+    if (!existsSync(portFile)) throw new Error(`the browser did not start: ${browser} (exit code ${chrome.exitCode})\n${stderr}`);
     const port = readFileSync(portFile, "utf8").split("\n")[0];
     const targets = (await (await fetch(`http://127.0.0.1:${port}/json/list`)).json()) as { type: string; webSocketDebuggerUrl: string }[];
     const target = targets.find((t) => t.type === "page");

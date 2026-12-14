@@ -34,6 +34,8 @@ jobs:
       - name: Check accessibility
         # axe-core in headless Chrome, which GitHub's Ubuntu runners include.
         run: pnpm test:a11y
+        env:
+          CHROME: google-chrome
       - name: Check deployment configuration
         run: pnpm --filter @domsem/web check:deploy
         env:
