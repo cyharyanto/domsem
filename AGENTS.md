@@ -34,6 +34,8 @@ These rules govern how you know, claim, write and change things here. Facts abou
 
 ## Serve the author's intent
 
+- Write the substance of an article from what the author gives you: their modules, notes, observations and directions. Render it faithfully into the article's shape, and leave a marked gap where the author has given nothing.
+- Treat the author's approval of a draft's shape (structure, voice, method, layout) as approval of the shape alone. The substance stays the author's.
 - Publish under an author's name only what the author has approved and what carries their intent.
 - Honour every prohibition the author sets.
 - Suggest freely: wording, structure, arguments, examples.

@@ -12,7 +12,7 @@ Each section names the outcome first. What follows it is one way to meet that ou
 
 **Outcome.** Every article carries its author's argument and intent, under the author's name. Nothing the author prohibits, and nothing contrary to the author's intent, is published under that name.
 
-**One way to meet it.** The author directs the work: the questions, the reasoning, the conclusions and the voice. An agent assists with dialectic, literature analysis and root-cause analysis, suggesting wording, structure, arguments and examples. The author decides, and text the author approves becomes the author's own voice.
+**One way to meet it.** The author directs the work: the questions, the reasoning, the conclusions and the voice. The substance of every article comes from what the author gives, such as their own modules, notes and observations, rendered faithfully into the article's shape; where the author has given nothing, the draft leaves a marked gap. An agent may suggest the shape: structure, wording, reading aids, layout. Approval of a shape is approval of the shape alone. An agent assists with dialectic, literature analysis and root-cause analysis, suggesting wording, structure, arguments and examples. The author decides, and text the author approves becomes the author's own voice.
 
 Review by other people, described in [curriculum.md](curriculum.md#review), is a separate act from the author's approval, and editorial review is separate from ecclesiastical approval.
 
