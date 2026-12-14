@@ -1,5 +1,5 @@
 ---
-import { ASSISTANT_NOTE, AUDIENCE_LABEL, AUTHORITY_LABEL, ILLUSTRATIONS_NOTE, PUBLICATION, REVIEW_LABEL, absoluteUrl, citation, reviewNote, type Unit } from "@domsem/curriculum";
+import { AUDIENCE_LABEL, AUTHORITY_LABEL, ILLUSTRATIONS_NOTE, PUBLICATION, REVIEW_LABEL, absoluteUrl, citation, reviewNote, type Unit } from "@domsem/curriculum";
 import Base from "../../layouts/Base.astro";
 import UnitList from "../../components/UnitList.astro";
 import { index, render, changedAt, changedOn, links, routes, excerpt, REVISION, authorById, sourceById, sourceEntry } from "../../lib/site.ts";
@@ -128,15 +128,6 @@ const structuredData = JSON.stringify({
           <ul class="sources">
             {m.sources.map((id) => <li><Fragment set:html={sourceEntry(id)} /> <span class="src-authority">{AUTHORITY_LABEL[sourceById.get(id)!.authority]}</span></li>)}
           </ul>
-        </>
-      )
-    }
-
-    {
-      m.contract === "unit-v1" && (
-        <>
-          <h3>Using an AI assistant with this unit</h3>
-          <p>{ASSISTANT_NOTE}</p>
         </>
       )
     }

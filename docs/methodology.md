@@ -117,7 +117,7 @@ Throughout, the reader can see the analysis at work and how it reaches their own
 
 **Outcome.** A reader who meets an article through an AI assistant gains the same capacity as one who reads it: questions fitted to their own situation, in place of an instant answer that may miss its context.
 
-**One way to meet it.** Articles carry their open problems as reflective questions and hedged paths, so a faithful summary keeps them. A plain, visible note on each unit page, in each unit's Markdown copy and in `llms.txt` asks assistants to summarise faithfully, keep the sources' teaching apart from the author's argument, and ask the reader clarifying questions before advising. Assistants may or may not follow it; the audience simulation review checks what one actually returns.
+**One way to meet it.** The point lives in the article's own text, never in a separate instruction to machines. Articles carry their open problems as reflective questions and hedged paths, and where a reader faces a decision, the text says that they may use a chatbot to investigate further, such as finding related passages and setting out their options, while the answer remains theirs to find. A faithful summary then carries the same point. The audience simulation review checks what an assistant actually returns.
 
 ## Audience simulation review
 

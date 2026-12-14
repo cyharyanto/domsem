@@ -148,12 +148,15 @@ Imagine you are Clara, with a week to answer. Each path open to her may set more
 
 
 1. Two pieces of common sense pull at you. One says: "Family comes first; a good daughter stays." The other says: "It's your life; your mother will manage." Which have you already half-believed, and where did you learn it?
-2. Read what the Church teaches grown children owe their parents in old age, "as far as they are able" (@ccc 2218), and what it teaches about a grown child's own vocation (@ccc 2230; @ccc 2232). Read Francis on leaving father and mother (@al 190), and on the difficult decisions that caring for ageing parents brings (@al 235). Where do they agree with your common sense, and where do they cut across it?
+2. Read what the Church teaches grown children owe their parents in old age, "as much as they can" (@ccc 2218), and what it teaches about a grown child's own vocation (@ccc 2230; @ccc 2232). Read Francis on leaving father and mother (@al 190), and on the difficult decisions that caring for ageing parents brings (@al 235). Where do they agree with your common sense, and where do they cut across it?
 3. What will you do next: read further, such as who else is meant to help a family that cannot give all the care itself (@ccc 2208), the plea of the elderly (@al 191), or Jesus on neglecting a parent (@mark 7:9-13), or act on what you already know? Why?
 4. Is there real urgency here? Which deadline is real, and which is only felt?
 5. What presses on you from outside: your mother's expectations, your brother's distance, your fiancé's hopes, the voices of the extended family, or the silence of anyone who could help? Which of those pressures would you still heed if no one were watching?
 6. If you were Helena, what would you ask of Clara, and what would you ask of yourself?
 7. Whom will you talk to before you decide, and what will you ask them?
+8. If you ask an AI chatbot for help, what will you ask it: to decide for you, or to help you see?
+
+Clara may well open a chatbot on her phone and type out her situation. It can help her investigate: find the passages above and others related to them, set out the paths and what each may set in motion, and put to her the questions she has been avoiding. It can widen what she sees. The answer remains hers to find, and hers to live with.
 
 ## For this week
 
