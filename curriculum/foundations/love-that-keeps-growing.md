@@ -133,7 +133,17 @@ With Saint John Paul II's *Familiaris Consortio* (FC), Francis distinguishes the
 And Francis ends where every family stands: none drops from heaven perfectly formed, and every family needs to keep growing and maturing in its ability to love (@al 325).
 
 :::suggestion
-Clara's decision: the author's direction is needed. Teaching found by the agent, not in the modules, for the author to decide on: grown children's support of parents in old age, "as far as they are able" (CCC 2218); adult children's right and duty to choose their state of life (CCC 2230; CCC 2232); parents "left" at marriage, never abandoned (AL 190); the plea of the elderly (AL 191); help from others and from society where a family cannot provide care alone (CCC 2208); Jesus on neglecting parents (Mark 7:9-13).
+## Clara's decision: questions to sit with
+
+Imagine you are Clara, with a week to answer.
+
+1. Two pieces of common sense pull at you. One says: "Family comes first; a good daughter stays." The other says: "It's your life; your mother will manage." Which have you already half-believed, and where did you learn it?
+2. Read what the Church teaches grown children owe their parents in old age, "as far as they are able" (@ccc 2218), and what it teaches about a grown child's own vocation (@ccc 2230; @ccc 2232). Read Francis on leaving father and mother (@al 190), and on the difficult decisions that caring for ageing parents brings (@al 235). Where do they agree with your common sense, and where do they cut across it?
+3. What will you do next: read further, such as who else is meant to help a family that cannot give all the care itself (@ccc 2208), the plea of the elderly (@al 191), or Jesus on neglecting a parent (@mark 7:9-13), or act on what you already know? Why?
+4. Is there real urgency here? Which deadline is real, and which is only felt?
+5. What presses on you from outside: your mother's expectations, your brother's distance, your fiancé's hopes, the voices of the extended family, or the silence of anyone who could help? Which of those pressures would you still heed if no one were watching?
+6. If you were Helena, what would you ask of Clara, and what would you ask of yourself?
+7. Whom will you talk to before you decide, and what will you ask them?
 :::
 
 ## For this week
