@@ -69,7 +69,7 @@ Throughout, the reader can see the analysis at work and how it reaches their own
 - **A concrete case** that makes a hidden distinction visible, and a deliberate analogy that lets readers check their understanding.
 - **Questions for the week**, and a question for the next time the reader sits down with their spouse: what did we try, what did we leave, and what did we learn from both?
 - **Open questions** in the author's own words, where the author has them.
-- **Reflective questions where the problem stays open.** Where the author's material leaves a problem unresolved, the article hands it to the reader as questions instead of an answer, in the manner of Socratic questioning, an Ignatian examination or a disputatio with its *respondeo* left to the reader: read this passage; set it against the common sense you already hold; notice what is urging or pressing you; decide what you will do next, and why.
+- **Reflective questions where the problem stays open.** Where the author's material leaves a problem unresolved, the article hands it to the reader as questions instead of an answer, in the manner of Socratic questioning, an Ignatian examination or a disputatio with its *respondeo* left to the reader: read this passage; set it against the common sense you already hold; notice what is urging or pressing you; decide what you will do next, and why. The possible paths are hedged but never neutral: they lean toward what is true, what is good, and what most likely fits the situation, while the choice stays the reader's.
 
 ## Voice and style
 

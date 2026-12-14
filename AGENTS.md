@@ -51,7 +51,7 @@ Read [docs/methodology.md](docs/methodology.md) before drafting or revising curr
 - Meet every outcome it names. Use its methods as the default way there, and deviate where the material calls for it; say why you deviated.
 - Establish each claim within its own order of authority.
 - Let an analogy reveal structure, and let evidence and argument in the target domain decide the conclusion.
-- Where the author's material leaves a problem open, turn it into reflective questions for the reader, as the methodology describes. Never answer it yourself.
+- Where the author's material leaves a problem open, turn it into reflective questions for the reader, as the methodology describes. Never answer it yourself. Hedge the possible paths, and let them lean toward the true, the good and the most fitting for the situation; neutrality is not the aim.
 - Treat a story as illustration and never as evidence, and set it apart from the argument.
 - Before a pull request with new or changed content is merged, resolve every mark of pending approval with the author, so that `main` carries approved text alone.
 - Before a pull request with new or changed content is merged, verify every cited source or cut it, and bring every unsourced claim that carries the argument to the author to keep or cut.
