@@ -85,6 +85,18 @@ describe("pages", () => {
     }
   });
 
+  it("show each unit's review status outside anything collapsed", () => {
+    for (const f of html.filter((f) => pageOf(f).startsWith("/units/"))) {
+      const src = readFileSync(f, "utf8");
+      const status = src.indexOf('class="status-line"');
+      expect(status, pageOf(f)).toBeGreaterThan(-1);
+      const before = src.slice(0, status);
+      // Every <details> opened before the status line is closed before it.
+      expect((before.match(/<details\b/g) ?? []).length, pageOf(f)).toBe((before.match(/<\/details>/g) ?? []).length);
+      expect(src.slice(status, src.indexOf("</p>", status)), pageOf(f)).toMatch(/Unreviewed draft|In review|Editorially reviewed/);
+    }
+  });
+
   it("each have a language, a title and a canonical URL", () => {
     for (const f of html.filter((f) => !f.endsWith("404.html"))) {
       const src = readFileSync(f, "utf8");

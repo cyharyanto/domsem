@@ -42,43 +42,57 @@ const description = m.summary ?? text.replace(/\s+/g, " ").slice(0, 155).trim() 
 
   <article class="unit" data-pagefind-body>
     <header>
-      {m.legacy && <p class="eyebrow" data-pagefind-ignore>v0.1 {m.legacy.label}</p>}
       <h1>{m.title}</h1>
       {m.summary && <p class="lede">{m.summary}</p>}
+      <p class="status-line" data-pagefind-ignore>
+        <span class={`status status-${m.review.status}`}>{REVIEW_LABEL[m.review.status]}</span>
+        <span aria-hidden="true">·</span>
+        <a href={links.report(unit)}>Report a problem</a>
+      </p>
     </header>
 
-    <aside class={`review review-${m.review.status}`} aria-label="Review status" data-pagefind-ignore>
-      <p>
-        <strong>{REVIEW_LABEL[m.review.status]}.</strong>
+    <details class="unit-details" data-pagefind-ignore>
+      <summary>About this unit</summary>
+      <p class="review-note">
         {
           m.contract === "legacy-v0.1"
-            ? " Carried over from the v0.1 curriculum, written chiefly for children. It has not been checked for sources or doctrine and is being reworked into parent-first formation."
+            ? "Carried over from the v0.1 curriculum, written chiefly for children. It has not been checked for sources or doctrine and is being reworked into parent-first formation."
             : m.review.status === "editorially-reviewed"
-              ? " Reviewed by the editors. This is not ecclesiastical approval."
-              : " Not yet fully reviewed for sources or doctrine."
+              ? "Reviewed by the editors. Editorial review is not ecclesiastical approval."
+              : "Not yet fully reviewed for sources or doctrine. Editorial review is not ecclesiastical approval."
         }
       </p>
-      <p><a href={links.report(unit)}>Report a problem with this unit</a></p>
-    </aside>
+      <dl class="unit-meta">
+        {m.legacy && (<><dt>Version 0.1</dt><dd>{m.legacy.label}</dd></>)}
+        <dt>Stages</dt>
+        <dd>{stages.map((s, i) => <>{i > 0 && ", "}<a href={stagePath(s.id)}>{s.label}</a></>)}</dd>
+        {
+          domains.length > 0 && (
+            <>
+              <dt>Topics</dt>
+              <dd>{domains.map((d, i) => <>{i > 0 && ", "}<a href={domainPath(d.id)} data-pagefind-filter="topic">{d.label}</a></>)}</dd>
+            </>
+          )
+        }
+        <dt>Written for</dt>
+        <dd>{m.audience.map((a) => AUDIENCE_LABEL[a]).join(", ")}</dd>
+        <dt>Permanent link</dt>
+        <dd><a href={`/u/${m.id}/`}><code>{SITE.origin.replace("https://", "")}/u/{m.id}</code></a></dd>
+        <dt>Last changed</dt>
+        <dd>{changed ?? "unknown"} · <a href={links.history(unit.file)}>history</a> · <a href={links.source(unit.file)}>source</a></dd>
+      </dl>
+    </details>
 
-    <dl class="unit-meta" data-pagefind-ignore>
-      <dt>Stages</dt>
-      <dd>{stages.map((s, i) => <>{i > 0 && ", "}<a href={stagePath(s.id)}>{s.label}</a></>)}</dd>
-      {
-        domains.length > 0 && (
-          <>
-            <dt>Topics</dt>
-            <dd>{domains.map((d, i) => <>{i > 0 && ", "}<a href={domainPath(d.id)} data-pagefind-filter="topic">{d.label}</a></>)}</dd>
-          </>
-        )
-      }
-      <dt>Written for</dt>
-      <dd>{m.audience.map((a) => AUDIENCE_LABEL[a]).join(", ")}</dd>
-      <dt>Permanent link</dt>
-      <dd><a href={`/u/${m.id}/`}><code>{SITE.origin.replace("https://", "")}/u/{m.id}</code></a></dd>
-      <dt>Last changed</dt>
-      <dd>{changed ?? "unknown"} · <a href={links.history(unit.file)}>history</a> · <a href={links.source(unit.file)}>source</a></dd>
-    </dl>
+    {
+      headings.length > 1 && (
+        <details class="toc" data-pagefind-ignore>
+          <summary>On this page</summary>
+          <nav aria-label="On this page">
+            <ol>{headings.map((h) => <li><a href={`#${h.id}`}>{h.text}</a></li>)}</ol>
+          </nav>
+        </details>
+      )
+    }
 
     {
       m.capabilities.length > 0 && (
@@ -86,15 +100,6 @@ const description = m.summary ?? text.replace(/\s+/g, " ").slice(0, 155).trim() 
           <h2>What this unit prepares you to do</h2>
           <ul>{m.capabilities.map((c) => <li>{c}</li>)}</ul>
         </section>
-      )
-    }
-
-    {
-      headings.length > 1 && (
-        <nav class="toc" aria-label="On this page" data-pagefind-ignore>
-          <h2>On this page</h2>
-          <ol>{headings.map((h) => <li><a href={`#${h.id}`}>{h.text}</a></li>)}</ol>
-        </nav>
       )
     }
 
