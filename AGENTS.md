@@ -39,6 +39,13 @@ These rules govern how you know and claim things here. Facts about the repositor
 - Never break a public URL without a redirect.
 - Prefer a check that fails the build to a rule that relies on someone remembering it.
 
+## Release through the pipeline
+
+- Write every commit message and pull request title as a [Conventional Commit](https://www.conventionalcommits.org/). Choose the type by the effect on readers and users, as the README's versioning rules define it, not by which files changed.
+- Mark a change as breaking (`!` or a `BREAKING CHANGE:` footer) whenever it breaks a contract the README lists as public. Never hide a breaking change in a `fix` or `feat`.
+- Never edit the version or `CHANGELOG.md`, create release tags or publish releases by hand. Release-please does that from the commit history.
+- Never deploy to production except a release tag, through the deploy workflow.
+
 ## Report what is true
 
 - Run the checks described in the README before claiming that work is done, and report their results as they are, failures included.
