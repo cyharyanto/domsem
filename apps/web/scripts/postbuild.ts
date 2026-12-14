@@ -1,8 +1,9 @@
-// Writes dist/_redirects after the Astro build. Cloudflare serves these at
-// the edge without running a Worker.
+// Writes dist/_redirects and dist/_headers after the Astro build. Cloudflare
+// applies both at the edge without running a Worker.
 import { writeFileSync, existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { redirectRules } from "./redirects.ts";
+import { headersFile } from "./headers.ts";
 
 const dist = resolve(import.meta.dirname, "../dist");
 if (!existsSync(dist)) throw new Error("run astro build first");
@@ -19,3 +20,6 @@ for (const { from, to } of rules) {
 
 writeFileSync(resolve(dist, "_redirects"), rules.map((r) => `${r.from} ${r.to} ${r.status}`).join("\n") + "\n");
 console.log(`postbuild: wrote ${rules.length} redirect rules`);
+
+writeFileSync(resolve(dist, "_headers"), headersFile());
+console.log("postbuild: wrote _headers");

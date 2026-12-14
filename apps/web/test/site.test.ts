@@ -35,6 +35,20 @@ describe("the deployed site needs no Worker", () => {
     expect(config.assets?.run_worker_first).toBeUndefined();
   });
 
+  it("gives every path's Content-Security-Policy the base directives", () => {
+    // A path-specific policy replaces the base one, so it must keep what the
+    // base allows, such as self-hosted fonts.
+    const policies = readFileSync(join(dist, "_headers"), "utf8")
+      .split("\n")
+      .filter((l) => l.trim().startsWith("Content-Security-Policy:"));
+    expect(policies.length).toBeGreaterThan(1);
+    for (const p of policies) {
+      for (const d of ["default-src 'none'", "font-src 'self'", "style-src 'self'", "frame-ancestors 'none'"]) {
+        expect(p, p).toContain(d);
+      }
+    }
+  });
+
   it("keeps redirects and headers within Cloudflare's static limits", () => {
     expect(redirects.length).toBeLessThanOrEqual(2000);
     const headerRules = readFileSync(join(dist, "_headers"), "utf8").split("\n").filter((l) => /^\//.test(l));
