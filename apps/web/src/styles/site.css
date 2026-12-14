@@ -94,16 +94,17 @@ main { padding-top: 1.5rem; padding-bottom: 3rem; }
 
 .site-footer { border-top: 1px solid var(--rule); background: var(--surface); font-family: var(--sans); font-size: 0.9rem; color: var(--muted); padding: 1.5rem 0; }
 .site-footer p { margin: 0.35rem 0; }
+.footer-links { list-style: none; padding: 0; margin: 0.5rem 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+.footer-links a { display: inline-block; padding: 0.25rem 0; }
 
 /* Home */
 .hero { padding: 2.5rem 0 1rem; }
 .hero h1 { font-size: clamp(2.5rem, 6vw, 3.75rem); margin: 0.25rem 0 0.5rem; }
 .tagline { font-family: var(--sans); font-size: 1.35rem; font-weight: 600; margin: 0; color: var(--ink); }
 .hero .lede { margin-top: 0.5rem; }
-.mission { max-width: var(--measure); }
+.hero-more { font-family: var(--sans); margin: 0.5rem 0 0; }
+.notice-line { max-width: var(--measure); margin-top: 2.5rem; padding: 0.75rem 1rem; background: var(--accent-soft); border-radius: 8px; font-family: var(--sans); font-size: 0.95rem; }
 .pull { font-size: 1.4rem; font-style: italic; border-left: 4px solid var(--accent); padding-left: 1rem; color: var(--brand); }
-.notice { background: var(--accent-soft); border-radius: 8px; padding: 0.25rem 1.5rem 1rem; margin-top: 2.5rem; max-width: var(--measure); }
-.notice h2 { margin-top: 1rem; }
 
 /* Stage grid */
 .stage-grid { list-style: none; padding: 0; margin: 1.25rem 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.875rem; counter-reset: stage; }

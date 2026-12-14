@@ -6,11 +6,11 @@ A pre-rendered static site (Astro), served by Cloudflare as static assets. No co
 
 | Path | Content | Source |
 |---|---|---|
-| `/` | Mission, stages, topics, status, foundations in Church teaching | `src/pages/index.astro` |
+| `/` | Name, tagline and principle, stages, topics, a one-line status note | `src/pages/index.astro` |
 | `/stages/`, `/stages/<stage>/` | The 11 stages; each stage's focus, outline and units, with links to the earlier and next stage | `spine.yaml` |
 | `/domains/`, `/domains/<domain>/` | The 13 topics and their units, in developmental order | `spine.yaml` |
 | `/units/<slug>/` | A unit (see below) | `curriculum/foundations`, `curriculum/stages` |
-| `/about/`, `/appendices/` | Pages that are not units | `curriculum/pages` |
+| `/about/`, `/privacy/`, `/terms/`, `/appendices/` | Pages that are not units: background, status and declaration; privacy policy; terms of use; planned appendices | `curriculum/pages` |
 | `/search/` | Full-text search | Pagefind |
 | `/downloads/<edition>.md` | Generated edition, as a file download | `curriculum/editions` |
 | `/u/<id>/` | Permanent link: 302 to the unit's current URL | `_redirects` |

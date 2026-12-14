@@ -1,11 +1,35 @@
 ---
 slug: about
-title: "About this curriculum"
+title: "About Formed Parents"
 locale: en
 license: CC-BY-NC-4.0
 legacy:
   paths: []
 ---
+> Prepare parents before their children need them to be prepared.
+
+## What Formed Parents is
+
+Formed Parents is a lifelong Catholic formation resource for parents, beginning before parenthood. The parent is the primary learner; the child is the primary beneficiary; the family is the formative environment. Your child's development shapes what you need to learn next, and the curriculum follows it: from before you have a child, through each stage of their growth, to accompanying adult children and grandchildren.
+
+Formed Parents builds the theological understanding, moral judgement, character, intellectual competence and teaching ability needed to form children in faith, reason, virtue and Christian life. It complements parish life, sacramental preparation and existing adult formation.
+
+It began as *Domestic Seminary*, a curriculum written chiefly for children, and is being reworked into formation for parents.
+
+## Where this stands
+
+The units here are the **v0.1 draft** of the Domestic Seminary curriculum, written chiefly for children with notes for parents. They are being reworked into parent-first formation, unit by unit. The authors scrutinised the draft as they wrote it (see the methodology below), but no unit has yet had the independent review of its sources and doctrine that the rework includes. Each unit shows its review status, and editorial review is not ecclesiastical approval.
+
+Corrections are welcome: every unit links to the place to report a problem, and the whole curriculum is [open on GitHub](https://github.com/cyharyanto/domsem).
+
+## Foundations in Church teaching
+
+*Gravissimum Educationis* §3 · *Apostolicam Actuositatem* §30 · *Catechesi Tradendae* §§43, 45, 68 · *Familiaris Consortio* §66 · *Catechism of the Catholic Church* §§2221–2226 · *Amoris Laetitia* §§259–290
+
+## Who is responsible
+
+Formed Parents is written and maintained by Christoforus Yoga Haryanto and contributors. Its development, including every change and correction, is public on [GitHub](https://github.com/cyharyanto/domsem). See also the [privacy policy](/privacy/) and [terms of use](/terms/).
+
 ## Licence and declaration
 
 This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0).
