@@ -14,7 +14,7 @@ import { extname, join, resolve } from "node:path";
 import { setViewport, withPage, type Page, type ViewportName } from "./browser.ts";
 
 /** One page of each template, plus the unit with a table and the search page with results. */
-const PAGES = ["/", "/stages/", "/stages/early-primary/", "/domains/theology/", "/units/who-made-me/", "/units/what-is-the-mass/", "/about/", "/privacy/", "/search/"];
+const PAGES = ["/", "/stages/", "/stages/early-primary/", "/domains/theology/", "/units/who-made-me/", "/units/what-is-the-mass/", "/units/love-that-keeps-growing/", "/about/", "/privacy/", "/search/"];
 const SCHEMES = ["light", "dark"] as const;
 const SIZES: ViewportName[] = ["mobile", "desktop"];
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];

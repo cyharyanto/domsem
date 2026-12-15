@@ -119,8 +119,19 @@ describe("pages", () => {
       expect(src, pageOf(f)).toMatch(/<button type="button" class="share" data-share data-url="https:\/\/formedparents\.org\/u\/[0-9a-f]{10}\/"[^>]* hidden>/);
       expect(src, pageOf(f)).toContain('<script src="/js/share.js" defer></script>');
       const about = src.slice(src.indexOf('id="about"'));
-      expect(about, pageOf(f)).toMatch(/<p class="citation">Formed Parents \(\d{4}\)\. .+ \[Unit [0-9a-f]{10}, version \d+\.\d+\.\d+, [a-z -]+\]\. https:\/\/formedparents\.org\/u\/[0-9a-f]{10}\/<\/p>/);
+      // Cited by its authors where it has them, otherwise by the publication.
+      expect(about, pageOf(f)).toMatch(/<p class="citation">.+ \(\d{4}\)\. .+ \[Unit [0-9a-f]{10}, version \d+\.\d+\.\d+, [a-z -]+\]\. https:\/\/formedparents\.org\/u\/[0-9a-f]{10}\/<\/p>/);
     }
+  });
+
+  it("show an authored unit's byline, sources and stories", () => {
+    const src = readFileSync(join(dist, "units/love-that-keeps-growing/index.html"), "utf8");
+    expect(src).toContain('<p class="byline">By Christoforus Yoga Haryanto</p>');
+    expect(src).toMatch(/<aside class="story" aria-label="Story">/);
+    expect(src).toContain("<h3>Sources</h3>");
+    expect(src).toMatch(/<p class="citation">Haryanto, C\. Y\. \(\d{4}\)\. Love that keeps growing\. Formed Parents \[/);
+    // Citation syntax never reaches the page.
+    expect(src).not.toMatch(/\(@[a-z]|\[@[a-z]|:::/);
   });
 
   it("each tell the reader the site is under construction", () => {

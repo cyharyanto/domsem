@@ -10,9 +10,15 @@ import {
   REVIEW_LABEL,
   NOT_APPROVAL,
   UNIT_LINK,
+  AUTHORITY_LABEL,
+  ILLUSTRATIONS_NOTE,
+  authorsById,
+  sourcesById,
   absoluteUrl,
   citation,
+  formatSource,
   parseMarkdown,
+  prepareBody,
   reviewNote,
   routes,
   type Curriculum,
@@ -32,6 +38,12 @@ export interface Release {
 const permalink = (u: Unit) => absoluteUrl(routes.permalink(u.meta.id));
 
 const year = (date: string | undefined) => (date ?? new Date().toISOString()).slice(0, 4);
+
+/** A unit body with its citations and stories resolved to standard Markdown. */
+const prepared = (c: Curriculum, u: Unit) => prepareBody(u.body, sourcesById(c)).markdown;
+
+/** A unit's byline, or nothing for a unit without authors. */
+const byline = (c: Curriculum, u: Unit) => u.meta.authors.map((id) => authorsById(c).get(id)?.name ?? id).join(" and ");
 
 export function compileEdition(c: Curriculum, edition: Edition, release: Release): string {
   const index = new CurriculumIndex(c, edition.locale);
@@ -61,8 +73,9 @@ export function compileEdition(c: Curriculum, edition: Edition, release: Release
       const u = index.unit(id);
       if (!u) throw new Error(`edition ${edition.id}: no ${edition.locale} unit ${id}`);
       out.push(`## ${u.meta.title}`, "");
+      if (u.meta.authors.length) out.push(`By ${byline(c, u)}`, "");
       out.push(`*${REVIEW_LABEL[u.meta.review.status]}. Permanent link: ${permalink(u)}*`, "");
-      out.push(adaptBody(u.body, { headingShift: 1, footnotePrefix: u.meta.id, unitUrl }).trim(), "");
+      out.push(adaptBody(prepared(c, u), { headingShift: 1, footnotePrefix: u.meta.id, unitUrl, imageBase: absoluteUrl(routes.unit(u.meta.slug)) }).trim(), "");
     }
   }
   return out.join("\n");
@@ -80,7 +93,9 @@ export function unitMarkdown(c: Curriculum, unit: Unit, release: Release & { las
     return u && permalink(u);
   };
   const m = unit.meta;
-  const cite = citation(m, { version: release.version, year: year(release.lastChanged) });
+  const authors = m.authors.flatMap((id) => authorsById(c).get(id) ?? []);
+  const cite = citation(m, { version: release.version, year: year(release.lastChanged), authors: authors.map((a) => a.citation_name) });
+  const sources = m.sources.flatMap((id) => sourcesById(c).get(id) ?? []);
   return [
     "---",
     `title: ${JSON.stringify(m.title)}`,
@@ -88,6 +103,7 @@ export function unitMarkdown(c: Curriculum, unit: Unit, release: Release & { las
     `permalink: ${permalink(unit)}`,
     `url: ${absoluteUrl(routes.unit(m.slug))}`,
     `lang: ${m.locale}`,
+    ...(authors.length ? [`authors: ${JSON.stringify(authors.map((a) => a.name))}`] : []),
     `review_status: ${m.review.status}`,
     `version: ${JSON.stringify(release.version)}`,
     ...(release.lastChanged ? [`last_changed: ${release.lastChanged}`] : []),
@@ -96,12 +112,17 @@ export function unitMarkdown(c: Curriculum, unit: Unit, release: Release & { las
     "",
     `# ${m.title}`,
     "",
+    ...(authors.length ? [`By ${byline(c, unit)}`, ""] : []),
     `> **${REVIEW_LABEL[m.review.status]}.** ${reviewNote(m)}`,
     `>`,
     `> Cite as: ${cite}`,
     "",
-    adaptBody(unit.body, { headingShift: 0, unitUrl }).trim(),
+    adaptBody(prepared(c, unit), { headingShift: 0, unitUrl, imageBase: absoluteUrl(routes.unit(m.slug)) }).trim(),
     "",
+    ...(sources.length
+      ? ["## Sources", "", ...sources.map((s) => `- ${formatSource(s)} (${AUTHORITY_LABEL[s.authority]})`), ""]
+      : []),
+    ...(m.illustrations === "synthetic" ? [`*${ILLUSTRATIONS_NOTE}*`, ""] : []),
   ].join("\n");
 }
 
@@ -112,6 +133,8 @@ export interface AdaptOptions {
   footnotePrefix?: string;
   /** Absolute URL for a unit id, used to resolve `unit:` links. */
   unitUrl: (id: string) => string | undefined;
+  /** Absolute URL of the unit's page, against which its diagrams resolve. */
+  imageBase?: string;
 }
 
 /**
@@ -144,6 +167,14 @@ export function adaptBody(body: string, opts: AdaptOptions): string {
         const { start, end } = at(node);
         const label = /^\[\^[^\]]+\]/.exec(body.slice(start, end))!;
         edits.push({ start, end: start + label[0].length, text: `[^${opts.footnotePrefix}-${node.label}]` });
+        return;
+      }
+      case "image": {
+        if (!opts.imageBase || /^[a-z]+:/.test(node.url)) return;
+        const { start, end } = at(node);
+        const source = body.slice(start, end);
+        const offset = source.lastIndexOf(node.url);
+        edits.push({ start: start + offset, end: start + offset + node.url.length, text: new URL(node.url, opts.imageBase).href });
         return;
       }
       case "link":

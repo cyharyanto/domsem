@@ -3,6 +3,8 @@ export * from "./ids.ts";
 export * from "./load.ts";
 export * from "./problems.ts";
 export * from "./markdown.ts";
+export * from "./citations.ts";
+export * from "./images.ts";
 export * from "./validate.ts";
 export * from "./check.ts";
 export * from "./graph.ts";
