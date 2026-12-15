@@ -8,6 +8,10 @@ Each section names the outcome first. What follows it is one way to meet that ou
 
 **Outcome.** The curriculum builds the reader's capacity to solve their own problems, rather than solving them for the reader. A parent understands something about family life well enough to act on it, and recognises where it applies beyond the case in front of them. They can trust every claim, see which order of authority it belongs to, and check it at its source.
 
+**Outcome.** Each article stands on ground the mainstream leaves open, and contributors can see what others already say. Rulings, quick verdicts, age-by-age steps and service lists are already well served elsewhere; an article neither repeats them nor sends readers to them.
+
+**One way to meet it.** Before an article is merged, read what comparable sources say on its questions (Catholic sites, forums, secular parenting sites), and list them in [`docs/landscape/`](landscape/), one file per article, as a bibliography of related reading: each entry a link with a one-line pointer. The list stays out of the site and out of the article's sources; any gap the reading raises goes to the author, who decides it.
+
 ## Who writes
 
 **Outcome.** Every article carries its author's argument and intent, under the author's name. Nothing the author prohibits, and nothing contrary to the author's intent, is published under that name.
