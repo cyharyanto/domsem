@@ -57,6 +57,7 @@ Read [docs/methodology.md](docs/methodology.md) before drafting or revising curr
 - Treat a story as illustration and never as evidence, and set it apart from the argument.
 - Before a pull request with new or changed content is merged, resolve every mark of pending approval with the author, so that `main` carries approved text alone.
 - Before a pull request with new or changed content is merged, verify every cited source or cut it, and bring every unsourced claim that carries the argument to the author to keep or cut.
+- Use reviews and audience simulations to check a draft against the author's material and decisions: let them find errors, gaps and risks. Their role is not to add frameworks, analogies, structures or sources of their own, nor to reopen what the author has cut; bring any such proposal to the author as declined unless the author asks for it.
 - Before a pull request with new or changed content is merged, run an audience simulation review as the methodology describes, record its findings in the pull request, and leave the decisions to the author.
 
 ## Keep the parent as the learner

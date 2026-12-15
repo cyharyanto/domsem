@@ -2,7 +2,7 @@
 id: 96ba6fa1bf
 slug: love-that-keeps-growing
 title: "Love that keeps growing"
-summary: "Accepting a person in order to help them grow. In Amoris Laetitia, acceptance, patience, accompaniment and mercy all serve the growth of persons and the maturing of love, and no family is ever finished being formed."
+summary: "No family is ever finished being formed. Acceptance, patience and help can serve a person's growth, or quietly stand in for it; this article traces the difference, and leaves you questions for your own family."
 locale: en
 audience: [parent]
 contract: unit-v1
@@ -36,17 +36,21 @@ By the time Clara was ten, she was the one translating at the doctor's. At twelv
 Now there is a job, a wedding, and a city four hours' flight away. Can Clara go?
 :::
 
+## How help can become a takeover
+
+One possible explanation of how a family arrives where Clara's has is a cycle that rewards irresponsibility. When temporary help turns into a permanent takeover, with no effort to build the capability that is missing, a family can set up incentives that favour the very thing it regrets: temporary help becomes a permanent takeover; the one who let the duty lapse loses the drive to grow; the one who carries the responsibility takes on an added load; and the incentive is turned upside down. This describes one mechanism that can operate, without claiming that every act of help ends this way, and you may recognise it in places far from language: in money, in a household's chores, in schoolwork, in a family's dependence on a device or a single person who knows how things work.
+
 ## Between idealism and permissiveness
 
-You may notice three ways of looking at a person's limits. Idealism may demand perfection without understanding human limits. Permissiveness may turn limits into a reason to stop pursuing the good. Realism, as I see it, accepts the human condition as it is, and keeps it from becoming the goal.
+You may notice three ways of looking at a person's limits. Idealism demands perfection without understanding human limits. Permissiveness turns limits into a reason to stop pursuing the good. Realism accepts the human condition as it is, and keeps it from becoming the goal.
 
-Realism may also help you tell difficulties apart, since each may ask for its own response. Someone not yet able may need formation. Someone wounded may need healing. Someone at fault may need conversion: a turning of the heart and of their ways. Helena, in the story, may be any of these, or some of each.
+Realism also tells difficulties apart, since each asks for its own response: someone not yet able needs formation, someone wounded needs healing, and someone at fault needs conversion, a turning of the heart and of their ways. Helena, in the story, may be any of these, or some of each.
 
-You may feel the pressures on families today pulling the other way. Individualism, a culture of consumption, fear of commitment, rapid social change and economic strain can all make stable relationships harder to build. Underneath them, consider a moral question: freedom understood as the right to keep every personal preference, even after taking on a marriage and children. When freedom is understood that way, commitment may seem valid only while it satisfies, duty may feel like a threat to freedom, sacrifice may feel like an injustice to oneself, and a spouse may come to be judged by the benefits they bring.
+Consider the pressures on families today. Individualism, a culture of consumption, fear of commitment, rapid social change and economic strain all make stable relationships harder to build. Underneath them lies a moral question: freedom understood as the right to keep every personal preference, even after taking on a marriage and children. Understood that way, commitment seems valid only while it satisfies, duty feels like a threat to freedom, sacrifice feels like an injustice to oneself, and a spouse comes to be judged by the benefits they bring.
 
 ## Patience and letting things slide
 
-Patience and letting things slide can look alike. Consider how they may differ in what they do:
+Patience and letting things slide can look alike. Consider how they differ in what they do:
 
 | Patience | Letting things slide |
 |---|---|
@@ -55,9 +59,9 @@ Patience and letting things slide can look alike. Consider how they may differ i
 | Accompanies improvement | Takes over a duty for good |
 | Controls anger | Avoids correction that is needed |
 
-You may recognise Rui's first phone calls in the left-hand column, and the thirty years that followed in the right. I would measure patience by the good it seeks, more than by how much suffering it can bear.
+You may recognise Rui's first phone calls in the left-hand column, and the thirty years that followed in the right. Patience is measured by the good it seeks, more than by how much suffering it can bear.
 
-Love, as I understand it, acts: loving a child may mean learning how to educate them, and loving a spouse, developing the capability to carry shared duties; loving a family may mean correcting the habits that harm its other members, and loving the next generation, preparing them for a life we only partly know. A good intention may begin a moral act, yet on its own it may not show that a responsibility has been carried.
+Love acts: loving a child means learning how to educate them, and loving a spouse, developing the capability to carry shared duties; loving a family means correcting the habits that harm its other members, and loving the next generation, preparing them for a life we only partly know. A good intention begins a moral act, yet on its own it does not show that a responsibility has been carried.
 
 You may also find it helps to keep respect for a person's dignity distinct from the rest of who they are:
 
@@ -68,21 +72,21 @@ You may also find it helps to keep respect for a person's dignity distinct from 
 | Competence | Developed by learning | Grows |
 | Practical trust | Rests on integrity, ability and conduct | Is built |
 
-So we may honour a person's dignity when they are at fault, without pretending their fault is a good or that a capability they lack is already there, and correct the fault without any right to belittle them.
+So we honour a person's dignity when they are at fault, without pretending their fault is a good or that a capability they lack is already there, and we correct the fault without any right to belittle them.
 
 ## What a family has to learn
 
-You may find that feelings are formed, and make poor judges on their own. Feeling hurt may not by itself prove that someone has been wronged, and feeling comfortable may not prove that all is right. A person can feel uneasy while doing what is right, and pleased while benefiting from an injustice. Consider emotional education as understanding feelings, ordering them, and joining them to reason, will, virtue and responsibility. Where what you feel is fear of someone in your home, that feeling may deserve attention before anything else.
+Consider that feelings are formed, and make poor judges on their own. Feeling hurt does not by itself prove that someone has been wronged, and feeling comfortable does not prove that all is right; a person can feel uneasy while doing what is right, and pleased while benefiting from an injustice. Emotional education means understanding feelings, ordering them, and joining them to reason, will, virtue and responsibility. Where what you feel is fear of someone in your home, that feeling deserves attention before anything else.
 
-Dialogue may be a learned skill. You may hear a dialogue that fails say: "I feel blamed, so stop talking about it." You may hear one that grows say: "I feel uncomfortable talking about this, but I want to understand whether what I did was wrong, and what I need to put right." Where both people are safe and acting in good faith, it may train listening, understanding the context, controlling our reactions, giving our reasons, and looking for an understanding we share.
+Dialogue is a learned skill. You may hear a dialogue that fails say: "I feel blamed, so stop talking about it." You may hear one that grows say: "I feel uncomfortable talking about this, but I want to understand whether what I did was wrong, and what I need to put right." Where both people are safe and acting in good faith, it trains listening, understanding the context, controlling our reactions, giving our reasons, and looking for an understanding we share.
 
-A love that stops growing may be in danger, because life keeps moving: as children grow, our ways of raising them may have to develop; as the economy changes, so may our management of the household; and as our faults come to light, our character may need correcting. Keeping an old habit may not always be fidelity; sometimes fidelity to the family may ask us to change our habits.
+A love that stops growing is in danger, because life keeps moving: as children grow, our ways of raising them have to develop; as the economy changes, so does our management of the household; and as our faults come to light, our character needs correcting. Keeping an old habit is not always fidelity; sometimes fidelity to the family asks us to change our habits.
 
-You may hear the advice "don't try to change your spouse". Where spouses help each other mature, it may not hold absolutely. Helping a spouse carry out a moral duty that belongs to their responsibilities may be part of love. Imposing our own tastes, or treating a spouse as something to be engineered, would not be. Any such help, as I see it, respects the other person's freedom, identity and dignity, and assumes that both are safe with each other.
+You may hear the advice "don't try to change your spouse". Where spouses help each other mature, it cannot hold absolutely. Helping a spouse carry out a moral duty that belongs to their responsibilities is part of love; imposing our own tastes, or treating a spouse as something to be engineered, is not. Such help respects the other person's freedom, identity and dignity, and assumes that both are safe with each other.
 
-Consider how each stage of life may ask for new learning: marriage, for communication, a sharing of responsibilities and running a home; a first child, for care, health, nutrition and managing time; school, for teaching, discipline and habits of study; adolescence, for social, moral, sexual and technological literacy; a changing economy, for financial planning and adjusting what we spend; and illness and old age, for caregiving, patience and reorganising the family, as Helena's later years asked of Clara. A household agreement, as I understand it, is a sharing of responsibility, and never commits one person to making up for all the other's failures.
+Consider how each stage of life asks for new learning: marriage, for communication, a sharing of responsibilities and running a home; a first child, for care, health, nutrition and managing time; school, for teaching, discipline and habits of study; adolescence, for social, moral, sexual and technological literacy; a changing economy, for financial planning and adjusting what we spend; and illness and old age, for caregiving, patience and reorganising the family, as Helena's later years asked of Clara. A household agreement is a sharing of responsibility, and never commits one person to making up for all the other's failures.
 
-Crises may take one of two paths. Unaddressed, a problem may appear, be avoided, return, and let its damage accumulate. Faced, a problem may appear, its cause may be understood, repair may be attempted, and capability may grow. Not every crisis yields to personal resolve. Some may need professional help, healing from psychological wounds, economic support or pastoral accompaniment.
+Crises take one of two paths. Unaddressed, a problem appears, is avoided, returns, and its damage accumulates. Faced, a problem appears, its cause is understood, repair is attempted, and capability can grow. Not every crisis yields to personal resolve; some need professional help, healing from psychological wounds, economic support or pastoral accompaniment.
 
 ## Raising children toward mature freedom
 
@@ -96,17 +100,17 @@ You may see education fail or succeed in a child's habits:
 | waits for help | develops their capability |
 | depends on supervision | has self-mastery |
 
-Consider supervision a temporary instrument, and mature freedom the goal. Education may aim past keeping a child obedient while watched, toward forming the capability to use freedom responsibly once no one is watching.
+Supervision is a temporary instrument, and mature freedom the goal. Education aims past keeping a child obedient while watched, toward forming the capability to use freedom responsibly once no one is watching.
 
-Virtue may be formed by practice. Knowing what is good, and why, may lead to choosing it; choosing it repeatedly becomes practice; practice may settle into habit; habit may become virtue, an inner disposition to do good; and virtue may grow into a mature freedom that does the good without outside supervision. Aristotle saw something similar: moral virtue comes about through habit, and we become just by doing just acts (@aristotle-ne II.1). Moral education may be unfinished while a child only knows the definitions of good and bad, and the same may hold for adults: knowing that responsibility is a virtue may not yet make anyone responsible.
+Virtue is formed by practice. Knowing what is good, and why, leads to choosing it; choosing it repeatedly becomes practice; practice settles into habit; habit becomes virtue, an inner disposition to do good; and virtue grows into a mature freedom that does the good without outside supervision. Aristotle saw something similar: moral virtue comes about through habit, and we become just by doing just acts (@aristotle-ne II.1). Moral education is unfinished while a child only knows the definitions of good and bad, and the same holds for adults: knowing that responsibility is a virtue does not yet make anyone responsible.
 
-Correction and consequences, as I see them, belong to love. When a child does wrong and the parents clean up all the consequences, the child may never learn to repair the harm. When the parents help the child understand the consequences, the child may learn to repair them. Education may include admitting a wrong, apologising and making good the harm done. Correction, at its best, is proportionate and constructive, and never a way for parents to vent their frustration. What might a child who carries an adult's duties, as Clara did at twelve, be learning that no one meant to teach?
+Correction and consequences belong to love. When a child does wrong and the parents clean up all the consequences, the child may never learn to repair the harm; when the parents help the child understand the consequences, the child can learn to repair them. Education includes admitting a wrong, apologising and making good the harm done. Correction is proportionate and constructive, and never a way for parents to vent their frustration. What might a child who carries an adult's duties, as Clara did at twelve, be learning that no one meant to teach?
 
-Parents, too, may need to keep improving. Teaching children to accept correction while refusing it ourselves, teaching discipline while excusing our own negligence, and asking children to learn while treating our own learning as finished at adulthood may all undo the lesson. Example may lie less in never erring than in the capability to admit and repair our errors.
+Parents, too, are bound to keep improving. Teaching children to accept correction while refusing it ourselves, teaching discipline while excusing our own negligence, and asking children to learn while treating our own learning as finished at adulthood all undo the lesson. Example lies less in never erring than in the capability to admit and repair our errors.
 
 ## What research shows
 
-Research on parenting supports the importance of its quality and consistency. A meta-analysis of 1,435 studies found that parental warmth, behavioural control, autonomy granting and an authoritative style had very small to small associations with fewer externalising problems in children and adolescents, while harsh control, psychological control, and authoritarian, permissive and neglectful parenting were associated with more.[@pinquart2017] Another meta-analysis, of data from 26,451 participants, linked treating siblings differently, and less favourably, with more internalising and externalising problems.[@jensen-thomsen2024] These findings support the importance of the quality and consistency of parenting, without establishing that any one phrase or habit is sure to harm a child.
+Research on parenting supports the importance of its quality and consistency. A meta-analysis of 1,435 studies found that parental warmth, behavioural control, autonomy granting and an authoritative style had very small to small associations with fewer externalising problems in children and adolescents, while harsh control, psychological control, and authoritarian, permissive and neglectful parenting were associated with more.[@pinquart2017] Another meta-analysis, of data from 26,451 participants, linked treating siblings differently, and less favourably, with more internalising and externalising problems.[@jensen-thomsen2024] These findings support the importance of the quality and consistency of parenting, without establishing that any one phrase or habit is sure to harm a child. Both concern parenting within one generation; how dependence passes from one generation to the next lies beyond what they measured.
 
 ## Let's go deeper: what the Bible says
 
@@ -146,6 +150,7 @@ Imagine you are Clara, with a week to answer. Each path open to her may set more
 
 **If she delays the decision,** asking her employer or her fiancé for time, she may gain room to set up shared care before choosing. The delay may also become the decision, with the job and the plans quietly closing while nothing else changes.
 
+The decision is Clara's to make, and making it freely belongs to its goodness. Yet her freedom carries the responsibility to weigh the real needs and claims of everyone it touches, her mother's, her brother's, her future husband's and her own, so that the path she chooses is just as well as free.
 
 1. Two pieces of common sense pull at you. One says: "Family comes first; a good daughter stays." The other says: "It's your life; your mother will manage." Which have you already half-believed, and where did you learn it?
 2. Read what the Church teaches grown children owe their parents in old age, "as much as they can" (@ccc 2218), and what it teaches about a grown child's own vocation (@ccc 2230; @ccc 2232). Read Francis on leaving father and mother (@al 190), and on the difficult decisions that caring for ageing parents brings (@al 235). Where do they agree with your common sense, and where do they cut across it?
@@ -159,9 +164,20 @@ Imagine you are Clara, with a week to answer. Each path open to her may set more
 10. What help is actually available where you live: an interpreter, a community or parish group, a doctor, a social worker, other families? Which have you already asked?
 11. Is it safe to say all this to the people involved? If fear of anyone shapes what you can say, what help do you need first, and from whom?
 12. Whom will you talk to before you decide, and what will you ask them?
-13. If you ask an AI chatbot for help, what will you ask it: to decide for you, or to help you see?
+13. If you ask an AI chatbot for help, what will you ask it: to decide for you, to help you see, or to show you how to look into a problem like this next time?
 
-Clara may well open a chatbot on her phone and type out her situation. It can help her investigate: find the passages above and others related to them, set out the paths and what each may set in motion, and put to her the questions she has been avoiding. It can widen what she sees. The answer remains hers to find, and hers to live with.
+Clara may well open a chatbot on her phone and type out her situation. It can help her investigate: find the passages above and others related to them, set out the paths and what each may set in motion, and put to her the questions she has been avoiding. It can widen what she sees, and it can show her how to investigate a problem like this one: what to ask, where to read, whom to consult, so that next time she can look into it on her own. The answer remains hers to find, and hers to live with.
+
+## Thirty years earlier: questions for parents now
+
+Clara's decision is where the story ends. It began much earlier, in choices her parents made while she was small. If you are preparing for parenthood, or your children are young, these questions may matter more than Clara's:
+
+1. When might Helena's dependence on others' English first have been foreseeable, and by whom?
+2. When did the reasons that justified Rui's first calls stop holding?
+3. What chances to learn were there, and what stood in the way: childcare, money, health, shame, or simply no one asking?
+4. When did Clara begin carrying a duty that belonged to the adults, and who noticed?
+5. What would the family have needed to change, and when, before the arrangement settled in?
+6. What are you doing today, out of kindness or convenience, that may narrow your children's choices thirty years from now?
 
 ## For this week
 

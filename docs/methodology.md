@@ -161,5 +161,5 @@ Throughout, the reader can see the analysis at work and how it reaches their own
 
 For the last, the check is what the assistant gives back: questions that help the reader see their own situation, drawn from the article's reflective questions, in place of an instant answer that may miss their context.
 
-Each simulated reader reports what they understood, where they lost the thread, what they took the article to say that it does not, and what they would do after reading. The author decides what to change. A simulation informs the author's judgement and the review that follows; it is neither of them.
+A review or simulation checks the draft against the author's material and decisions. It finds errors, gaps and risks; it leaves the author's framework, analogies, structure and choice of sources to the author, and leaves closed what the author has cut. Each simulated reader reports what they understood, where they lost the thread, what they took the article to say that it does not, and what they would do after reading. The author decides what to change. A simulation informs the author's judgement and the review that follows; it is neither of them.
 
