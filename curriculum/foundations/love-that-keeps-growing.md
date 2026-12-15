@@ -40,6 +40,8 @@ Now there is a job, a wedding, and a city four hours' flight away. Can Clara go?
 
 One possible explanation of how a family arrives where Clara's has is a cycle that rewards irresponsibility. When temporary help turns into a permanent takeover, with no effort to build the capability that is missing, a family can set up incentives that favour the very thing it regrets: temporary help becomes a permanent takeover; the one who let the duty lapse loses the drive to grow; the one who carries the responsibility takes on an added load; and the incentive is turned upside down. This describes one mechanism that can operate, without claiming that every act of help ends this way, and you may recognise it in places far from language: in money, in a household's chores, in schoolwork, in a family's dependence on a device or a single person who knows how things work.
 
+![A cycle: temporary help leads both to a permanent takeover and to the one who let the duty lapse losing the drive to grow; both lead to the responsible one carrying an added load, with the incentive inverted at the centre.](diagrams/takeover-cycle.svg)
+
 ## Between idealism and permissiveness
 
 You may notice three ways of looking at a person's limits. Idealism demands perfection without understanding human limits. Permissiveness turns limits into a reason to stop pursuing the good. Realism accepts the human condition as it is, and keeps it from becoming the goal.
@@ -103,6 +105,8 @@ You may see education fail or succeed in a child's habits:
 Supervision is a temporary instrument, and mature freedom the goal. Education aims past keeping a child obedient while watched, toward forming the capability to use freedom responsibly once no one is watching.
 
 Virtue is formed by practice. Knowing what is good, and why, leads to choosing it; choosing it repeatedly becomes practice; practice settles into habit; habit becomes virtue, an inner disposition to do good; and virtue grows into a mature freedom that does the good without outside supervision. Aristotle saw something similar: moral virtue comes about through habit, and we become just by doing just acts (@aristotle-ne II.1). Moral education is unfinished while a child only knows the definitions of good and bad, and the same holds for adults: knowing that responsibility is a virtue does not yet make anyone responsible.
+
+![A chain of six steps, each leading to the next: knowledge, understanding what is good and why; will, choosing to do the good; practice, carrying out that choice again and again; habit, a stable pattern of action; virtue, an inner disposition to do good; and mature freedom, doing the good without outside supervision.](diagrams/virtue-chain.svg)
 
 Correction and consequences belong to love. When a child does wrong and the parents clean up all the consequences, the child may never learn to repair the harm; when the parents help the child understand the consequences, the child can learn to repair them. Education includes admitting a wrong, apologising and making good the harm done. Correction is proportionate and constructive, and never a way for parents to vent their frustration. What might a child who carries an adult's duties, as Clara did at twelve, be learning that no one meant to teach?
 

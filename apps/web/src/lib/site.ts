@@ -1,6 +1,7 @@
 // Build-time data for every page. The site reads the curriculum only through
 // @domsem/curriculum, the same path editions and the agent use; this module
 // adds only what is specific to the website build.
+import { readFileSync } from "node:fs";
 import {
   CurriculumIndex,
   PUBLICATION,
@@ -8,6 +9,8 @@ import {
   lastChanged,
   authorsById,
   formatSource,
+  imagePath,
+  svgForPage,
   loadValidCurriculum,
   prepareBody,
   releaseVersion,
@@ -47,7 +50,8 @@ const rendered = new Map<string, Rendered>();
 export function render(file: string, body: string, footnoteLabel = "References"): Rendered {
   let r = rendered.get(file);
   if (!r) {
-    r = renderMarkdown(prepareBody(body, sourceById).markdown, { unitHref, footnoteLabel });
+    const inlineImage = (src: string, alt: string) => svgForPage(readFileSync(imagePath(ROOT, file, src), "utf8"), alt);
+    r = renderMarkdown(prepareBody(body, sourceById).markdown, { unitHref, footnoteLabel, inlineImage });
     rendered.set(file, r);
   }
   return r;

@@ -93,6 +93,7 @@ Throughout, the reader can see the analysis at work and how it reaches their own
 - **In short.** An opening paragraph that states the whole argument.
 - **Headings** that name what each section holds.
 - **Tables** for mappings and multi-part distinctions.
+- **Diagrams** for a cycle, a chain or a branching structure that prose makes the reader hold in their head, drawn from the author's own material, such as the diagrams in their modules. See [curriculum.md](curriculum.md#diagrams).
 - **A concrete case** that makes a hidden distinction visible, and a deliberate analogy that lets readers check their understanding.
 - **Questions for the week**, and a question for the next time the reader sits down with their spouse: what did we try, what did we leave, and what did we learn from both?
 - **Open questions** in the author's own words, where the author has them.

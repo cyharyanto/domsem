@@ -5,6 +5,7 @@ import { SPINE_FILE, type Curriculum } from "./load.ts";
 import type { Problem } from "./problems.ts";
 import { lintMarkdown } from "./markdown.ts";
 import { SCRIPTURE_SOURCE, prepareBody, sourcesById } from "./citations.ts";
+import { checkImages } from "./images.ts";
 import { RESERVED_SLUGS } from "./routes.ts";
 
 export function validateCurriculum(c: Curriculum): Problem[] {
@@ -78,6 +79,7 @@ export function validateCurriculum(c: Curriculum): Problem[] {
     // Every reference resolves to a listed source, and every listed source is cited.
     const prepared = prepareBody(u.body, sourceById);
     for (const message of prepared.problems) err(u.file, message);
+    for (const message of checkImages(c.root, u.file, u.body)) err(u.file, message);
     for (const id of prepared.cited) {
       if (!m.sources.includes(id)) err(u.file, `cites ${id === SCRIPTURE_SOURCE ? `Scripture (${id})` : id} without listing it in sources`);
     }
@@ -88,6 +90,7 @@ export function validateCurriculum(c: Curriculum): Problem[] {
   for (const p of c.pages) {
     for (const message of lintMarkdown(p.body, exists(p.meta.locale))) err(p.file, message);
     for (const message of prepareBody(p.body, sourceById).problems) err(p.file, message);
+    for (const message of checkImages(c.root, p.file, p.body)) err(p.file, message);
     const k = key(p.meta.slug, p.meta.locale);
     if (pageSlugs.has(k)) err(p.file, `page slug ${p.meta.slug} (${p.meta.locale}) is used twice`);
     pageSlugs.add(k);

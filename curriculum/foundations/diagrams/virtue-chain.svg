@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 510" font-family="Nunito, system-ui, sans-serif" font-size="13">
+  <title>Virtue is formed by practice</title>
+  <style>
+    .dg-box { fill: #f6ecd9; stroke: #8a5a12; }
+    .dg-box-alt { fill: #ffffff; stroke: #e3ddd2; }
+    .dg-strong { fill: #1f3a5f; stroke: #1f3a5f; }
+    .dg-text { fill: #1d2733; }
+    .dg-muted { fill: #55606c; }
+    .dg-on-strong { fill: #ffffff; }
+    .dg-arrow { stroke: #8a5a12; fill: none; }
+    .dg-head { fill: #8a5a12; }
+    @media (prefers-color-scheme: dark) {
+      .dg-box { fill: #2b2416; stroke: #e3b465; }
+      .dg-box-alt { fill: #1a2027; stroke: #2e3740; }
+      .dg-strong { fill: #c9d8ec; stroke: #c9d8ec; }
+      .dg-text { fill: #e6e2da; }
+      .dg-muted { fill: #a3acb6; }
+      .dg-on-strong { fill: #12161b; }
+      .dg-arrow { stroke: #e3b465; }
+      .dg-head { fill: #e3b465; }
+    }
+  </style>
+  <defs>
+    <marker id="virtue-chain-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="dg-head" d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+  </defs>
+  <rect class="dg-box" x="8" y="8" width="344" height="64" rx="8" stroke-width="1.5"/>
+  <text class="dg-text" x="180" y="35" text-anchor="middle" font-weight="700" font-size="15">Knowledge</text>
+  <text class="dg-muted" x="180" y="56" text-anchor="middle">Understanding what is good, and why</text>
+  <path class="dg-arrow" d="M180,74 L180,91" stroke-width="2" marker-end="url(#virtue-chain-head)"/>
+  <rect class="dg-box-alt" x="8" y="94" width="344" height="64" rx="8" stroke-width="1.5"/>
+  <text class="dg-text" x="180" y="121" text-anchor="middle" font-weight="700" font-size="15">Will</text>
+  <text class="dg-muted" x="180" y="142" text-anchor="middle">Choosing to do the good</text>
+  <path class="dg-arrow" d="M180,160 L180,177" stroke-width="2" marker-end="url(#virtue-chain-head)"/>
+  <rect class="dg-box" x="8" y="180" width="344" height="64" rx="8" stroke-width="1.5"/>
+  <text class="dg-text" x="180" y="207" text-anchor="middle" font-weight="700" font-size="15">Practice</text>
+  <text class="dg-muted" x="180" y="228" text-anchor="middle">Carrying out that choice again and again</text>
+  <path class="dg-arrow" d="M180,246 L180,263" stroke-width="2" marker-end="url(#virtue-chain-head)"/>
+  <rect class="dg-box-alt" x="8" y="266" width="344" height="64" rx="8" stroke-width="1.5"/>
+  <text class="dg-text" x="180" y="293" text-anchor="middle" font-weight="700" font-size="15">Habit</text>
+  <text class="dg-muted" x="180" y="314" text-anchor="middle">A stable pattern of action</text>
+  <path class="dg-arrow" d="M180,332 L180,349" stroke-width="2" marker-end="url(#virtue-chain-head)"/>
+  <rect class="dg-box" x="8" y="352" width="344" height="64" rx="8" stroke-width="1.5"/>
+  <text class="dg-text" x="180" y="379" text-anchor="middle" font-weight="700" font-size="15">Virtue</text>
+  <text class="dg-muted" x="180" y="400" text-anchor="middle">An inner disposition to do good</text>
+  <path class="dg-arrow" d="M180,418 L180,435" stroke-width="2" marker-end="url(#virtue-chain-head)"/>
+  <rect class="dg-strong" x="8" y="438" width="344" height="64" rx="8" stroke-width="1.5"/>
+  <text class="dg-on-strong" x="180" y="465" text-anchor="middle" font-weight="700" font-size="15">Mature freedom</text>
+  <text class="dg-on-strong" x="180" y="486" text-anchor="middle">Doing the good without outside supervision</text>
+</svg>

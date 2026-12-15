@@ -8,10 +8,11 @@ The curriculum in `curriculum/` is the single canonical source. The website, the
 curriculum/
   spine.yaml            stages and domains (the taxonomy units refer to)
   foundations/          units for before parenthood
+    diagrams/           SVG diagrams the units beside them show
   stages/<stage>/       units filed under their first stage
   resources/            supporting units (e.g. child-facing material)
   pages/                site pages that are not units: About, Privacy, Terms, Accessibility, Appendices
-  sources/              source records (none yet)
+  sources/              source records
   editions/             reading orders for generated books
 ```
 
@@ -115,6 +116,27 @@ Clara is thirty-six, engaged, and has been offered a nursing post in another cit
 On the website it is a story box; in Markdown it is a quotation that opens with **Story**.
 
 Validation fails on a reference to an unknown source or book, on a reference marked unverified, on a `paraphrase-only` source cited inside a quotation (a story is not a quotation), on an abbreviation used before the text introduces it, on citation syntax left unresolved, and on any mark of pending approval, such as `:::suggestion` or a `status` on a block. Drafts may carry those marks; `main` never does. Accuracy is beyond any check: whether a paraphrase keeps its source's claim is judged by the people who read the source.
+
+## Diagrams
+
+A diagram is an SVG file in a `diagrams/` folder beside the unit, placed in the text as an image on a line of its own:
+
+```markdown
+![Temporary help branches two ways, and both lead to the responsible one carrying an added load](diagrams/takeover-cycle.svg)
+```
+
+The alt text says what the diagram shows, its structure as well as its subject, for a reader who cannot see it. On the website the SVG is placed in the page, so its labels stay real text and it takes the site's font and its light and dark colours; in the Markdown copies and editions the image links to the file on the site.
+
+How to draw one:
+
+- Size the `viewBox` for a phone: about 360 units wide, as tall as it needs.
+- Write labels as `<text>`, at a size of about 13 or more.
+- Colour by class, never by a `style` attribute, using the classes the site styles: `dg-box`, `dg-box-alt`, `dg-strong` and `dg-accent` for shapes; `dg-text`, `dg-muted`, `dg-note` and `dg-on-strong` (text on a strong shape) for text; `dg-arrow` and `dg-head` for arrows and their heads.
+- Give the file its own `<style>` with the same classes in light colours and in a `prefers-color-scheme: dark` block, for when it is opened on its own; the website removes that stylesheet and applies its own.
+- Name each `marker` or other `id` after the file, such as `takeover-cycle-head`, so two diagrams on one page cannot clash.
+- Never carry meaning in colour alone: a label or a shape says it too.
+
+Validation fails on an image that is not an SVG under `diagrams/`, or that has no alt text, and on an SVG that lacks a `viewBox`, a `<title>` or dark colours, or that holds a script, an event handler, `foreignObject`, a reference outside itself or a `style` attribute.
 
 ## Markdown
 

@@ -75,7 +75,7 @@ export function compileEdition(c: Curriculum, edition: Edition, release: Release
       out.push(`## ${u.meta.title}`, "");
       if (u.meta.authors.length) out.push(`By ${byline(c, u)}`, "");
       out.push(`*${REVIEW_LABEL[u.meta.review.status]}. Permanent link: ${permalink(u)}*`, "");
-      out.push(adaptBody(prepared(c, u), { headingShift: 1, footnotePrefix: u.meta.id, unitUrl }).trim(), "");
+      out.push(adaptBody(prepared(c, u), { headingShift: 1, footnotePrefix: u.meta.id, unitUrl, imageBase: absoluteUrl(routes.unit(u.meta.slug)) }).trim(), "");
     }
   }
   return out.join("\n");
@@ -117,7 +117,7 @@ export function unitMarkdown(c: Curriculum, unit: Unit, release: Release & { las
     `>`,
     `> Cite as: ${cite}`,
     "",
-    adaptBody(prepared(c, unit), { headingShift: 0, unitUrl }).trim(),
+    adaptBody(prepared(c, unit), { headingShift: 0, unitUrl, imageBase: absoluteUrl(routes.unit(m.slug)) }).trim(),
     "",
     ...(sources.length
       ? ["## Sources", "", ...sources.map((s) => `- ${formatSource(s)} (${AUTHORITY_LABEL[s.authority]})`), ""]
@@ -133,6 +133,8 @@ export interface AdaptOptions {
   footnotePrefix?: string;
   /** Absolute URL for a unit id, used to resolve `unit:` links. */
   unitUrl: (id: string) => string | undefined;
+  /** Absolute URL of the unit's page, against which its diagrams resolve. */
+  imageBase?: string;
 }
 
 /**
@@ -165,6 +167,14 @@ export function adaptBody(body: string, opts: AdaptOptions): string {
         const { start, end } = at(node);
         const label = /^\[\^[^\]]+\]/.exec(body.slice(start, end))!;
         edits.push({ start, end: start + label[0].length, text: `[^${opts.footnotePrefix}-${node.label}]` });
+        return;
+      }
+      case "image": {
+        if (!opts.imageBase || /^[a-z]+:/.test(node.url)) return;
+        const { start, end } = at(node);
+        const source = body.slice(start, end);
+        const offset = source.lastIndexOf(node.url);
+        edits.push({ start: start + offset, end: start + offset + node.url.length, text: new URL(node.url, opts.imageBase).href });
         return;
       }
       case "link":
