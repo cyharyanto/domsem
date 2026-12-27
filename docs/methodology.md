@@ -8,13 +8,13 @@ Each section names the outcome first. What follows it is one way to meet that ou
 
 **Outcome.** The curriculum builds the reader's capacity to solve their own problems, rather than solving them for the reader. A parent understands something about family life well enough to act on it, and recognises where it applies beyond the case in front of them. They can trust every claim, see which order of authority it belongs to, and check it at its source.
 
-**Outcome.** Each article stands on ground the mainstream leaves open, and contributors can see what others already say. Rulings, quick verdicts, age-by-age steps and service lists are already well served elsewhere; an article neither repeats them nor sends readers to them.
+**Outcome.** What the parent's formation needs, and the author's framing of it, set the boundaries of the curriculum. Mainstream coverage informs an article and never decides what it may treat: a question others already answer stays within scope where formation needs it. Contributors can see what others already say.
 
 **One way to meet it.** Before an article is merged, read what comparable sources say on its questions (Catholic sites, forums, secular parenting sites), and list them in [`docs/landscape/`](landscape/), one file per article, as a bibliography of related reading: each entry a link with a one-line pointer. The list stays out of the site and out of the article's sources; any gap the reading raises goes to the author, who decides it.
 
 ## Who writes
 
-**Outcome.** Every article carries its author's argument and intent, under the author's name. Nothing the author prohibits, and nothing contrary to the author's intent, is published under that name.
+**Outcome.** Every article carries its author's argument and intent, under the author's name. Nothing the author prohibits, and nothing contrary to the author's intent, is published under that name. The author's control over the text leaves independent intellectual challenge intact: anyone reviewing the argument can dispute it, and the author hears the dispute before deciding.
 
 **One way to meet it.** The author directs the work: the questions, the reasoning, the conclusions and the voice. The author frames the problem first, and then picks the material that suits it; sources serve that framing, and a search made before the framing tends to return generic passages that bend the problem toward themselves. The substance of every article comes from what the author gives, such as their own modules, notes and observations, rendered faithfully into the article's shape; where the author has given nothing, the draft leaves a marked gap. An agent may suggest the shape: structure, wording, reading aids, layout. Approval of a shape is approval of the shape alone. An agent assists with dialectic, literature analysis and root-cause analysis, suggesting wording, structure, arguments and examples. The author decides, and text the author approves becomes the author's own voice.
 
@@ -82,7 +82,7 @@ Some disciplines that keep such an argument honest:
 **One way to meet it.** Climb in four movements, joined in flowing prose:
 
 1. **The natural argument.** A real situation, its mechanism and its root cause, argued from reason and common experience, showing why a remedy is needed.
-2. **What research shows, and where it reaches its limit.** Empirical findings confirm, qualify or complicate the mechanism. Research describes what happens and under which conditions; it leaves open what the good is and why a person is bound to it, and the article lets that limit show.
+2. **What research shows, and where it reaches its limit.** Empirical findings that test the mechanism confirm, qualify or complicate it. Findings that are only adjacent to it give context, and the article says that they leave the mechanism itself untested. Research describes what happens and under which conditions; it leaves open what the good is and why a person is bound to it, and the article lets that limit show.
 3. **What Scripture says.** The article goes deeper, into the biblical witness on the same question, as a natural next step ("Let's go deeper and see what the Bible says", or a variation).
 4. **How the Church developed it.** How that witness has been developed into the Church's theological argument and doctrine, with its scope and degree of authority.
 
@@ -166,5 +166,5 @@ Throughout, the reader can see the analysis at work and how it reaches their own
 
 For the last, the check is what the assistant gives back: questions that help the reader see their own situation, drawn from the article's reflective questions, in place of an instant answer that may miss their context.
 
-A review or simulation checks the draft against the author's material and decisions. It finds errors, gaps and risks; it leaves the author's framework, analogies, structure and choice of sources to the author, and leaves closed what the author has cut. Each simulated reader reports what they understood, where they lost the thread, what they took the article to say that it does not, and what they would do after reading. The author decides what to change. A simulation informs the author's judgement and the review that follows; it is neither of them.
+A review or simulation checks the draft against the author's material and decisions. It finds errors, gaps and risks, and it may challenge the argument itself: its premises, framework, analogies, omissions and choice of sources, including what the author has already settled. Each substantive challenge is put to the author at its full strength and recorded in the pull request with the author's answer, whether adopted or declined. A challenge enters the article only when the author adopts it. Each simulated reader reports what they understood, where they lost the thread, what they took the article to say that it does not, and what they would do after reading. The author decides what to change. A simulation informs the author's judgement and the review that follows; it is neither of them.
 

@@ -53,13 +53,14 @@ Read [docs/methodology.md](docs/methodology.md) before drafting or revising curr
 
 - Meet every outcome it names. Use its methods as the default way there, and deviate where the material calls for it; say why you deviated.
 - Establish each claim within its own order of authority.
+- Where research is adjacent to the article's central mechanism and does not test it, say so in the article. Never let it read as empirical validation of the mechanism.
 - Let an analogy reveal structure, and let evidence and argument in the target domain decide the conclusion.
 - Where the author's material leaves a problem open, turn it into reflective questions for the reader, as the methodology describes. Never answer it yourself. Hedge the possible paths, and let them lean toward the true, the good and the most fitting for the situation; neutrality is not the aim.
 - Treat a story as illustration and never as evidence, and set it apart from the argument.
-- Keep each article on ground the mainstream leaves open. Before merge, list what comparable sources say on its questions in `docs/landscape/`, a link and a one-line pointer each, and bring any gap to the author. Never render that list or cite from it.
+- Set an article's scope by what the parent's formation needs and by the author's framing, never by what the mainstream covers or leaves open. Before merge, list what comparable sources say on its questions in `docs/landscape/`, a link and a one-line pointer each, and bring any gap to the author. Never render that list or cite from it.
 - Before a pull request with new or changed content is merged, resolve every mark of pending approval with the author, so that `main` carries approved text alone.
 - Before a pull request with new or changed content is merged, verify every cited source or cut it, and bring every unsourced claim that carries the argument to the author to keep or cut.
-- Use reviews and audience simulations to check a draft against the author's material and decisions: let them find errors, gaps and risks. Their role is not to add frameworks, analogies, structures or sources of their own, nor to reopen what the author has cut; bring any such proposal to the author as declined unless the author asks for it.
+- Use reviews and audience simulations to check a draft against the author's material and decisions: let them find errors, gaps and risks, and challenge the argument itself, including a premise, framework or decision the author has settled. Bring every substantive challenge to the author at its full strength, and record it in the pull request with the author's answer. Never write a reviewer's framework, analogy, structure or source into the article unless the author adopts it.
 - Before a pull request with new or changed content is merged, run an audience simulation review as the methodology describes, record its findings in the pull request, and leave the decisions to the author.
 
 ## Keep the parent as the learner
