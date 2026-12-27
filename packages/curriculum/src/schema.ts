@@ -69,8 +69,12 @@ export const UnitMeta = z
     related: z.array(UnitId).default([]),
     /** What the parent is able to do after this unit. */
     capabilities: z.array(z.string().min(1)).default([]),
-    /** Ids of records in curriculum/sources/. */
+    /** Ids of records in curriculum/sources/, in the order the unit lists them. */
     sources: z.array(kebab).default([]),
+    /** Ids of records in curriculum/authors/. The unit's argument and first person are theirs. */
+    authors: z.array(kebab).default([]),
+    /** "synthetic": the unit's stories use illustrative names and details around situations the author supplied. */
+    illustrations: z.enum(["synthetic"]).optional(),
     review: z
       .object({
         status: ReviewStatus,
@@ -95,6 +99,7 @@ export const UnitMeta = z
     need(u.domains.length > 0, "domains", "unit-v1 units need at least one domain");
     need(u.capabilities.length > 0, "capabilities", "unit-v1 units name the parental capabilities they build");
     need(u.sources.length > 0, "sources", "unit-v1 units cite at least one source record");
+    need(u.authors.length > 0, "authors", "unit-v1 units name their author");
   });
 export type UnitMeta = z.infer<typeof UnitMeta>;
 
@@ -124,20 +129,67 @@ export const Authority = z.enum([
   "other",
 ]);
 
+/** How a source's text may be used. Paraphrase is the default; quotation needs terms that allow it. */
+export const SourceUsage = z.enum([
+  /** Public domain or openly licensed: quotation is free. */
+  "quote",
+  /** Quotation within the rights holder's limits, with its required notice. */
+  "with-notice",
+  /** Paraphrase and reference only. */
+  "paraphrase-only",
+]);
+
+/** What the person who checked the source actually read. Claims stay within it. */
+export const SourceReading = z.enum(["full-text", "abstract", "secondary"]);
+
 export const SourceRecord = z
   .object({
     id: kebab,
+    /** The work's title, as the rights holder gives it. */
     title: z.string().min(1),
+    /** How citations name it in running text, in Markdown, such as "*Amoris Laetitia*" or "Shen et al. 2022". */
+    short: z.string().min(1),
+    /** A standard abbreviation used after the text introduces it, such as AL or CCC. */
+    abbrev: z.string().regex(/^[A-Za-z]{2,6}$/).optional(),
     authority: Authority,
-    /** e.g. dogmatic constitution, encyclical, apostolic exhortation, peer-reviewed article. */
+    /** e.g. apostolic exhortation, encyclical, peer-reviewed meta-analysis. */
     document_type: z.string().optional(),
     author: z.string().optional(),
-    date: z.string().optional(),
+    /** ISO date or year of publication. */
+    date: z.string().regex(/^\d{4}(?:-\d{2}(?:-\d{2})?)?$/, "use YYYY, YYYY-MM or YYYY-MM-DD").optional(),
+    publisher: z.string().optional(),
+    /** Journal or collection, for articles and chapters. */
+    container: z.string().optional(),
+    volume: z.string().optional(),
+    issue: z.string().optional(),
+    pages: z.string().optional(),
+    doi: z.string().regex(/^10\.\d{4,}\//, "a DOI starts with 10.").optional(),
+    /** The rights holder's own copy, given only where its terms allow linking. */
     url: z.url().optional(),
+    usage: SourceUsage,
+    /** The notice a with-notice source requires wherever it is quoted. */
+    notice: z.string().optional(),
+    read: SourceReading,
     notes: z.string().optional(),
   })
-  .strict();
+  .strict()
+  .superRefine((s, ctx) => {
+    if (s.usage === "with-notice" && !s.notice) ctx.addIssue({ code: "custom", path: ["notice"], message: "a with-notice source needs its notice" });
+  });
 export type SourceRecord = z.infer<typeof SourceRecord>;
+
+/** A person whose argument and voice a unit carries. */
+export const AuthorRecord = z
+  .object({
+    id: kebab,
+    /** As shown in a byline. */
+    name: z.string().min(1),
+    /** As shown in a citation, such as "Haryanto, C. Y.". */
+    citation_name: z.string().min(1),
+    url: z.url().optional(),
+  })
+  .strict();
+export type AuthorRecord = z.infer<typeof AuthorRecord>;
 
 export const Stage = z
   .object({

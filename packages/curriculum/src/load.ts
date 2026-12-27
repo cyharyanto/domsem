@@ -4,7 +4,7 @@ import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { parse as parseYaml } from "yaml";
 import type { z } from "zod";
-import { Edition, PageMeta, SourceRecord, Spine, UnitMeta } from "./schema.ts";
+import { AuthorRecord, Edition, PageMeta, SourceRecord, Spine, UnitMeta } from "./schema.ts";
 import type { Problem } from "./problems.ts";
 
 export interface Doc<M> {
@@ -25,6 +25,7 @@ export interface Curriculum {
   units: Doc<UnitMeta>[];
   pages: Doc<PageMeta>[];
   sources: Located<SourceRecord>[];
+  authors: Located<AuthorRecord>[];
   editions: Located<Edition>[];
 }
 
@@ -98,7 +99,8 @@ export function loadCurriculum(root: string): Loaded {
   const units = readDocs(UNIT_DIRS.flatMap((d) => walk(join(base, d), ".md")), UnitMeta);
   const pages = readDocs(walk(join(base, "pages"), ".md"), PageMeta);
   const sources = walk(join(base, "sources"), ".yaml").flatMap((f) => readYaml(f, SourceRecord) ?? []);
+  const authors = walk(join(base, "authors"), ".yaml").flatMap((f) => readYaml(f, AuthorRecord) ?? []);
   const editions = walk(join(base, "editions"), ".yaml").flatMap((f) => readYaml(f, Edition) ?? []);
 
-  return { curriculum: { root, spine, units, pages, sources, editions }, problems };
+  return { curriculum: { root, spine, units, pages, sources, authors, editions }, problems };
 }

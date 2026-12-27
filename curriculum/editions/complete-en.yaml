@@ -6,6 +6,8 @@ locale: en
 sections:
   - title: Prologue
     units: [9d5ede6e4b]
+  - title: "Foundations: Before You Have a Child"
+    units: [96ba6fa1bf]
   - title: "Part I: Pre-School Formation (Birth to Age 5)"
     units: [1bb2560898, a5f2e5fc4a, fde1532252, a1de383466]
   - title: "Part II: Primary Years (Years 1–6)"

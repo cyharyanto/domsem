@@ -1,6 +1,6 @@
 // Reader-facing wording for metadata values, defined once for the website,
 // editions and agent-readable files.
-import type { AudienceName, ReviewStatusName, UnitMeta } from "./schema.ts";
+import type { AudienceName, ReviewStatusName, SourceRecord, UnitMeta } from "./schema.ts";
 import { PUBLICATION, absoluteUrl } from "./publication.ts";
 import { routes } from "./routes.ts";
 
@@ -29,8 +29,34 @@ export const AUDIENCE_LABEL: Record<AudienceName, string> = {
   grandparent: "Grandparents",
 };
 
-/** How to cite a unit: its title, id, release and review status, and its permanent link. */
-export function citation(m: Pick<UnitMeta, "id" | "title" | "review">, at: { version: string; year: string }): string {
+/**
+ * How to cite a unit: its authors (or the publication), title, id, release and
+ * review status, and its permanent link.
+ */
+export function citation(
+  m: Pick<UnitMeta, "id" | "title" | "review">,
+  at: { version: string; year: string; authors?: string[] },
+): string {
   const status = REVIEW_LABEL[m.review.status].toLowerCase();
-  return `${PUBLICATION.name} (${at.year}). ${m.title} [Unit ${m.id}, version ${at.version}, ${status}]. ${absoluteUrl(routes.permalink(m.id))}`;
+  const link = absoluteUrl(routes.permalink(m.id));
+  if (at.authors?.length) {
+    const names = at.authors.length === 1 ? at.authors[0] : `${at.authors.slice(0, -1).join(", ")}, & ${at.authors.at(-1)}`;
+    return `${names} (${at.year}). ${m.title}. ${PUBLICATION.name} [Unit ${m.id}, version ${at.version}, ${status}]. ${link}`;
+  }
+  return `${PUBLICATION.name} (${at.year}). ${m.title} [Unit ${m.id}, version ${at.version}, ${status}]. ${link}`;
 }
+
+/** The standard line for a unit whose stories use illustrative details. */
+export const ILLUSTRATIONS_NOTE = "Names and details in the stories are illustrative; the situations are drawn from the author's experience.";
+
+/** Reader-facing names for the orders of authority. */
+export const AUTHORITY_LABEL: Record<SourceRecord["authority"], string> = {
+  scripture: "Scripture",
+  magisterium: "Magisterium",
+  "church-father-or-doctor": "Church Father or Doctor",
+  theology: "Theology",
+  philosophy: "Philosophy",
+  "empirical-research": "Empirical research",
+  "professional-guidance": "Professional guidance",
+  other: "Other",
+};

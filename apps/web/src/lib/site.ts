@@ -1,15 +1,22 @@
 // Build-time data for every page. The site reads the curriculum only through
 // @domsem/curriculum, the same path editions and the agent use; this module
 // adds only what is specific to the website build.
+import { readFileSync } from "node:fs";
 import {
   CurriculumIndex,
   PUBLICATION,
   findRepoRoot,
   lastChanged,
+  authorsById,
+  formatSource,
+  imagePath,
+  svgForPage,
   loadValidCurriculum,
+  prepareBody,
   releaseVersion,
   renderMarkdown,
   revision,
+  sourcesById,
   routes,
   type Rendered,
   type Unit,
@@ -35,14 +42,25 @@ const unitHref = (id: string): string | undefined => {
   return u ? routes.unit(u.meta.slug) : undefined;
 };
 
+export const sourceById = sourcesById(curriculum);
+export const authorById = authorsById(curriculum);
+
 const rendered = new Map<string, Rendered>();
-export function render(file: string, body: string): Rendered {
+/** A body as HTML, with its citations and stories resolved. Citation notes are headed "Notes"; a legacy unit's own footnotes, "References". */
+export function render(file: string, body: string, footnoteLabel = "References"): Rendered {
   let r = rendered.get(file);
   if (!r) {
-    r = renderMarkdown(body, { unitHref });
+    const inlineImage = (src: string, alt: string) => svgForPage(readFileSync(imagePath(ROOT, file, src), "utf8"), alt);
+    r = renderMarkdown(prepareBody(body, sourceById).markdown, { unitHref, footnoteLabel, inlineImage });
     rendered.set(file, r);
   }
   return r;
+}
+
+/** A source's entry for a unit's list of sources, as HTML. */
+export function sourceEntry(id: string): string {
+  const html = renderMarkdown(formatSource(sourceById.get(id)!), { unitHref }).html;
+  return html.replace(/^<p>|<\/p>\s*$/g, "");
 }
 
 /** When a file last changed: full ISO 8601 timestamp, for machines. */

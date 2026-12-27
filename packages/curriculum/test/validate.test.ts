@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { mkdtempSync, mkdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
-import { loadCurriculum, validateCurriculum, renderMarkdown, CurriculumIndex, type Problem } from "../src/index.ts";
+import { loadCurriculum, validateCurriculum, renderMarkdown, CurriculumIndex, citation, type Problem } from "../src/index.ts";
 import { newId } from "../src/new-id.ts";
 import { parse as parseYaml } from "yaml";
 
@@ -138,9 +138,23 @@ describe("validation", () => {
       "curriculum/foundations/one.md": unit({ contract: "unit-v1", audience: "[child]" }),
     });
     const m = messages(ps);
-    for (const field of ["written for parents", "summary", "capabilities", "source record"]) {
+    for (const field of ["written for parents", "summary", "capabilities", "source record", "name their author"]) {
       expect(m).toContain(field);
     }
+  });
+
+  it("checks authors, and that cited and listed sources agree", () => {
+    const record = (id: string) => `id: ${id}\ntitle: T\nshort: "*T*"\nauthority: magisterium\nusage: paraphrase-only\nread: full-text\n`;
+    const m = messages(
+      problemsFor({
+        "curriculum/sources/a.yaml": record("a"),
+        "curriculum/sources/b.yaml": record("b"),
+        "curriculum/foundations/one.md": unit({ sources: "[b]", authors: "[nobody]" }, "Text (@a 1).\n"),
+      }),
+    );
+    expect(m).toContain("unknown author nobody");
+    expect(m).toContain("cites a without listing it in sources");
+    expect(m).toContain("lists source b but never cites it");
   });
 
   it("checks Markdown bodies", () => {
@@ -205,6 +219,17 @@ describe("validation", () => {
     expect(m).toMatch(/duplicate unit f000000001/);
     expect(m).toMatch(/no en unit with id f000000009/);
     expect(ps.find((p) => p.message.includes("not included"))?.severity).toBe("warning");
+  });
+});
+
+describe("citing a unit", () => {
+  const m = { id: "f000000001", title: "T", review: { status: "unreviewed-draft" as const, history: [] } };
+  const at = { version: "1.0.0", year: "2026" };
+  it("names one, two or more authors as APA does", () => {
+    expect(citation(m, { ...at, authors: ["A, B."] })).toMatch(/^A, B\. \(2026\)/);
+    expect(citation(m, { ...at, authors: ["A, B.", "C, D."] })).toMatch(/^A, B\., & C, D\. \(2026\)/);
+    expect(citation(m, { ...at, authors: ["A, B.", "C, D.", "E, F."] })).toMatch(/^A, B\., C, D\., & E, F\. \(2026\)/);
+    expect(citation(m, at)).toMatch(/^Formed Parents \(2026\)/);
   });
 });
 

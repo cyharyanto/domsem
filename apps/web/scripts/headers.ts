@@ -28,6 +28,8 @@ const ADDITIONS: Record<string, Policy> = {
   "/search/": { "script-src": ["'wasm-unsafe-eval'"], "img-src": ["data:"] },
   // Pagefind's Web Worker takes its policy from its own script's response.
   "/pagefind/*": { "script-src": ["'wasm-unsafe-eval'"] },
+  // A diagram opened on its own styles itself, for light and dark schemes.
+  "/units/:slug/diagrams/*": { "style-src": ["'unsafe-inline'"] },
 };
 
 export function csp(additions: Policy = {}): string {

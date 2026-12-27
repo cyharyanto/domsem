@@ -171,6 +171,30 @@ main { padding-top: 1.5rem; padding-bottom: 3rem; }
 .about-unit p { margin: 0.4rem 0; }
 .about-unit .status { padding: 0.1rem 0.6rem; border-radius: 999px; background: var(--warn-bg); border: 1px solid var(--warn-rule); color: var(--ink); font-weight: 600; font-size: 0.8rem; margin-right: 0.35rem; }
 .about-unit .status-editorially-reviewed { background: var(--ok-bg); border-color: var(--ok-rule); }
+/* Unit byline and sources. */
+.byline { margin: 0.25rem 0 0.75rem; color: var(--muted); font-size: 1.05rem; }
+.sources { padding-left: 1.25rem; }
+.sources li { margin: 0.35rem 0; overflow-wrap: anywhere; }
+.src-authority { color: var(--muted); font-size: 0.9rem; white-space: nowrap; }
+
+/* Diagrams, placed inline so they take the site's font and colours. */
+.prose .diagram { margin: 1.75rem auto; max-width: 26rem; }
+.diagram-svg { display: block; width: 100%; height: auto; font-family: var(--text); }
+.diagram-svg .dg-box { fill: var(--accent-soft); stroke: var(--accent); }
+.diagram-svg .dg-box-alt { fill: var(--surface); stroke: var(--rule); }
+.diagram-svg .dg-strong { fill: var(--brand); stroke: var(--brand); }
+.diagram-svg .dg-accent { fill: var(--accent); stroke: var(--accent); }
+.diagram-svg .dg-text { fill: var(--ink); }
+.diagram-svg .dg-muted { fill: var(--muted); }
+.diagram-svg .dg-on-strong { fill: var(--paper); }
+.diagram-svg .dg-note { fill: var(--muted); font-style: italic; }
+.diagram-svg .dg-arrow { stroke: var(--accent); fill: none; }
+.diagram-svg .dg-head { fill: var(--accent); }
+
+/* A story, set apart from the argument (see docs/methodology.md). */
+.prose .story { margin: 1.75rem 0; padding: 0.25rem 1.25rem; background: var(--surface); border: 1px solid var(--rule); border-left: 4px solid var(--brand); border-radius: 0 8px 8px 0; font-style: normal; }
+.prose .story-label { margin-bottom: 0; color: var(--brand); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.02em; }
+
 .citation { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 0.6rem 0.8rem; user-select: all; overflow-wrap: anywhere; }
 .unit-meta { display: grid; grid-template-columns: max-content 1fr; gap: 0.3rem 1rem; margin: 0; }
 .unit-meta dt { color: var(--muted); }

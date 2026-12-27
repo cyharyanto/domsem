@@ -83,6 +83,8 @@ export interface RenderOptions {
   /** Maps a unit id to its public URL. */
   unitHref: (id: string) => string | undefined;
   footnoteLabel?: string;
+  /** The page-ready SVG for a diagram image, or undefined to leave the image as it is. */
+  inlineImage?: (src: string, alt: string) => string | undefined;
 }
 
 export function renderMarkdown(body: string, opts: RenderOptions): Rendered {
@@ -107,6 +109,35 @@ export function renderMarkdown(body: string, opts: RenderOptions): Rendered {
     });
   };
 
+  // A quotation that opens with "**Story**" (see citations.ts) becomes a story box.
+  const storyBoxes = () => (tree: HastRoot) => {
+    visit(tree, "element", (el: Element) => {
+      if (el.tagName !== "blockquote") return;
+      const first = el.children.find((c): c is Element => c.type === "element");
+      const strong = first?.children.length === 1 ? first.children[0] : undefined;
+      if (first?.tagName !== "p" || strong?.type !== "element" || strong.tagName !== "strong" || hastText(strong) !== "Story") return;
+      el.tagName = "aside";
+      el.properties = { className: ["story"], ariaLabel: "Story" };
+      first.properties = { className: ["story-label"], ariaHidden: "true" };
+      first.children = [{ type: "text", value: "Story" }];
+    });
+  };
+
+  // A paragraph holding only a diagram becomes a figure with the SVG in place.
+  const diagrams = () => (tree: HastRoot) => {
+    if (!opts.inlineImage) return;
+    visit(tree, "element", (el: Element, index, parent) => {
+      if (el.tagName !== "p" || !parent || index === undefined) return;
+      const kids = el.children.filter((c) => !(c.type === "text" && !c.value.trim()));
+      const img = kids[0];
+      if (kids.length !== 1 || img?.type !== "element" || img.tagName !== "img") return;
+      const svg = opts.inlineImage!(String(img.properties.src ?? ""), String(img.properties.alt ?? ""));
+      if (!svg) return;
+      // A raw node: the SVG was checked by validation, and the Markdown itself still allows no HTML.
+      parent.children[index] = { type: "raw", value: `<figure class="diagram">${svg}</figure>` } as unknown as Element;
+    });
+  };
+
   const processor = unified()
     .use(remarkParse)
     .use(remarkGfm)
@@ -114,8 +145,11 @@ export function renderMarkdown(body: string, opts: RenderOptions): Rendered {
     // Raw HTML is dropped (allowDangerousHtml is off); lint rejects it earlier.
     .use(remarkRehype, { footnoteLabel: opts.footnoteLabel ?? "References", footnoteLabelTagName: "h2" })
     .use(rehypeSlug)
+    .use(storyBoxes)
+    .use(diagrams)
     .use(collectHeadings)
-    .use(rehypeStringify);
+    // Only the diagram raw nodes above pass through; Markdown's own HTML was dropped by remark-rehype.
+    .use(rehypeStringify, { allowDangerousHtml: true });
 
   const mdast = processor.parse(body);
   const text = toString(mdast);

@@ -4,6 +4,8 @@
 import { SPINE_FILE, type Curriculum } from "./load.ts";
 import type { Problem } from "./problems.ts";
 import { lintMarkdown } from "./markdown.ts";
+import { SCRIPTURE_SOURCE, prepareBody, sourcesById } from "./citations.ts";
+import { checkImages } from "./images.ts";
 import { RESERVED_SLUGS } from "./routes.ts";
 
 export function validateCurriculum(c: Curriculum): Problem[] {
@@ -28,6 +30,8 @@ export function validateCurriculum(c: Curriculum): Problem[] {
     if (sourceIds.has(s.id)) err(s.file, `duplicate source ${s.id}`);
     sourceIds.add(s.id);
   }
+  const sourceById = sourcesById(c);
+  const authorIds = unique("curriculum/authors", "author", c.authors.map((a) => a.id));
 
   // Units are identified by id within a locale; translations share the id.
   // Cross-references resolve within the referring unit's locale.
@@ -69,12 +73,24 @@ export function validateCurriculum(c: Curriculum): Problem[] {
         else if (!inLocale(id)) err(u.file, `${field} lists ${id}, which has no ${m.locale} unit`);
       }
     }
+    for (const a of m.authors) if (!authorIds.has(a)) err(u.file, `unknown author ${a}`);
     for (const message of lintMarkdown(u.body, inLocale)) err(u.file, message);
+
+    // Every reference resolves to a listed source, and every listed source is cited.
+    const prepared = prepareBody(u.body, sourceById);
+    for (const message of prepared.problems) err(u.file, message);
+    for (const message of checkImages(c.root, u.file, u.body)) err(u.file, message);
+    for (const id of prepared.cited) {
+      if (!m.sources.includes(id)) err(u.file, `cites ${id === SCRIPTURE_SOURCE ? `Scripture (${id})` : id} without listing it in sources`);
+    }
+    for (const id of m.sources) if (!prepared.cited.includes(id)) err(u.file, `lists source ${id} but never cites it`);
   }
 
   const pageSlugs = new Set<string>();
   for (const p of c.pages) {
     for (const message of lintMarkdown(p.body, exists(p.meta.locale))) err(p.file, message);
+    for (const message of prepareBody(p.body, sourceById).problems) err(p.file, message);
+    for (const message of checkImages(c.root, p.file, p.body)) err(p.file, message);
     const k = key(p.meta.slug, p.meta.locale);
     if (pageSlugs.has(k)) err(p.file, `page slug ${p.meta.slug} (${p.meta.locale}) is used twice`);
     pageSlugs.add(k);

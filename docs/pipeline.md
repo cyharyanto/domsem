@@ -79,9 +79,9 @@ At this step the build also records provenance: the release version from `packag
 |---|---|
 | `pnpm validate` | The curriculum is structurally sound (steps 1 and 2). |
 | `pnpm typecheck` | The TypeScript in the packages, tooling and site scripts type-checks. |
-| `pnpm test` | 28 tests: every validation rule against fixtures, rendering, the graph, and that the complete edition compiles with every footnote resolving. |
+| `pnpm test` | 66 tests: every validation rule against fixtures, citations and stories, diagrams and their checks, rendering, the graph, and that the complete edition compiles with every footnote resolving. |
 | `pnpm build` | Everything above the site tests, end to end. |
 | `pnpm test:a11y` | Accessibility in a real browser: axe-core WCAG A and AA rules in light and dark schemes, at phone and desktop sizes, and reflow at 320 px. See [accessibility.md](accessibility.md). |
-| `pnpm test:site` | 19 tests on `dist/` and the redirect rules: no Worker script, no third-party origins, no inline script or style, every internal link and anchor resolves, no words glued to links, every security policy keeps the base directives, each unit's review status is visible outside collapsed sections and its About section cites its permanent link, canonical URLs, sitemap, version, search index, Cloudflare limits. |
+| `pnpm test:site` | 20 tests on `dist/` and the redirect rules: no Worker script, no third-party origins, no inline script or style, every internal link and anchor resolves, no words glued to links, every security policy keeps the base directives, each unit's review status is visible outside collapsed sections and its About section cites its permanent link, an authored unit's byline, sources and story box, canonical URLs, sitemap, version, search index, Cloudflare limits. |
 
 These checks establish structure, safety and consistency. None of them can establish that a citation is accurate or a teaching faithfully stated; that is review.
