@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 440" font-family="Nunito, system-ui, sans-serif" font-size="13">
-  <title>A cycle that rewards irresponsibility</title>
+  <title>One way help can become a takeover</title>
   <style>
     .dg-box { fill: #f6ecd9; stroke: #8a5a12; }
     .dg-strong { fill: #1f3a5f; stroke: #1f3a5f; }
@@ -30,13 +30,12 @@
   <rect class="dg-box" x="110" y="110" width="140" height="74" rx="28" stroke-width="1.5"/>
   <text class="dg-text" x="180" y="136" text-anchor="middle" font-weight="700"><tspan x="180">Becomes a</tspan><tspan x="180" dy="16">permanent</tspan><tspan x="180" dy="16">takeover</tspan></text>
   <rect class="dg-strong" x="202" y="330" width="150" height="74" rx="28" stroke-width="1.5"/>
-  <text class="dg-on-strong" x="277" y="356" text-anchor="middle" font-weight="700"><tspan x="277">The one who let it</tspan><tspan x="277" dy="16">lapse loses the</tspan><tspan x="277" dy="16">drive to grow</tspan></text>
+  <text class="dg-on-strong" x="277" y="356" text-anchor="middle" font-weight="700"><tspan x="277">The one helped</tspan><tspan x="277" dy="16">may lose the</tspan><tspan x="277" dy="16">drive to grow</tspan></text>
   <rect class="dg-accent" x="8" y="330" width="150" height="74" rx="28" stroke-width="1.5"/>
-  <text class="dg-on-strong" x="83" y="356" text-anchor="middle" font-weight="700"><tspan x="83">The responsible one</tspan><tspan x="83" dy="16">carries an</tspan><tspan x="83" dy="16">added load</tspan></text>
+  <text class="dg-on-strong" x="83" y="356" text-anchor="middle" font-weight="700"><tspan x="83">The one who is</tspan><tspan x="83" dy="16">able may</tspan><tspan x="83" dy="16">carry more</tspan></text>
   <path class="dg-arrow" d="M180,68 L180,106" stroke-width="2" marker-end="url(#takeover-cycle-head)"/>
   <path class="dg-arrow" d="M252,150 C300,170 306,250 290,326" stroke-width="2" marker-end="url(#takeover-cycle-head)"/>
   <path class="dg-arrow" d="M200,367 L162,367" stroke-width="2" marker-end="url(#takeover-cycle-head)"/>
   <path class="dg-arrow" d="M70,328 C54,250 60,170 106,150" stroke-width="2" marker-end="url(#takeover-cycle-head)"/>
-  <text class="dg-note" x="180" y="236" text-anchor="middle"><tspan x="180">inverted incentive:</tspan><tspan x="180" dy="16">competence</tspan><tspan x="180" dy="16">attracts burdens</tspan></text>
-  <text class="dg-note" x="8" y="222"><tspan x="8">settles</tspan><tspan x="8" dy="16">it further</tspan></text>
+  <text class="dg-note" x="180" y="252" text-anchor="middle">one possibility</text>
 </svg>

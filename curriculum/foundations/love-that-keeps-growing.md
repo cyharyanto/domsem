@@ -38,11 +38,18 @@ Now there is a job, a wedding, and a city four hours' flight away. Can Clara go?
 
 ## How help can become a takeover
 
-One possible explanation of how a family arrives where Clara's has is a cycle that rewards irresponsibility. When temporary help turns into a permanent takeover, with no effort to build the capability that is missing, a family can set up incentives that favour the very thing it regrets: temporary help becomes a permanent takeover; the one who let the duty lapse loses the drive to grow; the one who carries the responsibility takes on an added load; and, while the capability is still missing, that load settles the takeover further, and the cycle turns again. The incentive is turned upside down: competence can attract more burdens, while remaining incompetent can bring relief from them. This describes one mechanism that can operate, without claiming that every act of help ends this way, and you may recognise it in places far from language: in money, in a household's chores, in schoolwork, in a family's dependence on a device or a single person who knows how things work.
+Begin with the golden rule: treat others as you would want to be treated. If you were Helena, you would want someone to ask what stood in your way before deciding that you had not tried.
 
-![A loop entered from temporary help. A permanent takeover leads to the one who let the duty lapse losing the drive to grow; that leads to the responsible one carrying an added load; and the added load leads back to the takeover, settling it further. At the centre is the inverted incentive: competence attracts burdens.](diagrams/takeover-cycle.svg)
+Help can become a takeover. Someone steps in for a time, the missing capability is never built, and the help becomes permanent. The one who is helped may lose the drive to grow, and the one who is able may be given more to carry. This is one thing that can happen, and it may not be what happened to Helena. You may recognise it far from language: in money, in a household's chores, in schoolwork.
 
-Legitimate specialisation is different from avoidable dependency. Members of a family can rightly divide duties by ability and circumstance, each carrying a fair share. A dependency is avoidable when someone could learn to carry a duty that is theirs, and the arrangement lets them leave it with another.
+![A loop entered from temporary help, showing one possibility. The help becomes a permanent takeover; the one who is helped may lose the drive to grow; the one who is able may carry more; and the loop returns to the takeover.](diagrams/takeover-cycle.svg)
+
+Think of an arrangement like this in your own family:
+
+1. What stood in the way of learning, and is it still there?
+2. Is this a fair sharing of duties, or has someone stopped learning what they could learn?
+3. If you were the one being helped, what would you want? If you were the one carrying the load, what would you want?
+4. Have you asked them?
 
 ## Between idealism and permissiveness
 
@@ -63,7 +70,7 @@ Patience and letting things slide can look alike. Consider how they differ in wh
 | Accompanies improvement | Takes over a duty for good |
 | Controls anger | Avoids correction that is needed |
 
-You may recognise Rui's first phone calls in the left-hand column, and the thirty years that followed in the right. Patience is measured by the good it seeks, more than by how much suffering it can bear.
+In which column would you put Rui's first phone calls? And the thirty years that followed? Patience is measured by the good it seeks, more than by how much suffering it can bear.
 
 Love acts: loving a child means learning how to educate them, and loving a spouse, developing the capability to carry shared duties; loving a family means correcting the habits that harm its other members, and loving the next generation, preparing them for a life we only partly know. A good intention begins a moral act, yet on its own it does not show that a responsibility has been carried.
 
@@ -124,7 +131,7 @@ Saint Paul begins his description of love with patience and kindness:
 
 > Love is patient and is kind. (@1cor 13:4)
 
-Scripture puts listening first: "let every man be swift to hear, slow to speak, and slow to anger" (@jas 1:19), for whoever answers before hearing has folly and shame (@prov 18:13). It asks for doing as well as hearing, since hearing alone deceives us (@jas 1:22). It treats correction as part of love: discipline grieves for the present and afterward "yields the peaceful fruit of righteousness to those who have been trained by it" (@heb 12:11). It warns against a peace that covers wounds, healing them superficially and saying "Peace, peace!" when there is no peace (@jer 6:14). And Paul himself, far from finished, presses on toward the goal (@phil 3:12-14).
+Jesus gives the golden rule: whatever we want others to do to us, we are to do to them (@matt 7:12). Scripture puts listening first: "let every man be swift to hear, slow to speak, and slow to anger" (@jas 1:19), for whoever answers before hearing has folly and shame (@prov 18:13). It asks for doing as well as hearing, since hearing alone deceives us (@jas 1:22). It treats correction as part of love: discipline grieves for the present and afterward "yields the peaceful fruit of righteousness to those who have been trained by it" (@heb 12:11). It warns against a peace that covers wounds, healing them superficially and saying "Peace, peace!" when there is no peace (@jer 6:14). And Paul himself, far from finished, presses on toward the goal (@phil 3:12-14).
 
 ## How the Church has developed this
 
