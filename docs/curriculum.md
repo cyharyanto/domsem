@@ -122,7 +122,7 @@ Validation fails on a reference to an unknown source or book, on a reference mar
 A diagram is an SVG file in a `diagrams/` folder beside the unit, placed in the text as an image on a line of its own:
 
 ```markdown
-![Temporary help branches two ways, and both lead to the responsible one carrying an added load](diagrams/takeover-cycle.svg)
+![A loop entered from temporary help: a permanent takeover, a lost drive to grow, an added load, and back to the takeover](diagrams/takeover-cycle.svg)
 ```
 
 The alt text says what the diagram shows, its structure as well as its subject, for a reader who cannot see it. On the website the SVG is placed in the page, so its labels stay real text and it takes the site's font and its light and dark colours; in the Markdown copies and editions the image links to the file on the site.
